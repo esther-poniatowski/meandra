@@ -24,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Print the version on `meandra --version` without a command, instead of
   failing with "Missing command".
+- Accept `inputs` and `outputs` in `create_typed_node`, instead of raising a
+  `TypeError`; they default to the names of the typed inputs and outputs.
 
 ### Added
 

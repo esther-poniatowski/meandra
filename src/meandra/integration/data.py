@@ -12,11 +12,14 @@ from typing import TYPE_CHECKING, Any, Dict, List, Optional, Type, Union, Callab
 import logging
 
 if TYPE_CHECKING:
-    from morpha.io.savers import Saver
-    from morpha.io.loaders import Loader
-    from morpha.structures.base import DataStructure
+    # Morpha is an optional dependency, absent from the environment of the type checker.
+    # fmt: off
+    from morpha.io.savers import Saver  # type: ignore[import-not-found, import-untyped, unused-ignore]
+    from morpha.io.loaders import Loader  # type: ignore[import-not-found, import-untyped, unused-ignore]
+    # fmt: on
     from meandra.core.node import Node
 
+from meandra.api.decorators import NodeSpec
 from meandra.datastore.io_handlers import IOHandler
 from meandra.integration.protocols import IOBackendDescriptor
 from meandra.utils.typing import check_type
@@ -149,7 +152,11 @@ class DataStructureIOHandler(IOHandler):
             Loader class for the file extension, or None if unsupported.
         """
         try:
-            from morpha.io import loaders as morpha_loaders
+            # Optional dependency, absent from the environment of the type checker.
+            # fmt: off
+            # pylint: disable-next=import-outside-toplevel
+            from morpha.io import loaders as morpha_loaders  # type: ignore[import-not-found, import-untyped, unused-ignore]
+            # fmt: on
 
             ext = path.suffix.lower()
             if ext not in self._EXTENSION_MAP:
@@ -157,7 +164,8 @@ class DataStructureIOHandler(IOHandler):
             loader_cls = self._EXTENSION_MAP[ext].resolve_loader(morpha_loaders)
             if loader_cls is None:
                 raise ValueError(
-                    f"Loader class '{self._EXTENSION_MAP[ext].loader_name}' not found for extension '{ext}'"
+                    f"Loader class '{self._EXTENSION_MAP[ext].loader_name}' "
+                    f"not found for extension '{ext}'"
                 )
             return loader_cls
         except ImportError:
@@ -178,7 +186,11 @@ class DataStructureIOHandler(IOHandler):
             Saver class for the file extension, or None if unsupported.
         """
         try:
-            from morpha.io import savers as morpha_savers
+            # Optional dependency, absent from the environment of the type checker.
+            # fmt: off
+            # pylint: disable-next=import-outside-toplevel
+            from morpha.io import savers as morpha_savers  # type: ignore[import-not-found, import-untyped, unused-ignore]
+            # fmt: on
 
             ext = path.suffix.lower()
             if ext not in self._EXTENSION_MAP:
@@ -186,7 +198,8 @@ class DataStructureIOHandler(IOHandler):
             saver_cls = self._EXTENSION_MAP[ext].resolve_saver(morpha_savers)
             if saver_cls is None:
                 raise ValueError(
-                    f"Saver class '{self._EXTENSION_MAP[ext].saver_name}' not found for extension '{ext}'"
+                    f"Saver class '{self._EXTENSION_MAP[ext].saver_name}' "
+                    f"not found for extension '{ext}'"
                 )
             return saver_cls
         except ImportError:
@@ -237,8 +250,8 @@ class DataStructureIOHandler(IOHandler):
 def create_typed_node(
     name: str,
     func: Callable[[Dict[str, Any]], Any],
-    input_types: Optional[Dict[str, Type]] = None,
-    output_types: Optional[Dict[str, Type]] = None,
+    input_types: Optional[Dict[str, Type[Any]]] = None,
+    output_types: Optional[Dict[str, Type[Any]]] = None,
     allow_missing_inputs: bool = False,
     allow_missing_outputs: bool = False,
     **kwargs: Any,
@@ -255,16 +268,17 @@ def create_typed_node(
         Node name.
     func : Callable[[Dict[str, Any]], Any]
         Node function.
-    input_types : Optional[Dict[str, Type]]
+    input_types : Optional[Dict[str, Type[Any]]]
         Mapping of input names to expected types.
-    output_types : Optional[Dict[str, Type]]
+    output_types : Optional[Dict[str, Type[Any]]]
         Mapping of output names to expected types.
     allow_missing_inputs : bool
         If True, skip validation for missing input keys.
     allow_missing_outputs : bool
         If True, skip validation for missing output keys.
     **kwargs : Any
-        Additional arguments passed to Node constructor.
+        Additional arguments passed to Node constructor. ``inputs`` and ``outputs`` default to the
+        names of `input_types` and `output_types`.
 
     Returns
     -------
@@ -284,7 +298,6 @@ def create_typed_node(
     ...     output_types={"result": np.ndarray},
     ... )
     """
-    from meandra.api.decorators import NodeSpec
 
     def input_contract(inputs: Dict[str, Any]) -> None:
         if input_types is None:
@@ -310,11 +323,11 @@ def create_typed_node(
             if not check_type(value, expected_type):
                 raise TypeError(f"Output '{key}' expected {expected_type}, got {type(value)}")
 
+    kwargs.setdefault("inputs", list(input_types or []))
+    kwargs.setdefault("outputs", list(output_types or []))
     return NodeSpec(
         name=name,
         func=func,
-        inputs=list(input_types or []),
-        outputs=list(output_types or []),
         input_contract=input_contract if input_types else None,
         output_contract=output_contract if output_types else None,
         **kwargs,
