@@ -20,13 +20,13 @@ Processing nodes for workflow execution.
 
 ### *class* meandra.core.node.PortSpec(name)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Explicit description of a workflow input or output port.
 
 <a id="meandra.core.node.PortSpec.name"></a>
 
-#### name *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Name of the port.
 
@@ -34,55 +34,55 @@ Name of the port.
 
 ### *class* meandra.core.node.NodeContract(inputs=(), outputs=(), accepts_context=False)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Explicit IO contract for a workflow node.
 
 <a id="meandra.core.node.NodeContract.inputs"></a>
 
-#### inputs *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[PortSpec](#meandra.core.node.PortSpec), ...]* *= ()*
+#### inputs *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[PortSpec](#meandra.core.node.PortSpec), ...]* *= ()*
 
 Input port specifications.
 
 <a id="meandra.core.node.NodeContract.outputs"></a>
 
-#### outputs *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[PortSpec](#meandra.core.node.PortSpec), ...]* *= ()*
+#### outputs *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[PortSpec](#meandra.core.node.PortSpec), ...]* *= ()*
 
 Output port specifications.
 
 <a id="meandra.core.node.NodeContract.accepts_context"></a>
 
-#### accepts_context *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### accepts_context *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 Whether the node accepts the full execution context.
 
 <a id="meandra.core.node.NodeContract.input_names"></a>
 
-#### *property* input_names *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### *property* input_names *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Return the names of all input ports.
 
 * **Returns:**
   Names of the input ports.
 * **Return type:**
-  List[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  List[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 <a id="meandra.core.node.NodeContract.output_names"></a>
 
-#### *property* output_names *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### *property* output_names *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Return the names of all output ports.
 
 * **Returns:**
   Names of the output ports.
 * **Return type:**
-  List[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  List[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 <a id="meandra.core.node.Node"></a>
 
 ### *class* meandra.core.node.Node(name, func, dependencies=<factory>, inputs=<factory>, outputs=<factory>, is_checkpointable=False, accepts_context=False, input_contract=None, output_contract=None)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Define a processing node in the workflow.
 
@@ -102,55 +102,55 @@ outputs, and dependencies on other nodes.
 
 <a id="meandra.core.node.Node.name"></a>
 
-#### name *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Unique identifier for the node within a workflow.
 
 <a id="meandra.core.node.Node.func"></a>
 
-#### func *: [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[[Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], [Any](https://docs.python.org/3/library/typing.html#typing.Any)]*
+#### func *: [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[[Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], [Any](https://docs.python.org/3/library/typing.html#typing.Any)]*
 
 Function to execute. Takes a dict of inputs and returns outputs.
 
 <a id="meandra.core.node.Node.dependencies"></a>
 
-#### dependencies *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### dependencies *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Names of nodes this node depends on (outputs needed as inputs).
 
 <a id="meandra.core.node.Node.inputs"></a>
 
-#### inputs *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### inputs *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Names of input keys expected from dependencies or workflow inputs.
 
 <a id="meandra.core.node.Node.outputs"></a>
 
-#### outputs *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### outputs *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Names of output keys produced by this node.
 
 <a id="meandra.core.node.Node.is_checkpointable"></a>
 
-#### is_checkpointable *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### is_checkpointable *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 Whether node outputs should be checkpointed.
 
 <a id="meandra.core.node.Node.accepts_context"></a>
 
-#### accepts_context *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### accepts_context *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 If True, the node receives the full context when inputs are not specified.
 
 <a id="meandra.core.node.Node.input_contract"></a>
 
-#### input_contract *: [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[[Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], [None](https://docs.python.org/3/library/constants.html#None)] | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### input_contract *: [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[[Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], [None](https://docs.python.org/3/builtins/constants.html#None)] | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Optional validator for node inputs.
 
 <a id="meandra.core.node.Node.output_contract"></a>
 
-#### output_contract *: [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[[Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], [None](https://docs.python.org/3/library/constants.html#None)] | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### output_contract *: [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[[Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], [None](https://docs.python.org/3/builtins/constants.html#None)] | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Optional validator for node outputs.
 
@@ -172,11 +172,11 @@ Return the structured contract shared by validation, CLI, and execution layers.
 Execute the node function with the provided inputs.
 
 * **Parameters:**
-  **inputs** (*Dict* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]*) – Input data for the node.
+  **inputs** (*Dict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]*) – Input data for the node.
 * **Returns:**
   Output data produced by the node.
 * **Return type:**
-  Dict[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]
+  Dict[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]
 
 <a id="meandra.core.node.Node.clone"></a>
 
@@ -207,25 +207,25 @@ Workflow definition and management.
 
 ### *class* meandra.core.workflow.ValidationResult(valid, errors=<factory>, warnings=<factory>)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Result of workflow validation.
 
 <a id="meandra.core.workflow.ValidationResult.valid"></a>
 
-#### valid *: [bool](https://docs.python.org/3/library/functions.html#bool)*
+#### valid *: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
 
 Whether the workflow passed validation.
 
 <a id="meandra.core.workflow.ValidationResult.errors"></a>
 
-#### errors *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### errors *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Validation errors found.
 
 <a id="meandra.core.workflow.ValidationResult.warnings"></a>
 
-#### warnings *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### warnings *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Validation warnings found.
 
@@ -236,13 +236,13 @@ Validation warnings found.
 Raise ValidationError if validation failed.
 
 * **Parameters:**
-  **workflow_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the workflow for the error message.
+  **workflow_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the workflow for the error message.
 
 <a id="meandra.core.workflow.Workflow"></a>
 
 ### *class* meandra.core.workflow.Workflow(name, nodes=<factory>)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Define a workflow composed of multiple processing nodes.
 
@@ -258,18 +258,22 @@ represents a computation step with explicit dependencies.
 ...     return {"result": sum(inputs["data"])}
 >>> wf = Workflow("example")
 >>> wf.add_node(Node("loader", load_data, outputs=["data"]))
->>> wf.add_node(Node("processor", process, dependencies=["loader"], inputs=["data"], outputs=["result"]))
+>>> wf.add_node(
+...     Node(
+...         "processor", process, dependencies=["loader"], inputs=["data"], outputs=["result"]
+...     )
+... )
 ```
 
 <a id="meandra.core.workflow.Workflow.name"></a>
 
-#### name *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Unique identifier for the workflow.
 
 <a id="meandra.core.workflow.Workflow.nodes"></a>
 
-#### nodes *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Node](#meandra.core.node.Node)]*
+#### nodes *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Node](#meandra.core.node.Node)]*
 
 Mapping of node names to Node instances.
 
@@ -282,7 +286,7 @@ Register a node in the workflow.
 * **Parameters:**
   **node** ([*Node*](#meandra.core.node.Node)) – Node to add to the workflow.
 * **Raises:**
-  [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If a node with the same name already exists.
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If a node with the same name already exists.
 
 <a id="meandra.core.workflow.Workflow.get_node"></a>
 
@@ -291,13 +295,13 @@ Register a node in the workflow.
 Get a node by name.
 
 * **Parameters:**
-  **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node.
+  **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node.
 * **Returns:**
   The requested node.
 * **Return type:**
   [Node](#meandra.core.node.Node)
 * **Raises:**
-  [**KeyError**](https://docs.python.org/3/library/exceptions.html#KeyError) – If node does not exist.
+  [**KeyError**](https://docs.python.org/3/builtins/exceptions.html#KeyError) – If node does not exist.
 
 <a id="meandra.core.workflow.Workflow.validate"></a>
 
@@ -311,7 +315,7 @@ Checks for:
 - Unsatisfiable inputs (inputs not provided by dependencies or available_inputs)
 
 * **Parameters:**
-  **available_inputs** (*Optional* *[**Set* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]* *]*) – Set of input keys that will be provided at execution time.
+  **available_inputs** (*Optional* *[**Set* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]* *]*) – Set of input keys that will be provided at execution time.
   If None, input satisfiability is not checked.
 * **Returns:**
   Validation result with errors and warnings.
@@ -340,7 +344,7 @@ Includes node names, dependencies, inputs, outputs, and flags.
 * **Returns:**
   SHA-256 hex digest of the workflow structure.
 * **Return type:**
-  [str](https://docs.python.org/3/library/stdtypes.html#str)
+  [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 <a id="meandra.core.workflow.Workflow.build_model"></a>
 
@@ -362,7 +366,7 @@ Return workflow inputs that must come from outside the workflow.
 * **Returns:**
   Input keys not produced by any node in the workflow.
 * **Return type:**
-  Set[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  Set[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 <a id="meandra.core.workflow.Workflow.clone_with_nodes"></a>
 
@@ -394,13 +398,13 @@ Apply a node transformer across the workflow through a stable extension seam.
 
 ### *class* meandra.core.workflow.WorkflowModel(name, nodes, edges, inputs, outputs)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Canonical workflow representation.
 
 <a id="meandra.core.workflow.WorkflowModel.name"></a>
 
-#### name *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Workflow name.
 
@@ -412,19 +416,19 @@ Nodes in the workflow.
 
 <a id="meandra.core.workflow.WorkflowModel.edges"></a>
 
-#### edges *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), [str](https://docs.python.org/3/library/stdtypes.html#str)]]*
+#### edges *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]]*
 
 Directed edges as (dependency, dependent).
 
 <a id="meandra.core.workflow.WorkflowModel.inputs"></a>
 
-#### inputs *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### inputs *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Unique input keys expected by nodes.
 
 <a id="meandra.core.workflow.WorkflowModel.outputs"></a>
 
-#### outputs *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### outputs *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Unique output keys produced by nodes.
 
@@ -450,8 +454,8 @@ Nodes within the same layer have no mutual dependencies and can be
 processed concurrently.
 
 * **Parameters:**
-  * **nodes** (*Mapping* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *T* *]*) – Mapping of node name to node object.
-  * **dependencies** (*Mapping* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Sequence* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]* *]*) – Mapping of node name to the names it depends on.
+  * **nodes** (*Mapping* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *T* *]*) – Mapping of node name to node object.
+  * **dependencies** (*Mapping* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Sequence* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]* *]*) – Mapping of node name to the names it depends on.
     Every dependency name must exist as a key in *nodes*.
 * **Returns:**
   Nodes grouped into execution layers.  The first layer contains
@@ -460,7 +464,7 @@ processed concurrently.
 * **Return type:**
   List[List[T]]
 * **Raises:**
-  [**KeyError**](https://docs.python.org/3/library/exceptions.html#KeyError) – If a dependency references a name not present in *nodes*.
+  [**KeyError**](https://docs.python.org/3/builtins/exceptions.html#KeyError) – If a dependency references a name not present in *nodes*.
 
 ### Notes
 
@@ -488,7 +492,7 @@ unified error handling across the framework.
 
 ### *exception* meandra.core.errors.MeandraError(message, \*\*details)
 
-Bases: [`Exception`](https://docs.python.org/3/library/exceptions.html#Exception)
+Bases: [`Exception`](https://docs.python.org/3/builtins/exceptions.html#Exception)
 
 Base exception for all Meandra errors.
 
@@ -496,7 +500,7 @@ All Meandra-specific exceptions inherit from this class, enabling
 unified error handling and structured error information.
 
 * **Parameters:**
-  * **message** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Human-readable error message.
+  * **message** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Human-readable error message.
   * **\*\*details** (*Any*) – Additional structured error information.
 
 <a id="meandra.core.errors.MeandraError.to_dict"></a>
@@ -508,7 +512,7 @@ Convert exception to a dictionary for structured logging.
 * **Returns:**
   Structured error representation.
 * **Return type:**
-  Dict[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]
+  Dict[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]
 
 <a id="meandra.core.errors.WorkflowError"></a>
 
@@ -519,8 +523,8 @@ Bases: [`MeandraError`](#meandra.core.errors.MeandraError)
 Base exception for workflow-related errors.
 
 * **Parameters:**
-  * **message** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Human-readable error message.
-  * **workflow_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the workflow that encountered the error.
+  * **message** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Human-readable error message.
+  * **workflow_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the workflow that encountered the error.
   * **\*\*details** (*Any*) – Additional structured error information.
 
 <a id="meandra.core.errors.NodeExecutionError"></a>
@@ -532,10 +536,10 @@ Bases: [`WorkflowError`](#meandra.core.errors.WorkflowError)
 Raised when a node fails during execution.
 
 * **Parameters:**
-  * **message** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Human-readable error message.
-  * **workflow_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the workflow that encountered the error.
-  * **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node that failed.
-  * **original_error** (*Optional* *[*[*Exception*](https://docs.python.org/3/library/exceptions.html#Exception) *]*) – The underlying exception that caused the failure.
+  * **message** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Human-readable error message.
+  * **workflow_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the workflow that encountered the error.
+  * **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node that failed.
+  * **original_error** (*Optional* *[*[*Exception*](https://docs.python.org/3/builtins/exceptions.html#Exception) *]*) – The underlying exception that caused the failure.
   * **\*\*details** (*Any*) – Additional structured error information.
 
 <a id="meandra.core.errors.NodeExecutionError.to_dict"></a>
@@ -547,7 +551,7 @@ Convert exception to a dictionary for structured logging.
 * **Returns:**
   Structured error representation.
 * **Return type:**
-  Dict[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]
+  Dict[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]
 
 <a id="meandra.core.errors.DependencyResolutionError"></a>
 
@@ -558,10 +562,10 @@ Bases: [`WorkflowError`](#meandra.core.errors.WorkflowError)
 Raised when workflow dependencies cannot be resolved.
 
 * **Parameters:**
-  * **message** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Human-readable error message.
-  * **workflow_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the workflow that encountered the error.
-  * **cycle** (*Optional* *[**List* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]* *]*) – List of node names involved in a dependency cycle, if applicable.
-  * **missing** (*Optional* *[**List* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]* *]*) – List of missing dependency names, if applicable.
+  * **message** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Human-readable error message.
+  * **workflow_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the workflow that encountered the error.
+  * **cycle** (*Optional* *[**List* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]* *]*) – List of node names involved in a dependency cycle, if applicable.
+  * **missing** (*Optional* *[**List* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]* *]*) – List of missing dependency names, if applicable.
   * **\*\*details** (*Any*) – Additional structured error information.
 
 <a id="meandra.core.errors.DependencyResolutionError.to_dict"></a>
@@ -573,7 +577,7 @@ Convert exception to a dictionary for structured logging.
 * **Returns:**
   Structured error representation.
 * **Return type:**
-  Dict[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]
+  Dict[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]
 
 <a id="meandra.core.errors.ValidationError"></a>
 
@@ -584,10 +588,10 @@ Bases: [`WorkflowError`](#meandra.core.errors.WorkflowError)
 Raised when workflow validation fails.
 
 * **Parameters:**
-  * **message** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Human-readable error message.
-  * **workflow_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the workflow that encountered the error.
-  * **errors** (*Optional* *[**List* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]* *]*) – List of validation error messages.
-  * **warnings** (*Optional* *[**List* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]* *]*) – List of validation warning messages.
+  * **message** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Human-readable error message.
+  * **workflow_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the workflow that encountered the error.
+  * **errors** (*Optional* *[**List* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]* *]*) – List of validation error messages.
+  * **warnings** (*Optional* *[**List* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]* *]*) – List of validation warning messages.
   * **\*\*details** (*Any*) – Additional structured error information.
 
 <a id="meandra.core.errors.ValidationError.to_dict"></a>
@@ -599,7 +603,7 @@ Convert exception to a dictionary for structured logging.
 * **Returns:**
   Structured error representation.
 * **Return type:**
-  Dict[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]
+  Dict[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]
 
 <a id="meandra.core.errors.CheckpointError"></a>
 
@@ -610,9 +614,9 @@ Bases: [`MeandraError`](#meandra.core.errors.MeandraError)
 Raised when checkpoint operations fail.
 
 * **Parameters:**
-  * **message** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Human-readable error message.
-  * **operation** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – The checkpoint operation that failed (e.g., ‘save’, ‘load’, ‘delete’).
-  * **checkpoint_id** (*Optional* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – ID of the checkpoint involved, if applicable.
+  * **message** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Human-readable error message.
+  * **operation** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – The checkpoint operation that failed (e.g., ‘save’, ‘load’, ‘delete’).
+  * **checkpoint_id** (*Optional* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – ID of the checkpoint involved, if applicable.
   * **\*\*details** (*Any*) – Additional structured error information.
 
 <a id="meandra.core.errors.TimeoutError"></a>
@@ -624,10 +628,10 @@ Bases: [`TimeoutError`](#meandra.core.errors.TimeoutError), [`MeandraError`](#me
 Raised when an operation exceeds its time limit.
 
 * **Parameters:**
-  * **message** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Human-readable error message.
-  * **timeout_seconds** ([*float*](https://docs.python.org/3/library/functions.html#float)) – The timeout that was exceeded.
-  * **operation** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Description of the operation that timed out.
-  * **elapsed_seconds** (*Optional* *[*[*float*](https://docs.python.org/3/library/functions.html#float) *]*) – Actual elapsed time before timeout, if known.
+  * **message** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Human-readable error message.
+  * **timeout_seconds** ([*float*](https://docs.python.org/3/builtins/functions.html#float)) – The timeout that was exceeded.
+  * **operation** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Description of the operation that timed out.
+  * **elapsed_seconds** (*Optional* *[*[*float*](https://docs.python.org/3/builtins/functions.html#float) *]*) – Actual elapsed time before timeout, if known.
   * **\*\*details** (*Any*) – Additional structured error information.
 
 <a id="meandra.core.errors.ConfigurationError"></a>
@@ -639,8 +643,8 @@ Bases: [`MeandraError`](#meandra.core.errors.MeandraError)
 Raised when configuration is invalid or missing.
 
 * **Parameters:**
-  * **message** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Human-readable error message.
-  * **config_key** (*Optional* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – The configuration key that caused the error, if applicable.
+  * **message** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Human-readable error message.
+  * **config_key** (*Optional* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – The configuration key that caused the error, if applicable.
   * **\*\*details** (*Any*) – Additional structured error information.
 
 <a id="meandra.core.errors.RetryExhaustedError"></a>
@@ -652,9 +656,9 @@ Bases: [`MeandraError`](#meandra.core.errors.MeandraError)
 Raised when all retry attempts have been exhausted.
 
 * **Parameters:**
-  * **message** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Human-readable error message.
-  * **attempts** ([*int*](https://docs.python.org/3/library/functions.html#int)) – Number of attempts made.
-  * **last_error** ([*Exception*](https://docs.python.org/3/library/exceptions.html#Exception)) – The last exception that occurred.
+  * **message** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Human-readable error message.
+  * **attempts** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Number of attempts made.
+  * **last_error** ([*Exception*](https://docs.python.org/3/builtins/exceptions.html#Exception)) – The last exception that occurred.
   * **\*\*details** (*Any*) – Additional structured error information.
 
 <a id="meandra.core.errors.RetryExhaustedError.to_dict"></a>
@@ -666,4 +670,4 @@ Convert exception to a dictionary for structured logging.
 * **Returns:**
   Structured error representation.
 * **Return type:**
-  Dict[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]
+  Dict[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]

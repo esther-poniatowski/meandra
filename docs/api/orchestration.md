@@ -20,7 +20,7 @@ Workflow execution orchestration.
 
 ### *class* meandra.orchestration.orchestrator.HookEvent(\*values)
 
-Bases: [`str`](https://docs.python.org/3/library/stdtypes.html#str), [`Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
+Bases: [`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
 
 Lifecycle events for workflow execution.
 
@@ -53,10 +53,10 @@ Bases: [`NodeExecutionError`](core.md#meandra.core.errors.NodeExecutionError)
 Raised when workflow execution fails.
 
 * **Parameters:**
-  * **message** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Human-readable error description.
-  * **workflow_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the workflow that failed.
-  * **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node that caused the failure.
-  * **original_error** ([*Exception*](https://docs.python.org/3/library/exceptions.html#Exception)) – The underlying exception.
+  * **message** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Human-readable error description.
+  * **workflow_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the workflow that failed.
+  * **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node that caused the failure.
+  * **original_error** ([*Exception*](https://docs.python.org/3/builtins/exceptions.html#Exception)) – The underlying exception.
 
 <a id="meandra.orchestration.orchestrator.Orchestrator"></a>
 
@@ -77,35 +77,35 @@ Execute a workflow with given inputs.
 
 * **Parameters:**
   * **workflow** ([*Workflow*](core.md#meandra.core.workflow.Workflow)) – The workflow to execute.
-  * **inputs** (*Dict* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]*) – Initial inputs for the workflow.
+  * **inputs** (*Dict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]*) – Initial inputs for the workflow.
 * **Returns:**
   All outputs from all nodes.
 * **Return type:**
-  Dict[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]
+  Dict[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]
 
 <a id="meandra.orchestration.orchestrator.WorkflowState"></a>
 
 ### *class* meandra.orchestration.orchestrator.WorkflowState(inputs, artifacts=<factory>, node_outputs=<factory>)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Explicit runtime state segmented into workflow inputs and produced artifacts.
 
 <a id="meandra.orchestration.orchestrator.WorkflowState.inputs"></a>
 
-#### inputs *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]*
+#### inputs *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]*
 
 Initial workflow inputs.
 
 <a id="meandra.orchestration.orchestrator.WorkflowState.artifacts"></a>
 
-#### artifacts *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]*
+#### artifacts *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]*
 
 Outputs produced by executed nodes.
 
 <a id="meandra.orchestration.orchestrator.WorkflowState.node_outputs"></a>
 
-#### node_outputs *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]]*
+#### node_outputs *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]]*
 
 Per-node output mapping.
 
@@ -116,8 +116,8 @@ Per-node output mapping.
 Create a state from a checkpoint snapshot merged with new inputs.
 
 * **Parameters:**
-  * **inputs** (*Dict* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]*) – New inputs to overlay on the resumed state.
-  * **snapshot** (*Dict* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Dict* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]* *]*) – Serialized checkpoint containing prior inputs and artifacts.
+  * **inputs** (*Dict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]*) – New inputs to overlay on the resumed state.
+  * **snapshot** (*Dict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Dict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]* *]*) – Serialized checkpoint containing prior inputs and artifacts.
 * **Returns:**
   Reconstituted state ready for resumed execution.
 * **Return type:**
@@ -132,7 +132,7 @@ Return the full context of inputs and artifacts.
 * **Returns:**
   Merged mapping of workflow inputs and produced artifacts.
 * **Return type:**
-  Dict[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]
+  Dict[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]
 
 <a id="meandra.orchestration.orchestrator.WorkflowState.record_node_outputs"></a>
 
@@ -142,7 +142,7 @@ Store outputs produced by a node.
 
 * **Parameters:**
   * **node** ([*Node*](core.md#meandra.core.node.Node)) – The node that produced the outputs.
-  * **outputs** (*Dict* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]*) – Mapping of output names to values.
+  * **outputs** (*Dict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]*) – Mapping of output names to values.
 
 <a id="meandra.orchestration.orchestrator.WorkflowState.snapshot"></a>
 
@@ -153,13 +153,13 @@ Serialize the current state for checkpointing.
 * **Returns:**
   Mapping with `inputs` and `artifacts` keys.
 * **Return type:**
-  Dict[[str](https://docs.python.org/3/library/stdtypes.html#str), Dict[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]
+  Dict[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Dict[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]
 
 <a id="meandra.orchestration.orchestrator.InputResolver"></a>
 
 ### *class* meandra.orchestration.orchestrator.InputResolver
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Resolve node inputs from the explicit workflow state.
 
@@ -176,13 +176,13 @@ Determine the inputs for a node from the current workflow state.
 * **Returns:**
   Resolved input mapping for the node.
 * **Return type:**
-  Dict[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]
+  Dict[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]
 
 <a id="meandra.orchestration.orchestrator.LifecycleEvents"></a>
 
 ### *class* meandra.orchestration.orchestrator.LifecycleEvents
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Manage lifecycle hooks separately from execution policy.
 
@@ -220,13 +220,13 @@ Fire all callbacks registered for an event.
 
 ### *class* meandra.orchestration.orchestrator.ResumePolicy(checkpoint_manager, enabled)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Build explicit resume plans from checkpoint state.
 
 * **Parameters:**
   * **checkpoint_manager** (*Optional* *[*[*CheckpointManager*](checkpoint.md#meandra.checkpoint.manager.CheckpointManager) *]*) – Manager for loading checkpoint data, or `None` to disable.
-  * **enabled** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – Whether resume-from-checkpoint is active.
+  * **enabled** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Whether resume-from-checkpoint is active.
 
 <a id="meandra.orchestration.orchestrator.ResumePolicy.load"></a>
 
@@ -245,7 +245,7 @@ Attempt to load a resume plan for the given workflow.
 
 ### *class* meandra.orchestration.orchestrator.ExecutionEngine(\*, lifecycle, input_resolver, checkpoint_manager, progress_tracker, retry_config, fail_fast, max_workers)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Runtime engine composed from smaller collaborators instead of one sink object.
 
@@ -255,8 +255,8 @@ Runtime engine composed from smaller collaborators instead of one sink object.
   * **checkpoint_manager** (*Optional* *[*[*CheckpointManager*](checkpoint.md#meandra.checkpoint.manager.CheckpointManager) *]*) – Manager for persisting node checkpoints, or `None`.
   * **progress_tracker** (*Optional* *[*[*ProgressTracker*](monitoring.md#meandra.monitoring.progress.ProgressTracker) *]*) – Tracker for execution progress reporting, or `None`.
   * **retry_config** (*Optional* *[*[*RetryConfig*](monitoring.md#meandra.monitoring.retry.RetryConfig) *]*) – Retry policy for node execution, or `None`.
-  * **fail_fast** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – If `True`, abort the workflow on the first node failure.
-  * **max_workers** (*Optional* *[*[*int*](https://docs.python.org/3/library/functions.html#int) *]*) – Maximum threads for parallel layer execution, or `None` for serial.
+  * **fail_fast** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – If `True`, abort the workflow on the first node failure.
+  * **max_workers** (*Optional* *[*[*int*](https://docs.python.org/3/builtins/functions.html#int) *]*) – Maximum threads for parallel layer execution, or `None` for serial.
 
 <a id="meandra.orchestration.orchestrator.ExecutionEngine.run"></a>
 
@@ -267,9 +267,9 @@ Execute all layers of a workflow.
 * **Parameters:**
   * **workflow** ([*Workflow*](core.md#meandra.core.workflow.Workflow)) – The workflow being executed.
   * **layers** (*List* *[**List* *[*[*Node*](core.md#meandra.core.node.Node) *]* *]*) – Topologically sorted layers of nodes.
-  * **inputs** (*Dict* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]*) – Initial workflow inputs.
+  * **inputs** (*Dict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]*) – Initial workflow inputs.
   * **state_tracker** ([*StateTracker*](monitoring.md#meandra.monitoring.state_tracker.StateTracker)) – Tracker for per-node execution state.
-  * **run_id** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Unique identifier for this execution run.
+  * **run_id** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Unique identifier for this execution run.
   * **resume_plan** (*Optional* *[*[*ResumePlan*](checkpoint.md#meandra.checkpoint.manager.ResumePlan) *]*) – Plan describing which nodes to skip on resume, or `None`.
 * **Returns:**
   Final state containing all inputs and produced artifacts.
@@ -290,9 +290,9 @@ Execute workflows using explicit runtime services and a scheduler.
   * **checkpoint_manager** (*Optional* *[*[*CheckpointManager*](checkpoint.md#meandra.checkpoint.manager.CheckpointManager) *]*) – Manager for persisting node checkpoints, or `None`.
   * **progress_tracker** (*Optional* *[*[*ProgressTracker*](monitoring.md#meandra.monitoring.progress.ProgressTracker) *]*) – Tracker for execution progress reporting, or `None`.
   * **retry_config** (*Optional* *[*[*RetryConfig*](monitoring.md#meandra.monitoring.retry.RetryConfig) *]*) – Retry policy for node execution, or `None`.
-  * **fail_fast** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – If `True`, abort the workflow on the first node failure.
-  * **resume_from_checkpoint** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – Whether to attempt resuming from the latest checkpoint.
-  * **max_workers** (*Optional* *[*[*int*](https://docs.python.org/3/library/functions.html#int) *]*) – Maximum threads for parallel layer execution, or `None` for serial.
+  * **fail_fast** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – If `True`, abort the workflow on the first node failure.
+  * **resume_from_checkpoint** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Whether to attempt resuming from the latest checkpoint.
+  * **max_workers** (*Optional* *[*[*int*](https://docs.python.org/3/builtins/functions.html#int) *]*) – Maximum threads for parallel layer execution, or `None` for serial.
 
 <a id="meandra.orchestration.orchestrator.SchedulingOrchestrator.add_hook"></a>
 
@@ -322,8 +322,8 @@ Execute a workflow with given inputs.
 
 * **Parameters:**
   * **workflow** ([*Workflow*](core.md#meandra.core.workflow.Workflow)) – The workflow to execute.
-  * **inputs** (*Dict* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]*  *|* [*ConfigProvider*](configuration.md#meandra.configuration.mod.ConfigProvider)) – Initial inputs or a configuration provider to resolve.
+  * **inputs** (*Dict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]*  *|* [*ConfigProvider*](configuration.md#meandra.configuration.mod.ConfigProvider)) – Initial inputs or a configuration provider to resolve.
 * **Returns:**
   All outputs from all nodes.
 * **Return type:**
-  Dict[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]
+  Dict[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]

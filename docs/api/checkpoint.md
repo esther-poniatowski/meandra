@@ -20,55 +20,55 @@ Checkpoint management for workflow resumption.
 
 ### *class* meandra.checkpoint.manager.CheckpointInfo(checkpoint_id, workflow_name, node_name, node_index, run_id, timestamp, workflow_hash=None, completed_nodes=())
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Summary information about a checkpoint.
 
 <a id="meandra.checkpoint.manager.CheckpointInfo.checkpoint_id"></a>
 
-#### checkpoint_id *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### checkpoint_id *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Unique checkpoint identifier.
 
 <a id="meandra.checkpoint.manager.CheckpointInfo.workflow_name"></a>
 
-#### workflow_name *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### workflow_name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Name of the workflow.
 
 <a id="meandra.checkpoint.manager.CheckpointInfo.node_name"></a>
 
-#### node_name *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### node_name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Name of the node that was checkpointed.
 
 <a id="meandra.checkpoint.manager.CheckpointInfo.node_index"></a>
 
-#### node_index *: [int](https://docs.python.org/3/library/functions.html#int)*
+#### node_index *: [int](https://docs.python.org/3/builtins/functions.html#int)*
 
 Index of the node in execution order.
 
 <a id="meandra.checkpoint.manager.CheckpointInfo.run_id"></a>
 
-#### run_id *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### run_id *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Unique run identifier.
 
 <a id="meandra.checkpoint.manager.CheckpointInfo.timestamp"></a>
 
-#### timestamp *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### timestamp *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Timestamp of the checkpoint.
 
 <a id="meandra.checkpoint.manager.CheckpointInfo.workflow_hash"></a>
 
-#### workflow_hash *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### workflow_hash *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Hash of the workflow structure at checkpoint time.
 
 <a id="meandra.checkpoint.manager.CheckpointInfo.completed_nodes"></a>
 
-#### completed_nodes *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...]* *= ()*
+#### completed_nodes *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]* *= ()*
 
 Names of nodes completed before this checkpoint.
 
@@ -76,7 +76,7 @@ Names of nodes completed before this checkpoint.
 
 ### *class* meandra.checkpoint.manager.Checkpoint(info, data, context, state)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 A loaded checkpoint with data and metadata.
 
@@ -94,13 +94,13 @@ Node output data.
 
 <a id="meandra.checkpoint.manager.Checkpoint.context"></a>
 
-#### context *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]*
+#### context *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]*
 
 Execution context saved with the checkpoint.
 
 <a id="meandra.checkpoint.manager.Checkpoint.state"></a>
 
-#### state *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]]*
+#### state *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]]*
 
 Workflow state at checkpoint time.
 
@@ -108,37 +108,37 @@ Workflow state at checkpoint time.
 
 ### *class* meandra.checkpoint.manager.ResumePlan(checkpoint_id, run_id, completed_nodes, context, state)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Explicit plan describing how a workflow may safely resume.
 
 <a id="meandra.checkpoint.manager.ResumePlan.checkpoint_id"></a>
 
-#### checkpoint_id *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### checkpoint_id *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Identifier of the checkpoint to resume from.
 
 <a id="meandra.checkpoint.manager.ResumePlan.run_id"></a>
 
-#### run_id *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### run_id *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Run identifier for the resumed execution.
 
 <a id="meandra.checkpoint.manager.ResumePlan.completed_nodes"></a>
 
-#### completed_nodes *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...]*
+#### completed_nodes *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]*
 
 Names of nodes already completed.
 
 <a id="meandra.checkpoint.manager.ResumePlan.context"></a>
 
-#### context *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]*
+#### context *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]*
 
 Execution context to restore.
 
 <a id="meandra.checkpoint.manager.ResumePlan.state"></a>
 
-#### state *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]]*
+#### state *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]]*
 
 Workflow state to restore.
 
@@ -146,7 +146,7 @@ Workflow state to restore.
 
 ### *class* meandra.checkpoint.manager.CheckpointManager(storage)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Manage workflow checkpoints for resumption.
 
@@ -179,8 +179,8 @@ loading, and managing checkpoints during workflow execution.
 Create a checkpoint manager with filesystem storage.
 
 * **Parameters:**
-  * **base_dir** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Base directory for checkpoint storage.
-  * **retention** ([*int*](https://docs.python.org/3/library/functions.html#int)) – Number of checkpoints to retain per workflow.
+  * **base_dir** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Base directory for checkpoint storage.
+  * **retention** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Number of checkpoints to retain per workflow.
 * **Returns:**
   Manager with `FileSystemStorage` backend.
 * **Return type:**
@@ -193,19 +193,19 @@ Create a checkpoint manager with filesystem storage.
 Save a checkpoint after node execution.
 
 * **Parameters:**
-  * **workflow_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the workflow.
-  * **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node that produced the data.
-  * **node_index** ([*int*](https://docs.python.org/3/library/functions.html#int)) – Index of the node in execution order.
+  * **workflow_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the workflow.
+  * **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node that produced the data.
+  * **node_index** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Index of the node in execution order.
   * **data** (*Any*) – Node output data to checkpoint.
-  * **run_id** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Unique run identifier.
-  * **context** (*Optional* *[**Dict* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]* *]*) – Full execution context to save for resumption.
-  * **workflow_hash** (*Optional* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – Hash of the workflow structure for compatibility checks.
-  * **workflow_state** (*Optional* *[**Dict* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Dict* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]* *]* *]*) – Full workflow state to persist.
-  * **completed_nodes** (*Optional* *[**List* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]* *]*) – Names of nodes completed so far.
+  * **run_id** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Unique run identifier.
+  * **context** (*Optional* *[**Dict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]* *]*) – Full execution context to save for resumption.
+  * **workflow_hash** (*Optional* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – Hash of the workflow structure for compatibility checks.
+  * **workflow_state** (*Optional* *[**Dict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Dict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]* *]* *]*) – Full workflow state to persist.
+  * **completed_nodes** (*Optional* *[**List* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]* *]*) – Names of nodes completed so far.
 * **Returns:**
   Checkpoint identifier.
 * **Return type:**
-  [str](https://docs.python.org/3/library/stdtypes.html#str)
+  [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 <a id="meandra.checkpoint.manager.CheckpointManager.load"></a>
 
@@ -214,7 +214,7 @@ Save a checkpoint after node execution.
 Load a specific checkpoint.
 
 * **Parameters:**
-  **checkpoint_id** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Checkpoint identifier.
+  **checkpoint_id** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Checkpoint identifier.
 * **Returns:**
   Loaded checkpoint, or None if not found.
 * **Return type:**
@@ -227,7 +227,7 @@ Load a specific checkpoint.
 Load the most recent checkpoint for a workflow.
 
 * **Parameters:**
-  **workflow_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the workflow.
+  **workflow_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the workflow.
 * **Returns:**
   Most recent checkpoint, or None if none exist.
 * **Return type:**
@@ -240,8 +240,8 @@ Load the most recent checkpoint for a workflow.
 Load the most recent checkpoint for a specific run.
 
 * **Parameters:**
-  * **workflow_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the workflow.
-  * **run_id** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Run identifier to match.
+  * **workflow_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the workflow.
+  * **run_id** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Run identifier to match.
 * **Returns:**
   Most recent checkpoint for the run, or None if none exist.
 * **Return type:**
@@ -254,7 +254,7 @@ Load the most recent checkpoint for a specific run.
 List all checkpoints for a workflow.
 
 * **Parameters:**
-  **workflow_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the workflow.
+  **workflow_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the workflow.
 * **Returns:**
   List of checkpoint metadata, sorted by timestamp (newest first).
 * **Return type:**
@@ -267,7 +267,7 @@ List all checkpoints for a workflow.
 Delete a checkpoint.
 
 * **Parameters:**
-  **checkpoint_id** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Checkpoint identifier.
+  **checkpoint_id** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Checkpoint identifier.
 
 <a id="meandra.checkpoint.manager.CheckpointManager.clear_workflow"></a>
 
@@ -276,11 +276,11 @@ Delete a checkpoint.
 Delete all checkpoints for a workflow.
 
 * **Parameters:**
-  **workflow_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the workflow.
+  **workflow_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the workflow.
 * **Returns:**
   Number of checkpoints deleted.
 * **Return type:**
-  [int](https://docs.python.org/3/library/functions.html#int)
+  [int](https://docs.python.org/3/builtins/functions.html#int)
 
 <a id="meandra.checkpoint.manager.CheckpointManager.build_resume_plan"></a>
 
@@ -312,63 +312,63 @@ Storage backends for checkpoints.
 
 ### *class* meandra.checkpoint.storage.CheckpointMetadata(checkpoint_id, workflow_name, node_name, node_index, run_id, timestamp, data_path, workflow_hash=None, completed_nodes=None)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Metadata for a checkpoint.
 
 <a id="meandra.checkpoint.storage.CheckpointMetadata.checkpoint_id"></a>
 
-#### checkpoint_id *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### checkpoint_id *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Unique identifier for the checkpoint.
 
 <a id="meandra.checkpoint.storage.CheckpointMetadata.workflow_name"></a>
 
-#### workflow_name *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### workflow_name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Name of the workflow.
 
 <a id="meandra.checkpoint.storage.CheckpointMetadata.node_name"></a>
 
-#### node_name *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### node_name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Name of the node that produced the data.
 
 <a id="meandra.checkpoint.storage.CheckpointMetadata.node_index"></a>
 
-#### node_index *: [int](https://docs.python.org/3/library/functions.html#int)*
+#### node_index *: [int](https://docs.python.org/3/builtins/functions.html#int)*
 
 Index of the node in execution order.
 
 <a id="meandra.checkpoint.storage.CheckpointMetadata.run_id"></a>
 
-#### run_id *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### run_id *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Unique run identifier.
 
 <a id="meandra.checkpoint.storage.CheckpointMetadata.timestamp"></a>
 
-#### timestamp *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### timestamp *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 ISO-format timestamp of checkpoint creation.
 
 <a id="meandra.checkpoint.storage.CheckpointMetadata.data_path"></a>
 
-#### data_path *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### data_path *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Path to the serialized data file.
 
 <a id="meandra.checkpoint.storage.CheckpointMetadata.workflow_hash"></a>
 
-#### workflow_hash *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### workflow_hash *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Hash of the workflow definition, or None.
 
 <a id="meandra.checkpoint.storage.CheckpointMetadata.completed_nodes"></a>
 
-#### completed_nodes *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= None*
+#### completed_nodes *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-Names of nodes completed at checkpoint time.
+Names of nodes completed at checkpoint time, or None.
 
 <a id="meandra.checkpoint.storage.CheckpointMetadata.to_dict"></a>
 
@@ -379,7 +379,7 @@ Convert to dictionary.
 * **Returns:**
   Dictionary representation of the metadata.
 * **Return type:**
-  [dict](https://docs.python.org/3/library/stdtypes.html#dict)
+  Dict[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]
 
 <a id="meandra.checkpoint.storage.CheckpointMetadata.from_dict"></a>
 
@@ -388,7 +388,7 @@ Convert to dictionary.
 Create from dictionary.
 
 * **Parameters:**
-  **data** ([*dict*](https://docs.python.org/3/library/stdtypes.html#dict)) – Dictionary containing checkpoint metadata fields.
+  **data** (*Dict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]*) – Dictionary containing checkpoint metadata fields.
 * **Returns:**
   New instance populated from the dictionary.
 * **Return type:**
@@ -411,17 +411,17 @@ Storage backends handle the persistence of checkpoint data and metadata.
 Save checkpoint data.
 
 * **Parameters:**
-  * **workflow_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the workflow.
-  * **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node that produced the data.
-  * **node_index** ([*int*](https://docs.python.org/3/library/functions.html#int)) – Index of the node in execution order.
+  * **workflow_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the workflow.
+  * **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node that produced the data.
+  * **node_index** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Index of the node in execution order.
   * **data** (*Any*) – Data to checkpoint.
-  * **run_id** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Unique run identifier.
-  * **workflow_hash** (*Optional* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – Hash of the workflow definition.
-  * **completed_nodes** (*Optional* *[**List* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]* *]*) – Names of nodes completed so far.
+  * **run_id** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Unique run identifier.
+  * **workflow_hash** (*Optional* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – Hash of the workflow definition.
+  * **completed_nodes** (*Optional* *[**List* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]* *]*) – Names of nodes completed so far.
 * **Returns:**
   Checkpoint identifier.
 * **Return type:**
-  [str](https://docs.python.org/3/library/stdtypes.html#str)
+  [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 <a id="meandra.checkpoint.storage.CheckpointStorage.load"></a>
 
@@ -430,7 +430,7 @@ Save checkpoint data.
 Load checkpoint data.
 
 * **Parameters:**
-  **checkpoint_id** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Checkpoint identifier.
+  **checkpoint_id** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Checkpoint identifier.
 * **Returns:**
   Loaded data.
 * **Return type:**
@@ -443,7 +443,7 @@ Load checkpoint data.
 List all checkpoints for a workflow.
 
 * **Parameters:**
-  **workflow_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the workflow.
+  **workflow_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the workflow.
 * **Returns:**
   List of checkpoint metadata, sorted by timestamp (newest first).
 * **Return type:**
@@ -456,7 +456,7 @@ List all checkpoints for a workflow.
 Delete a checkpoint.
 
 * **Parameters:**
-  **checkpoint_id** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Checkpoint identifier.
+  **checkpoint_id** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Checkpoint identifier.
 
 <a id="meandra.checkpoint.storage.CheckpointStorage.get_metadata"></a>
 
@@ -465,7 +465,7 @@ Delete a checkpoint.
 Get metadata for a checkpoint.
 
 * **Parameters:**
-  **checkpoint_id** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Checkpoint identifier.
+  **checkpoint_id** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Checkpoint identifier.
 * **Returns:**
   Checkpoint metadata, or None if not found.
 * **Return type:**
@@ -489,8 +489,8 @@ Directory structure:
         data.pkl.gz
 
 * **Parameters:**
-  * **base_dir** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *|* *Path*) – Base directory for checkpoint storage.
-  * **retention** ([*int*](https://docs.python.org/3/library/functions.html#int)) – Number of checkpoints to retain per workflow (0 = unlimited).
+  * **base_dir** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* *Path*) – Base directory for checkpoint storage.
+  * **retention** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Number of checkpoints to retain per workflow (0 = unlimited).
 
 ### Examples
 
@@ -507,17 +507,17 @@ Directory structure:
 Save checkpoint data to filesystem.
 
 * **Parameters:**
-  * **workflow_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the workflow.
-  * **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node that produced the data.
-  * **node_index** ([*int*](https://docs.python.org/3/library/functions.html#int)) – Index of the node in execution order.
+  * **workflow_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the workflow.
+  * **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node that produced the data.
+  * **node_index** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Index of the node in execution order.
   * **data** (*Any*) – Data to checkpoint.
-  * **run_id** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Unique run identifier.
-  * **workflow_hash** (*Optional* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – Hash of the workflow definition.
-  * **completed_nodes** (*Optional* *[**List* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]* *]*) – Names of nodes completed so far.
+  * **run_id** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Unique run identifier.
+  * **workflow_hash** (*Optional* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – Hash of the workflow definition.
+  * **completed_nodes** (*Optional* *[**List* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]* *]*) – Names of nodes completed so far.
 * **Returns:**
   Checkpoint identifier.
 * **Return type:**
-  [str](https://docs.python.org/3/library/stdtypes.html#str)
+  [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 <a id="meandra.checkpoint.storage.FileSystemStorage.load"></a>
 
@@ -526,7 +526,7 @@ Save checkpoint data to filesystem.
 Load checkpoint data from filesystem.
 
 * **Parameters:**
-  **checkpoint_id** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Checkpoint identifier.
+  **checkpoint_id** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Checkpoint identifier.
 * **Returns:**
   Loaded data.
 * **Return type:**
@@ -539,7 +539,7 @@ Load checkpoint data from filesystem.
 List all checkpoints for a workflow.
 
 * **Parameters:**
-  **workflow_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the workflow.
+  **workflow_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the workflow.
 * **Returns:**
   List of checkpoint metadata, sorted by timestamp (newest first).
 * **Return type:**
@@ -552,7 +552,7 @@ List all checkpoints for a workflow.
 Delete a checkpoint from filesystem.
 
 * **Parameters:**
-  **checkpoint_id** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Checkpoint identifier.
+  **checkpoint_id** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Checkpoint identifier.
 
 <a id="meandra.checkpoint.storage.FileSystemStorage.get_metadata"></a>
 
@@ -561,7 +561,7 @@ Delete a checkpoint from filesystem.
 Get metadata for a checkpoint.
 
 * **Parameters:**
-  **checkpoint_id** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Checkpoint identifier.
+  **checkpoint_id** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Checkpoint identifier.
 * **Returns:**
   Checkpoint metadata, or None if not found.
 * **Return type:**

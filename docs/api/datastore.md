@@ -20,37 +20,37 @@ Data catalog for named dataset management.
 
 ### *class* meandra.datastore.catalog.DatasetEntry(name, path_template, handler=None, description='', metadata=<factory>)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Entry in the data catalog.
 
 <a id="meandra.datastore.catalog.DatasetEntry.name"></a>
 
-#### name *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Logical name for the dataset.
 
 <a id="meandra.datastore.catalog.DatasetEntry.path_template"></a>
 
-#### path_template *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### path_template *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Path template with optional placeholders.
 
 <a id="meandra.datastore.catalog.DatasetEntry.handler"></a>
 
-#### handler *: [IOHandler](#meandra.datastore.io_handlers.IOHandler) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### handler *: [IOHandler](#meandra.datastore.io_handlers.IOHandler) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Handler for this dataset.
 
 <a id="meandra.datastore.catalog.DatasetEntry.description"></a>
 
-#### description *: [str](https://docs.python.org/3/library/stdtypes.html#str)* *= ''*
+#### description *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)* *= ''*
 
 Description of the dataset.
 
 <a id="meandra.datastore.catalog.DatasetEntry.metadata"></a>
 
-#### metadata *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]*
+#### metadata *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]*
 
 Additional metadata for the entry.
 
@@ -80,13 +80,13 @@ Placeholders with defaults (date, timestamp) are excluded.
 * **Returns:**
   Set of required placeholder keys.
 * **Return type:**
-  Set[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  Set[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 <a id="meandra.datastore.catalog.DataCatalog"></a>
 
 ### *class* meandra.datastore.catalog.DataCatalog(base_dir=None, registry=None)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Named dataset registry with path templating.
 
@@ -95,7 +95,7 @@ logical names to file paths and handlers. It supports path templating
 for dynamic path resolution.
 
 * **Parameters:**
-  * **base_dir** (*Optional* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *|* *Path* *]*) – Base directory for relative paths.
+  * **base_dir** (*Optional* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* *Path* *]*) – Base directory for relative paths.
   * **registry** (*Optional* *[*[*HandlerRegistry*](#meandra.datastore.io_handlers.HandlerRegistry) *]*) – Handler registry for format detection.
 
 ### Examples
@@ -126,14 +126,14 @@ With explicit handler:
 Register a dataset in the catalog.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Logical name for the dataset.
-  * **path_template** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Path template with optional placeholders ({run_id}, {date}, etc.).
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Logical name for the dataset.
+  * **path_template** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Path template with optional placeholders ({run_id}, {date}, etc.).
     Relative paths are resolved against base_dir.
   * **handler** (*Optional* *[*[*IOHandler*](#meandra.datastore.io_handlers.IOHandler) *]*) – Handler for this dataset. If None, inferred from extension.
-  * **description** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Optional description of the dataset.
+  * **description** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Optional description of the dataset.
   * **\*\*metadata** (*Any*) – Additional metadata to store with the entry.
 * **Raises:**
-  [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If a dataset with the same name is already registered.
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If a dataset with the same name is already registered.
 
 <a id="meandra.datastore.catalog.DataCatalog.unregister"></a>
 
@@ -142,7 +142,7 @@ Register a dataset in the catalog.
 Remove a dataset from the catalog.
 
 * **Parameters:**
-  **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the dataset to remove.
+  **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the dataset to remove.
 
 <a id="meandra.datastore.catalog.DataCatalog.get_entry"></a>
 
@@ -151,13 +151,13 @@ Remove a dataset from the catalog.
 Get a dataset entry by name.
 
 * **Parameters:**
-  **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the dataset.
+  **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the dataset.
 * **Returns:**
   The dataset entry.
 * **Return type:**
   [DatasetEntry](#meandra.datastore.catalog.DatasetEntry)
 * **Raises:**
-  [**KeyError**](https://docs.python.org/3/library/exceptions.html#KeyError) – If dataset is not registered.
+  [**KeyError**](https://docs.python.org/3/builtins/exceptions.html#KeyError) – If dataset is not registered.
 
 <a id="meandra.datastore.catalog.DataCatalog.get_path"></a>
 
@@ -166,7 +166,7 @@ Get a dataset entry by name.
 Get the resolved path for a dataset.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the dataset.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the dataset.
   * **\*\*kwargs** (*Any*) – Values for path template placeholders.
 * **Returns:**
   Resolved path.
@@ -180,7 +180,7 @@ Get the resolved path for a dataset.
 Save data to a registered dataset.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the dataset.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the dataset.
   * **data** (*Any*) – Data to save.
   * **\*\*kwargs** (*Any*) – Values for path template placeholders.
 * **Returns:**
@@ -195,7 +195,7 @@ Save data to a registered dataset.
 Load data from a registered dataset.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the dataset.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the dataset.
   * **\*\*kwargs** (*Any*) – Values for path template placeholders.
 * **Returns:**
   Loaded data.
@@ -209,12 +209,12 @@ Load data from a registered dataset.
 Check if a dataset file exists.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the dataset.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the dataset.
   * **\*\*kwargs** (*Any*) – Values for path template placeholders.
 * **Returns:**
   True if the file exists.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 <a id="meandra.datastore.catalog.DataCatalog.list_datasets"></a>
 
@@ -225,7 +225,7 @@ List all registered datasets.
 * **Returns:**
   Mapping of names to dataset entries.
 * **Return type:**
-  Dict[[str](https://docs.python.org/3/library/stdtypes.html#str), [DatasetEntry](#meandra.datastore.catalog.DatasetEntry)]
+  Dict[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [DatasetEntry](#meandra.datastore.catalog.DatasetEntry)]
 
 <a id="meandra.datastore.catalog.DataCatalog.required_placeholders"></a>
 
@@ -234,11 +234,11 @@ List all registered datasets.
 Return required placeholders for one dataset or all datasets.
 
 * **Parameters:**
-  **name** (*Optional* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – If provided, return placeholders for a single dataset.
+  **name** (*Optional* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – If provided, return placeholders for a single dataset.
 * **Returns:**
   Placeholder keys per dataset, or a single set for one dataset.
 * **Return type:**
-  Dict[[str](https://docs.python.org/3/library/stdtypes.html#str), Set[[str](https://docs.python.org/3/library/stdtypes.html#str)]] | Set[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  Dict[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Set[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]] | Set[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 <a id="module-meandra.datastore.io_handlers"></a>
 
@@ -265,7 +265,7 @@ operations for data persistence.
 
 <a id="meandra.datastore.io_handlers.IOHandler.EXTENSIONS"></a>
 
-#### EXTENSIONS *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= []*
+#### EXTENSIONS *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= []*
 
 File extensions this handler supports.
 
@@ -276,11 +276,11 @@ File extensions this handler supports.
 Check if this handler supports the given file path.
 
 * **Parameters:**
-  **path** (*Union* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Path* *]*) – Path to the file.
+  **path** (*Union* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Path* *]*) – Path to the file.
 * **Returns:**
   True if this handler supports the file extension.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 <a id="meandra.datastore.io_handlers.IOHandler.read"></a>
 
@@ -289,7 +289,7 @@ Check if this handler supports the given file path.
 Read data from a file.
 
 * **Parameters:**
-  **path** (*Union* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Path* *]*) – Path to the file.
+  **path** (*Union* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Path* *]*) – Path to the file.
 * **Returns:**
   Loaded data.
 * **Return type:**
@@ -302,7 +302,7 @@ Read data from a file.
 Write data to a file.
 
 * **Parameters:**
-  * **path** (*Union* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Path* *]*) – Path to the file.
+  * **path** (*Union* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Path* *]*) – Path to the file.
   * **data** (*Any*) – Data to write.
 
 <a id="meandra.datastore.io_handlers.PickleHandler"></a>
@@ -325,7 +325,7 @@ Supports arbitrary Python objects via pickle serialization.
 
 <a id="meandra.datastore.io_handlers.PickleHandler.EXTENSIONS"></a>
 
-#### EXTENSIONS *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= ['.pkl', '.pickle']*
+#### EXTENSIONS *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= ['.pkl', '.pickle']*
 
 File extensions this handler supports.
 
@@ -336,7 +336,7 @@ File extensions this handler supports.
 Read pickled data from file.
 
 * **Parameters:**
-  **path** (*Union* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Path* *]*) – Path to the file.
+  **path** (*Union* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Path* *]*) – Path to the file.
 * **Returns:**
   Deserialized Python object.
 * **Return type:**
@@ -349,7 +349,7 @@ Read pickled data from file.
 Write data to pickle file.
 
 * **Parameters:**
-  * **path** (*Union* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Path* *]*) – Path to the file.
+  * **path** (*Union* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Path* *]*) – Path to the file.
   * **data** (*Any*) – Data to write.
 
 <a id="meandra.datastore.io_handlers.NumpyHandler"></a>
@@ -372,7 +372,7 @@ Supports .npy (single array) and .npz (multiple arrays) formats.
 
 <a id="meandra.datastore.io_handlers.NumpyHandler.EXTENSIONS"></a>
 
-#### EXTENSIONS *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= ['.npy', '.npz']*
+#### EXTENSIONS *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= ['.npy', '.npz']*
 
 File extensions this handler supports.
 
@@ -383,7 +383,7 @@ File extensions this handler supports.
 Read NumPy array(s) from file.
 
 * **Parameters:**
-  **path** (*Union* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Path* *]*) – Path to the file.
+  **path** (*Union* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Path* *]*) – Path to the file.
 * **Returns:**
   Loaded array or dict of arrays.
 * **Return type:**
@@ -396,7 +396,7 @@ Read NumPy array(s) from file.
 Write NumPy array(s) to file.
 
 * **Parameters:**
-  * **path** (*Union* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Path* *]*) – Path to the file.
+  * **path** (*Union* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Path* *]*) – Path to the file.
   * **data** (*Any*) – Data to write.
 
 <a id="meandra.datastore.io_handlers.JSONHandler"></a>
@@ -410,7 +410,7 @@ Handler for JSON files.
 Suitable for configuration and simple nested structures.
 
 * **Parameters:**
-  **indent** ([*int*](https://docs.python.org/3/library/functions.html#int)) – Number of spaces for JSON indentation.
+  **indent** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Number of spaces for JSON indentation.
 
 ### Examples
 
@@ -422,7 +422,7 @@ Suitable for configuration and simple nested structures.
 
 <a id="meandra.datastore.io_handlers.JSONHandler.EXTENSIONS"></a>
 
-#### EXTENSIONS *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= ['.json']*
+#### EXTENSIONS *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= ['.json']*
 
 File extensions this handler supports.
 
@@ -433,7 +433,7 @@ File extensions this handler supports.
 Read JSON data from file.
 
 * **Parameters:**
-  **path** (*Union* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Path* *]*) – Path to the file.
+  **path** (*Union* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Path* *]*) – Path to the file.
 * **Returns:**
   Deserialized JSON data.
 * **Return type:**
@@ -446,7 +446,7 @@ Read JSON data from file.
 Write data to JSON file.
 
 * **Parameters:**
-  * **path** (*Union* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Path* *]*) – Path to the file.
+  * **path** (*Union* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Path* *]*) – Path to the file.
   * **data** (*Any*) – Data to write.
 
 <a id="meandra.datastore.io_handlers.YAMLHandler"></a>
@@ -469,7 +469,7 @@ Suitable for configuration and human-readable data.
 
 <a id="meandra.datastore.io_handlers.YAMLHandler.EXTENSIONS"></a>
 
-#### EXTENSIONS *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= ['.yaml', '.yml']*
+#### EXTENSIONS *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= ['.yaml', '.yml']*
 
 File extensions this handler supports.
 
@@ -480,7 +480,7 @@ File extensions this handler supports.
 Read YAML data from file.
 
 * **Parameters:**
-  **path** (*Union* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Path* *]*) – Path to the file.
+  **path** (*Union* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Path* *]*) – Path to the file.
 * **Returns:**
   Deserialized YAML data.
 * **Return type:**
@@ -493,14 +493,14 @@ Read YAML data from file.
 Write data to YAML file.
 
 * **Parameters:**
-  * **path** (*Union* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Path* *]*) – Path to the file.
+  * **path** (*Union* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Path* *]*) – Path to the file.
   * **data** (*Any*) – Data to write.
 
 <a id="meandra.datastore.io_handlers.HandlerRegistry"></a>
 
 ### *class* meandra.datastore.io_handlers.HandlerRegistry(register_defaults=True)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Registry of IOHandlers by file extension.
 
@@ -508,7 +508,7 @@ Provides isolation for handler registration, avoiding global state.
 Each registry instance maintains its own set of handlers.
 
 * **Parameters:**
-  **register_defaults** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – If True, register default handlers on creation.
+  **register_defaults** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – If True, register default handlers on creation.
 
 ### Examples
 
@@ -540,13 +540,13 @@ Register the default handlers (Pickle, Numpy, JSON, YAML).
 Get appropriate handler for a file path.
 
 * **Parameters:**
-  **path** (*Union* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Path* *]*) – File path.
+  **path** (*Union* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Path* *]*) – File path.
 * **Returns:**
   Handler for the file format.
 * **Return type:**
   [IOHandler](#meandra.datastore.io_handlers.IOHandler)
 * **Raises:**
-  [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If no handler supports the file extension.
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If no handler supports the file extension.
 
 <a id="meandra.datastore.io_handlers.HandlerRegistry.read"></a>
 
@@ -555,7 +555,7 @@ Get appropriate handler for a file path.
 Read data from a file using the appropriate handler.
 
 * **Parameters:**
-  **path** (*Union* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Path* *]*) – File path.
+  **path** (*Union* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Path* *]*) – File path.
 * **Returns:**
   Loaded data.
 * **Return type:**
@@ -568,7 +568,7 @@ Read data from a file using the appropriate handler.
 Write data to a file using the appropriate handler.
 
 * **Parameters:**
-  * **path** (*Union* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Path* *]*) – File path.
+  * **path** (*Union* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Path* *]*) – File path.
   * **data** (*Any*) – Data to write.
 
 <a id="meandra.datastore.io_handlers.HandlerRegistry.clear"></a>
@@ -579,14 +579,14 @@ Clear all registered handlers.
 
 <a id="meandra.datastore.io_handlers.HandlerRegistry.extensions"></a>
 
-#### *property* extensions *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### *property* extensions *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 List of registered extensions.
 
 * **Returns:**
   Registered file extensions.
 * **Return type:**
-  List[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  List[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 <a id="meandra.datastore.io_handlers.register_handler"></a>
 
@@ -618,13 +618,13 @@ Useful for test isolation – ensures no cross-test handler leakage.
 Get appropriate handler for a file path.
 
 * **Parameters:**
-  **path** (*Union* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Path* *]*) – File path.
+  **path** (*Union* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Path* *]*) – File path.
 * **Returns:**
   Handler for the file format.
 * **Return type:**
   [IOHandler](#meandra.datastore.io_handlers.IOHandler)
 * **Raises:**
-  [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If no handler supports the file extension.
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If no handler supports the file extension.
 
 <a id="meandra.datastore.io_handlers.read_file"></a>
 
@@ -633,7 +633,7 @@ Get appropriate handler for a file path.
 Read data from a file using the appropriate handler.
 
 * **Parameters:**
-  **path** (*Union* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Path* *]*) – File path.
+  **path** (*Union* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Path* *]*) – File path.
 * **Returns:**
   Loaded data.
 * **Return type:**
@@ -646,5 +646,5 @@ Read data from a file using the appropriate handler.
 Write data to a file using the appropriate handler.
 
 * **Parameters:**
-  * **path** (*Union* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Path* *]*) – File path.
+  * **path** (*Union* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Path* *]*) – File path.
   * **data** (*Any*) – Data to write.

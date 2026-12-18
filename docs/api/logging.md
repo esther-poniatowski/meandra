@@ -20,7 +20,7 @@ Logging configuration and utilities.
 
 ### *class* meandra.logging.config.LogLevel(\*values)
 
-Bases: [`str`](https://docs.python.org/3/library/stdtypes.html#str), [`Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
+Bases: [`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
 
 Log level enumeration.
 
@@ -56,9 +56,9 @@ Injects workflow execution context (run_id, workflow_name, node_name)
 when available.
 
 * **Parameters:**
-  * **fmt** (*Optional* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – Log format string. If None, uses a default structured format.
-  * **datefmt** (*Optional* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – Date format string. If None, uses `%Y-%m-%d %H:%M:%S`.
-  * **include_context** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – Whether to include workflow context in log messages. Default True.
+  * **fmt** (*Optional* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – Log format string. If None, uses a default structured format.
+  * **datefmt** (*Optional* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – Date format string. If None, uses `%Y-%m-%d %H:%M:%S`.
+  * **include_context** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Whether to include workflow context in log messages. Default True.
 
 <a id="meandra.logging.config.StructuredFormatter.__init__"></a>
 
@@ -77,7 +77,7 @@ Format a log record with optional workflow context.
 * **Returns:**
   Formatted log message.
 * **Return type:**
-  [str](https://docs.python.org/3/library/stdtypes.html#str)
+  [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 <a id="meandra.logging.config.configure_logging"></a>
 
@@ -86,11 +86,11 @@ Format a log record with optional workflow context.
 Configure logging for Meandra.
 
 * **Parameters:**
-  * **level** ([*LogLevel*](#meandra.logging.config.LogLevel) *|* [*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Minimum log level. Default is INFO.
+  * **level** ([*LogLevel*](#meandra.logging.config.LogLevel) *|* [*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Minimum log level. Default is INFO.
   * **stream** (*Optional* *[**TextIO* *]*) – Stream for console output. Default is sys.stderr.
-  * **log_file** (*Optional* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – Path to log file. If provided, logs are also written to file.
-  * **include_context** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – Whether to include workflow context in log messages. Default True.
-  * **format_string** (*Optional* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – Custom format string. If None, uses structured format.
+  * **log_file** (*Optional* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – Path to log file. If provided, logs are also written to file.
+  * **include_context** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Whether to include workflow context in log messages. Default True.
+  * **format_string** (*Optional* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – Custom format string. If None, uses structured format.
 
 ### Examples
 
@@ -106,7 +106,7 @@ Configure logging for Meandra.
 Get a logger for a Meandra module.
 
 * **Parameters:**
-  **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Logger name (typically \_\_name_\_ of the module).
+  **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Logger name (typically \_\_name_\_ of the module).
 * **Returns:**
   Configured logger instance.
 * **Return type:**
@@ -136,7 +136,7 @@ Execution context for structured logging.
 
 ### *class* meandra.logging.context.LogContext(run_id=None, workflow_name=None, node_name=None, start_time=<factory>)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Execution context for workflow logging.
 
@@ -145,38 +145,38 @@ injection into log messages.
 
 <a id="meandra.logging.context.LogContext.run_id"></a>
 
-#### run_id *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### run_id *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Unique identifier for the current run.
 
 <a id="meandra.logging.context.LogContext.workflow_name"></a>
 
-#### workflow_name *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### workflow_name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Name of the currently executing workflow.
 
 <a id="meandra.logging.context.LogContext.node_name"></a>
 
-#### node_name *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### node_name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Name of the currently executing node.
 
 <a id="meandra.logging.context.LogContext.start_time"></a>
 
-#### start_time *: [float](https://docs.python.org/3/library/functions.html#float) | [None](https://docs.python.org/3/library/constants.html#None)*
+#### start_time *: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 Unix timestamp when execution started.
 
 <a id="meandra.logging.context.LogContext.elapsed_seconds"></a>
 
-#### *property* elapsed_seconds *: [float](https://docs.python.org/3/library/functions.html#float)*
+#### *property* elapsed_seconds *: [float](https://docs.python.org/3/builtins/functions.html#float)*
 
 Return elapsed time since start in seconds.
 
 * **Returns:**
   Elapsed time in seconds.
 * **Return type:**
-  [float](https://docs.python.org/3/library/functions.html#float)
+  [float](https://docs.python.org/3/builtins/functions.html#float)
 
 <a id="meandra.logging.context.LogContext.with_node"></a>
 
@@ -185,7 +185,7 @@ Return elapsed time since start in seconds.
 Create a new context with the specified node.
 
 * **Parameters:**
-  **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node.
+  **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node.
 * **Returns:**
   New context with the node set.
 * **Return type:**
@@ -198,8 +198,8 @@ Create a new context with the specified node.
 Create a new context with workflow information.
 
 * **Parameters:**
-  * **workflow_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the workflow.
-  * **run_id** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Unique identifier for the run.
+  * **workflow_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the workflow.
+  * **run_id** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Unique identifier for the run.
 * **Returns:**
   New context with workflow information.
 * **Return type:**
@@ -235,14 +235,14 @@ Clear the current context, resetting to defaults.
 
 ### *class* meandra.logging.context.LogContextManager(run_id=None, workflow_name=None, node_name=None)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Context manager for scoped log context.
 
 * **Parameters:**
-  * **run_id** (*Optional* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – Unique identifier for the current run.
-  * **workflow_name** (*Optional* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – Name of the currently executing workflow.
-  * **node_name** (*Optional* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – Name of the currently executing node.
+  * **run_id** (*Optional* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – Unique identifier for the current run.
+  * **workflow_name** (*Optional* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – Name of the currently executing workflow.
+  * **node_name** (*Optional* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – Name of the currently executing node.
 
 ### Examples
 

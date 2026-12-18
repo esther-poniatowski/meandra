@@ -47,7 +47,7 @@ workflows programmatically.
 
 ### *class* meandra.api.fluent.StepBuilder(func, name=None, inputs=<factory>, outputs=<factory>, dependencies=<factory>, is_checkpointable=False, accepts_context=False, input_contract=None, output_contract=None)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Fluent builder for creating a Node.
 
@@ -60,53 +60,53 @@ Fluent builder for creating a Node.
 
 <a id="meandra.api.fluent.StepBuilder.func"></a>
 
-#### func *: [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[[Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], [Any](https://docs.python.org/3/library/typing.html#typing.Any)]*
+#### func *: [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[[Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], [Any](https://docs.python.org/3/library/typing.html#typing.Any)]*
 
 The function to execute for this node.
 
 <a id="meandra.api.fluent.StepBuilder.name"></a>
 
-#### name *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Node name. If None, uses function name.
 
 <a id="meandra.api.fluent.StepBuilder.inputs"></a>
 
-#### inputs *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### inputs *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Input keys the node expects.
 
 <a id="meandra.api.fluent.StepBuilder.outputs"></a>
 
-#### outputs *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### outputs *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Output keys the node produces.
 
 <a id="meandra.api.fluent.StepBuilder.dependencies"></a>
 
-#### dependencies *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### dependencies *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Names of nodes this node depends on.
 
 <a id="meandra.api.fluent.StepBuilder.is_checkpointable"></a>
 
-#### is_checkpointable *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### is_checkpointable *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 Whether the node supports checkpointing.
 
 <a id="meandra.api.fluent.StepBuilder.accepts_context"></a>
 
-#### accepts_context *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### accepts_context *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 Whether the node receives full context.
 
 <a id="meandra.api.fluent.StepBuilder.input_contract"></a>
 
-#### input_contract *: [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[[Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], [None](https://docs.python.org/3/library/constants.html#None)] | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### input_contract *: [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[[Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], [None](https://docs.python.org/3/builtins/constants.html#None)] | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 <a id="meandra.api.fluent.StepBuilder.output_contract"></a>
 
-#### output_contract *: [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[[Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], [None](https://docs.python.org/3/library/constants.html#None)] | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### output_contract *: [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[[Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], [None](https://docs.python.org/3/builtins/constants.html#None)] | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 <a id="meandra.api.fluent.StepBuilder.named"></a>
 
@@ -115,7 +115,7 @@ Whether the node receives full context.
 Set the node name.
 
 * **Parameters:**
-  **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name to assign to the node.
+  **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name to assign to the node.
 * **Returns:**
   Self for chaining.
 * **Return type:**
@@ -128,7 +128,7 @@ Set the node name.
 Specify input keys.
 
 * **Parameters:**
-  **\*keys** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Input key names.
+  **\*keys** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Input key names.
 * **Returns:**
   Self for chaining.
 * **Return type:**
@@ -141,7 +141,7 @@ Specify input keys.
 Specify output keys.
 
 * **Parameters:**
-  **\*keys** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Output key names.
+  **\*keys** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Output key names.
 * **Returns:**
   Self for chaining.
 * **Return type:**
@@ -154,7 +154,7 @@ Specify output keys.
 Specify dependency node names.
 
 * **Parameters:**
-  **\*names** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Names of upstream nodes this step depends on.
+  **\*names** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Names of upstream nodes this step depends on.
 * **Returns:**
   Self for chaining.
 * **Return type:**
@@ -167,7 +167,7 @@ Specify dependency node names.
 Set whether the node is checkpointable.
 
 * **Parameters:**
-  **flag** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – Enable or disable checkpointing.
+  **flag** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Enable or disable checkpointing.
 * **Returns:**
   Self for chaining.
 * **Return type:**
@@ -180,7 +180,7 @@ Set whether the node is checkpointable.
 Set whether the node accepts full context.
 
 * **Parameters:**
-  **flag** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – Enable or disable full context passing.
+  **flag** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Enable or disable full context passing.
 * **Returns:**
   Self for chaining.
 * **Return type:**
@@ -193,7 +193,7 @@ Set whether the node accepts full context.
 Set input validation contract.
 
 * **Parameters:**
-  **contract** (*Callable* *[* *[**Dict* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]* *]* *,* *None* *]*) – Callable that validates node inputs.
+  **contract** (*Callable* *[* *[**Dict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]* *]* *,* *None* *]*) – Callable that validates node inputs.
 * **Returns:**
   Self for chaining.
 * **Return type:**
@@ -206,7 +206,7 @@ Set input validation contract.
 Set output validation contract.
 
 * **Parameters:**
-  **contract** (*Callable* *[* *[**Dict* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]* *]* *,* *None* *]*) – Callable that validates node outputs.
+  **contract** (*Callable* *[* *[**Dict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]* *]* *,* *None* *]*) – Callable that validates node outputs.
 * **Returns:**
   Self for chaining.
 * **Return type:**
@@ -238,7 +238,7 @@ Convert the fluent builder into the canonical node specification.
 
 ### *class* meandra.api.fluent.PipelineBuilder(name, steps=<factory>)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Fluent builder for creating a Workflow.
 
@@ -255,7 +255,7 @@ Fluent builder for creating a Workflow.
 
 <a id="meandra.api.fluent.PipelineBuilder.name"></a>
 
-#### name *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Workflow name.
 
@@ -307,7 +307,7 @@ Compile the fluent pipeline into the canonical workflow specification.
 Create a StepBuilder from a callable.
 
 * **Parameters:**
-  **func** (*Callable* *[* *[**Dict* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]* *]* *,* *Any* *]*) – Function to wrap as a node.
+  **func** (*Callable* *[* *[**Dict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]* *]* *,* *Any* *]*) – Function to wrap as a node.
 * **Returns:**
   Builder for configuring the node.
 * **Return type:**
@@ -326,7 +326,7 @@ Create a StepBuilder from a callable.
 Create a PipelineBuilder.
 
 * **Parameters:**
-  **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name for the workflow.
+  **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name for the workflow.
 * **Returns:**
   Builder for configuring the workflow.
 * **Return type:**
@@ -388,7 +388,7 @@ Decorating a class to create a pipeline:
 
 ### *class* meandra.api.decorators.NodeSpec(func, name=None, inputs=<factory>, outputs=<factory>, dependencies=<factory>, is_checkpointable=False, accepts_context=False, input_contract=None, output_contract=None)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Specification for a node created by the @node decorator.
 
@@ -400,49 +400,49 @@ The decorated function.
 
 <a id="meandra.api.decorators.NodeSpec.name"></a>
 
-#### name *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Node name. If None, uses function name.
 
 <a id="meandra.api.decorators.NodeSpec.inputs"></a>
 
-#### inputs *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### inputs *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Input keys the node expects.
 
 <a id="meandra.api.decorators.NodeSpec.outputs"></a>
 
-#### outputs *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### outputs *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Output keys the node produces.
 
 <a id="meandra.api.decorators.NodeSpec.dependencies"></a>
 
-#### dependencies *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### dependencies *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Names of nodes this node depends on.
 
 <a id="meandra.api.decorators.NodeSpec.is_checkpointable"></a>
 
-#### is_checkpointable *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### is_checkpointable *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 Whether the node supports checkpointing.
 
 <a id="meandra.api.decorators.NodeSpec.accepts_context"></a>
 
-#### accepts_context *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### accepts_context *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 Whether the node receives full context.
 
 <a id="meandra.api.decorators.NodeSpec.input_contract"></a>
 
-#### input_contract *: [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[[Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], [None](https://docs.python.org/3/library/constants.html#None)] | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### input_contract *: [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[[Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], [None](https://docs.python.org/3/builtins/constants.html#None)] | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Input validation contract.
 
 <a id="meandra.api.decorators.NodeSpec.output_contract"></a>
 
-#### output_contract *: [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[[Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], [None](https://docs.python.org/3/library/constants.html#None)] | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### output_contract *: [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[[Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], [None](https://docs.python.org/3/builtins/constants.html#None)] | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Output validation contract.
 
@@ -474,7 +474,7 @@ Emits a warning if declared inputs are not in function parameters.
 
 ### meandra.api.decorators.node(func: F) → F
 
-### meandra.api.decorators.node(\*, name: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None) = None, inputs: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)] | [None](https://docs.python.org/3/library/constants.html#None) = None, outputs: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)] | [None](https://docs.python.org/3/library/constants.html#None) = None, depends_on: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/library/stdtypes.html#str)] | [None](https://docs.python.org/3/library/constants.html#None) = None, checkpointable: [bool](https://docs.python.org/3/library/functions.html#bool) = False, accepts_context: [bool](https://docs.python.org/3/library/functions.html#bool) = False, input_contract: [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[[Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], [None](https://docs.python.org/3/library/constants.html#None)] | [None](https://docs.python.org/3/library/constants.html#None) = None, output_contract: [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[[Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], [None](https://docs.python.org/3/library/constants.html#None)] | [None](https://docs.python.org/3/library/constants.html#None) = None) → [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[F], F]
+### meandra.api.decorators.node(\*, name: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, inputs: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, outputs: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, depends_on: [List](https://docs.python.org/3/library/typing.html#typing.List)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, checkpointable: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, accepts_context: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, input_contract: [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[[Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], [None](https://docs.python.org/3/builtins/constants.html#None)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, output_contract: [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[[Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], [None](https://docs.python.org/3/builtins/constants.html#None)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[F], F]
 
 Decorator to mark a function as a workflow node.
 
@@ -494,14 +494,14 @@ Can be used with or without arguments:
 
 * **Parameters:**
   * **func** (*Optional* *[**F* *]* *,* *optional*) – The function to decorate (when used without parentheses).
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Node name. Defaults to function name.
-  * **inputs** (*List* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]* *,* *optional*) – Input keys the node expects.
-  * **outputs** (*List* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]* *,* *optional*) – Output keys the node produces.
-  * **depends_on** (*List* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]* *,* *optional*) – Names of nodes this node depends on.
-  * **checkpointable** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – Whether the node supports checkpointing. Default False.
-  * **accepts_context** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – Whether the node receives full context. Default False.
-  * **input_contract** (*Optional* *[**Callable* *[* *[**Dict* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]* *]* *,* *None* *]* *]*) – Input validation function.
-  * **output_contract** (*Optional* *[**Callable* *[* *[**Dict* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]* *]* *,* *None* *]* *]*) – Output validation function.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Node name. Defaults to function name.
+  * **inputs** (*List* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]* *,* *optional*) – Input keys the node expects.
+  * **outputs** (*List* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]* *,* *optional*) – Output keys the node produces.
+  * **depends_on** (*List* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]* *,* *optional*) – Names of nodes this node depends on.
+  * **checkpointable** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Whether the node supports checkpointing. Default False.
+  * **accepts_context** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Whether the node receives full context. Default False.
+  * **input_contract** (*Optional* *[**Callable* *[* *[**Dict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]* *]* *,* *None* *]* *]*) – Input validation function.
+  * **output_contract** (*Optional* *[**Callable* *[* *[**Dict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]* *]* *,* *None* *]* *]*) – Output validation function.
 * **Returns:**
   The decorated function with node specification attached.
 * **Return type:**
@@ -531,25 +531,25 @@ Check if a function is decorated with @node.
 * **Returns:**
   True if decorated with @node.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 <a id="meandra.api.decorators.PipelineSpec"></a>
 
 ### *class* meandra.api.decorators.PipelineSpec(name, cls, node_specs=<factory>)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Specification for a pipeline created by the @pipeline decorator.
 
 <a id="meandra.api.decorators.PipelineSpec.name"></a>
 
-#### name *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Pipeline name.
 
 <a id="meandra.api.decorators.PipelineSpec.cls"></a>
 
-#### cls *: [Type](https://docs.python.org/3/library/typing.html#typing.Type)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/library/constants.html#None)*
+#### cls *: [Type](https://docs.python.org/3/library/typing.html#typing.Type)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 The decorated class when applicable.
 
@@ -567,8 +567,8 @@ Build a Workflow from the pipeline specification.
 
 * **Parameters:**
   * **instance** (*Optional* *[**Any* *]*) – Instance to bind methods to. If None, creates a new instance.
-  * **validate** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – Whether to validate the workflow after building. Default False.
-  * **available_inputs** (*Optional* *[*[*set*](https://docs.python.org/3/library/stdtypes.html#set) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]* *]*) – Set of input names available from outside the pipeline.
+  * **validate** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Whether to validate the workflow after building. Default False.
+  * **available_inputs** (*Optional* *[*[*set*](https://docs.python.org/3/builtins/stdtypes.html#set) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]* *]*) – Set of input names available from outside the pipeline.
 * **Returns:**
   Configured Workflow instance.
 * **Return type:**
@@ -583,7 +583,7 @@ Return workflow inputs expected from outside the pipeline.
 * **Returns:**
   Input names not produced by any node in the pipeline.
 * **Return type:**
-  [set](https://docs.python.org/3/library/stdtypes.html#set)[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  [set](https://docs.python.org/3/builtins/stdtypes.html#set)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 <a id="meandra.api.decorators.pipeline"></a>
 
@@ -607,7 +607,7 @@ Discovers @node decorated methods and assembles them into a workflow.
 
 * **Parameters:**
   * **cls** (*Optional* *[**Type* *[**Any* *]* *]*) – The class to decorate (when used without parentheses).
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Pipeline name. Defaults to class name.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Pipeline name. Defaults to class name.
 * **Returns:**
   The decorated class with pipeline specification attached.
 * **Return type:**
@@ -637,7 +637,7 @@ Check if a class is decorated with @pipeline.
 * **Returns:**
   True if decorated with @pipeline.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 <a id="meandra.api.decorators.build_workflow"></a>
 
@@ -648,13 +648,13 @@ Build a Workflow from a @pipeline decorated class.
 * **Parameters:**
   * **pipeline_cls** (*Type* *[**Any* *]*) – Class decorated with @pipeline.
   * **instance** (*Optional* *[**Any* *]*) – Instance to use. If None, creates a new instance.
-  * **validate** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – Whether to validate the workflow after building. Default False.
-  * **available_inputs** (*Optional* *[*[*set*](https://docs.python.org/3/library/stdtypes.html#set) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]* *]*) – Set of input names available from outside the pipeline.
-  * **init_args** (*Optional* *[*[*tuple*](https://docs.python.org/3/library/stdtypes.html#tuple) *[**Any* *,*  *...* *]* *]*) – Positional arguments for class instantiation.
-  * **init_kwargs** (*Optional* *[**Dict* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]* *]*) – Keyword arguments for class instantiation.
+  * **validate** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Whether to validate the workflow after building. Default False.
+  * **available_inputs** (*Optional* *[*[*set*](https://docs.python.org/3/builtins/stdtypes.html#set) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]* *]*) – Set of input names available from outside the pipeline.
+  * **init_args** (*Optional* *[*[*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple) *[**Any* *,*  *...* *]* *]*) – Positional arguments for class instantiation.
+  * **init_kwargs** (*Optional* *[**Dict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]* *]*) – Keyword arguments for class instantiation.
 * **Returns:**
   Configured Workflow instance.
 * **Return type:**
   [Workflow](core.md#meandra.core.workflow.Workflow)
 * **Raises:**
-  [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If class is not decorated with @pipeline.
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If class is not decorated with @pipeline.

@@ -39,11 +39,11 @@ handling of type arguments via get_origin and get_args.
 
 * **Parameters:**
   * **value** (*Any*) – The value to check.
-  * **expected** (*Type*) – The expected type, which may be a generic type.
+  * **expected** (*Type* *[**Any* *]*) – The expected type, which may be a generic type.
 * **Returns:**
   True if the value matches the expected type.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 ### Examples
 

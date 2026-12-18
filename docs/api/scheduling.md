@@ -82,7 +82,7 @@ Resolve node dependencies using Kahn’s algorithm.
   List[List[[Node](core.md#meandra.core.node.Node)]]
 * **Raises:**
   * [**DependencyResolutionError**](core.md#meandra.core.errors.DependencyResolutionError) – If the workflow contains circular dependencies.
-  * [**KeyError**](https://docs.python.org/3/library/exceptions.html#KeyError) – If a dependency references a non-existent node.
+  * [**KeyError**](https://docs.python.org/3/builtins/exceptions.html#KeyError) – If a dependency references a non-existent node.
 
 <a id="meandra.scheduling.scheduler.DAGScheduler.get_execution_order"></a>
 

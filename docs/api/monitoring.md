@@ -20,13 +20,13 @@ Progress tracking for workflow execution.
 
 ### *class* meandra.monitoring.progress.NodeProgress(name, status=NodeState.PENDING, start_time=None, end_time=None, error=None)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Progress information for a single node.
 
 <a id="meandra.monitoring.progress.NodeProgress.name"></a>
 
-#### name *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Name of the node.
 
@@ -38,38 +38,38 @@ Current execution status of the node.
 
 <a id="meandra.monitoring.progress.NodeProgress.start_time"></a>
 
-#### start_time *: [float](https://docs.python.org/3/library/functions.html#float) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### start_time *: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Timestamp when the node started executing.
 
 <a id="meandra.monitoring.progress.NodeProgress.end_time"></a>
 
-#### end_time *: [float](https://docs.python.org/3/library/functions.html#float) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### end_time *: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Timestamp when the node finished executing.
 
 <a id="meandra.monitoring.progress.NodeProgress.error"></a>
 
-#### error *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### error *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Error message if the node failed.
 
 <a id="meandra.monitoring.progress.NodeProgress.duration_seconds"></a>
 
-#### *property* duration_seconds *: [float](https://docs.python.org/3/library/functions.html#float) | [None](https://docs.python.org/3/library/constants.html#None)*
+#### *property* duration_seconds *: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 Return execution duration in seconds, if completed.
 
 * **Returns:**
   Duration in seconds, or None if the node has not started.
 * **Return type:**
-  [float](https://docs.python.org/3/library/functions.html#float) or None
+  [float](https://docs.python.org/3/builtins/functions.html#float) or None
 
 <a id="meandra.monitoring.progress.ProgressTracker"></a>
 
 ### *class* meandra.monitoring.progress.ProgressTracker(workflow_name, total_nodes, nodes=<factory>, callbacks=<factory>, start_time=None, end_time=None)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Track progress of workflow execution.
 
@@ -88,99 +88,99 @@ Progress: 20%
 
 <a id="meandra.monitoring.progress.ProgressTracker.workflow_name"></a>
 
-#### workflow_name *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### workflow_name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Name of the workflow being tracked.
 
 <a id="meandra.monitoring.progress.ProgressTracker.total_nodes"></a>
 
-#### total_nodes *: [int](https://docs.python.org/3/library/functions.html#int)*
+#### total_nodes *: [int](https://docs.python.org/3/builtins/functions.html#int)*
 
 Total number of nodes in the workflow.
 
 <a id="meandra.monitoring.progress.ProgressTracker.nodes"></a>
 
-#### nodes *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [NodeProgress](#meandra.monitoring.progress.NodeProgress)]*
+#### nodes *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [NodeProgress](#meandra.monitoring.progress.NodeProgress)]*
 
 <a id="meandra.monitoring.progress.ProgressTracker.callbacks"></a>
 
-#### callbacks *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[[ProgressTracker](#meandra.monitoring.progress.ProgressTracker)], [None](https://docs.python.org/3/library/constants.html#None)]]*
+#### callbacks *: [List](https://docs.python.org/3/library/typing.html#typing.List)[[Callable](https://docs.python.org/3/library/typing.html#typing.Callable)[[[ProgressTracker](#meandra.monitoring.progress.ProgressTracker)], [None](https://docs.python.org/3/builtins/constants.html#None)]]*
 
 Functions to call on progress updates.
 
 <a id="meandra.monitoring.progress.ProgressTracker.start_time"></a>
 
-#### start_time *: [float](https://docs.python.org/3/library/functions.html#float) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### start_time *: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 <a id="meandra.monitoring.progress.ProgressTracker.end_time"></a>
 
-#### end_time *: [float](https://docs.python.org/3/library/functions.html#float) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### end_time *: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 <a id="meandra.monitoring.progress.ProgressTracker.completed_count"></a>
 
-#### *property* completed_count *: [int](https://docs.python.org/3/library/functions.html#int)*
+#### *property* completed_count *: [int](https://docs.python.org/3/builtins/functions.html#int)*
 
 Return number of completed nodes.
 
 * **Returns:**
   Count of nodes with completed or skipped status.
 * **Return type:**
-  [int](https://docs.python.org/3/library/functions.html#int)
+  [int](https://docs.python.org/3/builtins/functions.html#int)
 
 <a id="meandra.monitoring.progress.ProgressTracker.failed_count"></a>
 
-#### *property* failed_count *: [int](https://docs.python.org/3/library/functions.html#int)*
+#### *property* failed_count *: [int](https://docs.python.org/3/builtins/functions.html#int)*
 
 Return number of failed nodes.
 
 * **Returns:**
   Count of nodes with failed status.
 * **Return type:**
-  [int](https://docs.python.org/3/library/functions.html#int)
+  [int](https://docs.python.org/3/builtins/functions.html#int)
 
 <a id="meandra.monitoring.progress.ProgressTracker.running_count"></a>
 
-#### *property* running_count *: [int](https://docs.python.org/3/library/functions.html#int)*
+#### *property* running_count *: [int](https://docs.python.org/3/builtins/functions.html#int)*
 
 Return number of currently running nodes.
 
 * **Returns:**
   Count of nodes with running status.
 * **Return type:**
-  [int](https://docs.python.org/3/library/functions.html#int)
+  [int](https://docs.python.org/3/builtins/functions.html#int)
 
 <a id="meandra.monitoring.progress.ProgressTracker.percentage"></a>
 
-#### *property* percentage *: [float](https://docs.python.org/3/library/functions.html#float)*
+#### *property* percentage *: [float](https://docs.python.org/3/builtins/functions.html#float)*
 
 Return completion percentage (0-100).
 
 * **Returns:**
   Completion percentage from 0 to 100.
 * **Return type:**
-  [float](https://docs.python.org/3/library/functions.html#float)
+  [float](https://docs.python.org/3/builtins/functions.html#float)
 
 <a id="meandra.monitoring.progress.ProgressTracker.elapsed_seconds"></a>
 
-#### *property* elapsed_seconds *: [float](https://docs.python.org/3/library/functions.html#float)*
+#### *property* elapsed_seconds *: [float](https://docs.python.org/3/builtins/functions.html#float)*
 
 Return elapsed time since start in seconds.
 
 * **Returns:**
   Elapsed time in seconds since the workflow started.
 * **Return type:**
-  [float](https://docs.python.org/3/library/functions.html#float)
+  [float](https://docs.python.org/3/builtins/functions.html#float)
 
 <a id="meandra.monitoring.progress.ProgressTracker.is_complete"></a>
 
-#### *property* is_complete *: [bool](https://docs.python.org/3/library/functions.html#bool)*
+#### *property* is_complete *: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
 
 Return True if all nodes have been processed.
 
 * **Returns:**
   True if all nodes are completed or failed.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 <a id="meandra.monitoring.progress.ProgressTracker.add_callback"></a>
 
@@ -207,7 +207,7 @@ Remove a registered callback.
 Mark a node as running.
 
 * **Parameters:**
-  **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to start.
+  **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to start.
 
 <a id="meandra.monitoring.progress.ProgressTracker.complete_node"></a>
 
@@ -216,8 +216,8 @@ Mark a node as running.
 Mark a node as completed.
 
 * **Parameters:**
-  * **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to mark as completed.
-  * **outputs** (*Optional* *[**Dict* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]* *]*) – Output values produced by the node.
+  * **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to mark as completed.
+  * **outputs** (*Optional* *[**Dict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]* *]*) – Output values produced by the node.
 
 <a id="meandra.monitoring.progress.ProgressTracker.fail_node"></a>
 
@@ -226,8 +226,8 @@ Mark a node as completed.
 Mark a node as failed.
 
 * **Parameters:**
-  * **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to mark as failed.
-  * **error** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Error message describing the failure.
+  * **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to mark as failed.
+  * **error** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Error message describing the failure.
 
 <a id="meandra.monitoring.progress.ProgressTracker.skip_node"></a>
 
@@ -236,7 +236,7 @@ Mark a node as failed.
 Mark a node as skipped.
 
 * **Parameters:**
-  **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to mark as skipped.
+  **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to mark as skipped.
 
 <a id="meandra.monitoring.progress.ProgressTracker.finish"></a>
 
@@ -253,7 +253,7 @@ Convert progress state to a dictionary.
 * **Returns:**
   Serialized progress state including node details.
 * **Return type:**
-  Dict[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]
+  Dict[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]
 
 <a id="meandra.monitoring.progress.ProgressTracker.summary"></a>
 
@@ -264,7 +264,7 @@ Return a human-readable summary string.
 * **Returns:**
   Formatted summary of workflow progress.
 * **Return type:**
-  [str](https://docs.python.org/3/library/stdtypes.html#str)
+  [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 <a id="module-meandra.monitoring.retry"></a>
 
@@ -282,43 +282,43 @@ Retry utilities with exponential backoff.
 
 ### *class* meandra.monitoring.retry.RetryConfig(max_attempts=3, base_delay=1.0, max_delay=60.0, exponential_base=2.0, jitter=True, retryable_exceptions=(<class 'Exception'>, ))
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Configuration for retry behavior.
 
 <a id="meandra.monitoring.retry.RetryConfig.max_attempts"></a>
 
-#### max_attempts *: [int](https://docs.python.org/3/library/functions.html#int)* *= 3*
+#### max_attempts *: [int](https://docs.python.org/3/builtins/functions.html#int)* *= 3*
 
 Maximum number of attempts (including initial attempt).
 
 <a id="meandra.monitoring.retry.RetryConfig.base_delay"></a>
 
-#### base_delay *: [float](https://docs.python.org/3/library/functions.html#float)* *= 1.0*
+#### base_delay *: [float](https://docs.python.org/3/builtins/functions.html#float)* *= 1.0*
 
 Initial delay between retries in seconds.
 
 <a id="meandra.monitoring.retry.RetryConfig.max_delay"></a>
 
-#### max_delay *: [float](https://docs.python.org/3/library/functions.html#float)* *= 60.0*
+#### max_delay *: [float](https://docs.python.org/3/builtins/functions.html#float)* *= 60.0*
 
 Maximum delay between retries in seconds.
 
 <a id="meandra.monitoring.retry.RetryConfig.exponential_base"></a>
 
-#### exponential_base *: [float](https://docs.python.org/3/library/functions.html#float)* *= 2.0*
+#### exponential_base *: [float](https://docs.python.org/3/builtins/functions.html#float)* *= 2.0*
 
 Base for exponential backoff calculation.
 
 <a id="meandra.monitoring.retry.RetryConfig.jitter"></a>
 
-#### jitter *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= True*
+#### jitter *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= True*
 
 Whether to add random jitter to delays.
 
 <a id="meandra.monitoring.retry.RetryConfig.retryable_exceptions"></a>
 
-#### retryable_exceptions *: [Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)[[Type](https://docs.python.org/3/library/typing.html#typing.Type)[[Exception](https://docs.python.org/3/library/exceptions.html#Exception)], ...]* *= (<class 'Exception'>,)*
+#### retryable_exceptions *: [Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)[[Type](https://docs.python.org/3/library/typing.html#typing.Type)[[Exception](https://docs.python.org/3/builtins/exceptions.html#Exception)], ...]* *= (<class 'Exception'>,)*
 
 Exception types that should trigger a retry.
 
@@ -331,11 +331,11 @@ Calculate delay for the given attempt number.
 Uses exponential backoff with optional jitter.
 
 * **Parameters:**
-  **attempt** ([*int*](https://docs.python.org/3/library/functions.html#int)) – The attempt number (1-indexed).
+  **attempt** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – The attempt number (1-indexed).
 * **Returns:**
   Delay in seconds before next attempt.
 * **Return type:**
-  [float](https://docs.python.org/3/library/functions.html#float)
+  [float](https://docs.python.org/3/builtins/functions.html#float)
 
 <a id="meandra.monitoring.retry.retry"></a>
 
@@ -344,13 +344,13 @@ Uses exponential backoff with optional jitter.
 Decorator that retries a function with exponential backoff.
 
 * **Parameters:**
-  * **max_attempts** ([*int*](https://docs.python.org/3/library/functions.html#int)) – Maximum number of attempts (including initial attempt). Default 3.
-  * **base_delay** ([*float*](https://docs.python.org/3/library/functions.html#float)) – Initial delay between retries in seconds. Default 1.0.
-  * **max_delay** ([*float*](https://docs.python.org/3/library/functions.html#float)) – Maximum delay between retries in seconds. Default 60.0.
-  * **exponential_base** ([*float*](https://docs.python.org/3/library/functions.html#float)) – Base for exponential backoff calculation. Default 2.0.
-  * **jitter** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – Whether to add random jitter to delays. Default True.
-  * **retryable_exceptions** (*Tuple* *[**Type* *[*[*Exception*](https://docs.python.org/3/library/exceptions.html#Exception) *]* *,*  *...* *]*) – Exception types that should trigger a retry. Default `(Exception,)`.
-  * **on_retry** (*Optional* *[**Callable* *[* *[*[*int*](https://docs.python.org/3/library/functions.html#int) *,* [*Exception*](https://docs.python.org/3/library/exceptions.html#Exception) *,* [*float*](https://docs.python.org/3/library/functions.html#float) *]* *,* *None* *]* *]*) – Callback called before each retry with (attempt, exception, delay).
+  * **max_attempts** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Maximum number of attempts (including initial attempt). Default 3.
+  * **base_delay** ([*float*](https://docs.python.org/3/builtins/functions.html#float)) – Initial delay between retries in seconds. Default 1.0.
+  * **max_delay** ([*float*](https://docs.python.org/3/builtins/functions.html#float)) – Maximum delay between retries in seconds. Default 60.0.
+  * **exponential_base** ([*float*](https://docs.python.org/3/builtins/functions.html#float)) – Base for exponential backoff calculation. Default 2.0.
+  * **jitter** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Whether to add random jitter to delays. Default True.
+  * **retryable_exceptions** (*Tuple* *[**Type* *[*[*Exception*](https://docs.python.org/3/builtins/exceptions.html#Exception) *]* *,*  *...* *]*) – Exception types that should trigger a retry. Default `(Exception,)`.
+  * **on_retry** (*Optional* *[**Callable* *[* *[*[*int*](https://docs.python.org/3/builtins/functions.html#int) *,* [*Exception*](https://docs.python.org/3/builtins/exceptions.html#Exception) *,* [*float*](https://docs.python.org/3/builtins/functions.html#float) *]* *,* *None* *]* *]*) – Callback called before each retry with (attempt, exception, delay).
 * **Returns:**
   Decorated function with retry behavior.
 * **Return type:**
@@ -381,7 +381,7 @@ Execute a function with retry logic.
 * **Parameters:**
   * **func** (*Callable* *[* *...* *,* *T* *]*) – Function to execute.
   * **config** ([*RetryConfig*](#meandra.monitoring.retry.RetryConfig)) – Retry configuration.
-  * **on_retry** (*Optional* *[**Callable* *[* *[*[*int*](https://docs.python.org/3/library/functions.html#int) *,* [*Exception*](https://docs.python.org/3/library/exceptions.html#Exception) *,* [*float*](https://docs.python.org/3/library/functions.html#float) *]* *,* *None* *]* *]*) – Callback called before each retry.
+  * **on_retry** (*Optional* *[**Callable* *[* *[*[*int*](https://docs.python.org/3/builtins/functions.html#int) *,* [*Exception*](https://docs.python.org/3/builtins/exceptions.html#Exception) *,* [*float*](https://docs.python.org/3/builtins/functions.html#float) *]* *,* *None* *]* *]*) – Callback called before each retry.
   * **\*args** (*Any*) – Positional arguments to pass to the function.
   * **\*\*kwargs** (*Any*) – Keyword arguments to pass to the function.
 * **Returns:**
@@ -390,13 +390,13 @@ Execute a function with retry logic.
   T
 * **Raises:**
   * [**RetryExhaustedError**](core.md#meandra.core.errors.RetryExhaustedError) – If all retry attempts are exhausted.
-  * [**Exception**](https://docs.python.org/3/library/exceptions.html#Exception) – If a non-retryable exception is raised.
+  * [**Exception**](https://docs.python.org/3/builtins/exceptions.html#Exception) – If a non-retryable exception is raised.
 
 <a id="meandra.monitoring.retry.RetryContext"></a>
 
 ### *class* meandra.monitoring.retry.RetryContext(config)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Context manager for retryable code blocks.
 
@@ -423,7 +423,7 @@ Context manager for retryable code blocks.
 Record a failure and wait before next attempt.
 
 * **Parameters:**
-  **error** ([*Exception*](https://docs.python.org/3/library/exceptions.html#Exception)) – The exception that caused the failure.
+  **error** ([*Exception*](https://docs.python.org/3/builtins/exceptions.html#Exception)) – The exception that caused the failure.
 
 <a id="module-meandra.monitoring.state_tracker"></a>
 
@@ -441,7 +441,7 @@ Track workflow and node execution state.
 
 ### *class* meandra.monitoring.state_tracker.NodeState(\*values)
 
-Bases: [`str`](https://docs.python.org/3/library/stdtypes.html#str), [`Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
+Bases: [`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
 
 Possible states for a node during execution.
 
@@ -469,13 +469,13 @@ Possible states for a node during execution.
 
 ### *class* meandra.monitoring.state_tracker.NodeExecution(node_name, state=NodeState.PENDING, start_time=None, end_time=None, error=None, outputs=None)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Record of a node execution.
 
 <a id="meandra.monitoring.state_tracker.NodeExecution.node_name"></a>
 
-#### node_name *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### node_name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Name of the executed node.
 
@@ -487,25 +487,25 @@ Current state of the node.
 
 <a id="meandra.monitoring.state_tracker.NodeExecution.start_time"></a>
 
-#### start_time *: [datetime](https://docs.python.org/3/library/datetime.html#datetime.datetime) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### start_time *: [datetime](https://docs.python.org/3/library/datetime.html#datetime.datetime) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Timestamp when execution started.
 
 <a id="meandra.monitoring.state_tracker.NodeExecution.end_time"></a>
 
-#### end_time *: [datetime](https://docs.python.org/3/library/datetime.html#datetime.datetime) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### end_time *: [datetime](https://docs.python.org/3/library/datetime.html#datetime.datetime) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Timestamp when execution ended.
 
 <a id="meandra.monitoring.state_tracker.NodeExecution.error"></a>
 
-#### error *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### error *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Error message if the node failed.
 
 <a id="meandra.monitoring.state_tracker.NodeExecution.outputs"></a>
 
-#### outputs *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### outputs *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Output data produced by the node.
 
@@ -527,7 +527,7 @@ and recovery capabilities.
 Mark a node as running.
 
 * **Parameters:**
-  **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to mark.
+  **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to mark.
 
 <a id="meandra.monitoring.state_tracker.StateTracker.mark_completed"></a>
 
@@ -536,8 +536,8 @@ Mark a node as running.
 Mark a node as completed with outputs.
 
 * **Parameters:**
-  * **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to mark.
-  * **outputs** (*Dict* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]*) – Output data produced by the node.
+  * **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to mark.
+  * **outputs** (*Dict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]*) – Output data produced by the node.
 
 <a id="meandra.monitoring.state_tracker.StateTracker.mark_failed"></a>
 
@@ -546,8 +546,8 @@ Mark a node as completed with outputs.
 Mark a node as failed with error message.
 
 * **Parameters:**
-  * **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to mark.
-  * **error** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Error message describing the failure.
+  * **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to mark.
+  * **error** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Error message describing the failure.
 
 <a id="meandra.monitoring.state_tracker.StateTracker.mark_skipped"></a>
 
@@ -556,7 +556,7 @@ Mark a node as failed with error message.
 Mark a node as skipped.
 
 * **Parameters:**
-  **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to mark.
+  **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to mark.
 
 <a id="meandra.monitoring.state_tracker.StateTracker.get_state"></a>
 
@@ -565,7 +565,7 @@ Mark a node as skipped.
 Get the current state of a node.
 
 * **Parameters:**
-  **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to query.
+  **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to query.
 * **Returns:**
   Current state of the node.
 * **Return type:**
@@ -578,11 +578,11 @@ Get the current state of a node.
 Check if a node has completed successfully.
 
 * **Parameters:**
-  **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to check.
+  **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to check.
 * **Returns:**
   True if the node completed successfully.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 <a id="meandra.monitoring.state_tracker.StateTracker.get_completed_nodes"></a>
 
@@ -593,7 +593,7 @@ Get list of completed node names.
 * **Returns:**
   Names of all completed nodes.
 * **Return type:**
-  List[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  List[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 <a id="meandra.monitoring.state_tracker.InMemoryStateTracker"></a>
 
@@ -606,8 +606,8 @@ Track execution state in memory.
 Suitable for single-run workflows where persistence is not needed.
 
 * **Parameters:**
-  * **workflow_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the workflow being tracked.
-  * **run_id** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Unique identifier for the current run.
+  * **workflow_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the workflow being tracked.
+  * **run_id** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Unique identifier for the current run.
 
 ### Examples
 
@@ -618,10 +618,6 @@ Suitable for single-run workflows where persistence is not needed.
 <NodeState.RUNNING: 'running'>
 ```
 
-<a id="meandra.monitoring.state_tracker.InMemoryStateTracker.executions"></a>
-
-#### executions *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [NodeExecution](#meandra.monitoring.state_tracker.NodeExecution)]*
-
 <a id="meandra.monitoring.state_tracker.InMemoryStateTracker.mark_running"></a>
 
 #### mark_running(node_name)
@@ -629,7 +625,7 @@ Suitable for single-run workflows where persistence is not needed.
 Mark a node as running.
 
 * **Parameters:**
-  **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to mark.
+  **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to mark.
 
 <a id="meandra.monitoring.state_tracker.InMemoryStateTracker.mark_completed"></a>
 
@@ -638,8 +634,8 @@ Mark a node as running.
 Mark a node as completed with outputs.
 
 * **Parameters:**
-  * **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to mark.
-  * **outputs** (*Dict* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]*) – Output data produced by the node.
+  * **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to mark.
+  * **outputs** (*Dict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]*) – Output data produced by the node.
 
 <a id="meandra.monitoring.state_tracker.InMemoryStateTracker.mark_failed"></a>
 
@@ -648,8 +644,8 @@ Mark a node as completed with outputs.
 Mark a node as failed with error message.
 
 * **Parameters:**
-  * **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to mark.
-  * **error** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Error message describing the failure.
+  * **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to mark.
+  * **error** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Error message describing the failure.
 
 <a id="meandra.monitoring.state_tracker.InMemoryStateTracker.mark_skipped"></a>
 
@@ -658,7 +654,7 @@ Mark a node as failed with error message.
 Mark a node as skipped.
 
 * **Parameters:**
-  **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to mark.
+  **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to mark.
 
 <a id="meandra.monitoring.state_tracker.InMemoryStateTracker.get_state"></a>
 
@@ -667,7 +663,7 @@ Mark a node as skipped.
 Get the current state of a node.
 
 * **Parameters:**
-  **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to query.
+  **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to query.
 * **Returns:**
   Current state of the node.
 * **Return type:**
@@ -680,11 +676,11 @@ Get the current state of a node.
 Check if a node has completed successfully.
 
 * **Parameters:**
-  **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to check.
+  **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to check.
 * **Returns:**
   True if the node completed successfully.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 <a id="meandra.monitoring.state_tracker.InMemoryStateTracker.get_completed_nodes"></a>
 
@@ -695,7 +691,7 @@ Get list of completed node names.
 * **Returns:**
   Names of all completed nodes.
 * **Return type:**
-  List[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  List[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 <a id="meandra.monitoring.state_tracker.InMemoryStateTracker.get_failed_nodes"></a>
 
@@ -706,7 +702,7 @@ Get list of failed node names.
 * **Returns:**
   Names of all failed nodes.
 * **Return type:**
-  List[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  List[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 <a id="meandra.monitoring.state_tracker.InMemoryStateTracker.get_outputs"></a>
 
@@ -715,11 +711,11 @@ Get list of failed node names.
 Get outputs from a completed node.
 
 * **Parameters:**
-  **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to query.
+  **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to query.
 * **Returns:**
   Output data from the node, or None if not found.
 * **Return type:**
-  Optional[Dict[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]
+  Optional[Dict[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]
 
 <a id="meandra.monitoring.state_tracker.InMemoryStateTracker.summary"></a>
 
@@ -730,7 +726,7 @@ Get summary of execution state.
 * **Returns:**
   Dictionary with run metadata and counts.
 * **Return type:**
-  Dict[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]
+  Dict[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]
 
 <a id="meandra.monitoring.state_tracker.FileStateTracker"></a>
 
@@ -744,9 +740,9 @@ Each state change is appended to a log file. Query methods parse
 the log file to reconstruct current state.
 
 * **Parameters:**
-  * **workflow_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the workflow being tracked.
-  * **run_id** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Unique run identifier.
-  * **path** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *or* *Path*) – Path to the log file.
+  * **workflow_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the workflow being tracked.
+  * **run_id** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Unique run identifier.
+  * **path** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *or* *Path*) – Path to the log file.
 
 ### Examples
 
@@ -765,7 +761,7 @@ the log file to reconstruct current state.
 Mark a node as running.
 
 * **Parameters:**
-  **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to mark.
+  **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to mark.
 
 <a id="meandra.monitoring.state_tracker.FileStateTracker.mark_completed"></a>
 
@@ -774,8 +770,8 @@ Mark a node as running.
 Mark a node as completed with outputs.
 
 * **Parameters:**
-  * **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to mark.
-  * **outputs** (*Dict* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]*) – Output data produced by the node.
+  * **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to mark.
+  * **outputs** (*Dict* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]*) – Output data produced by the node.
 
 <a id="meandra.monitoring.state_tracker.FileStateTracker.mark_failed"></a>
 
@@ -784,8 +780,8 @@ Mark a node as completed with outputs.
 Mark a node as failed with error message.
 
 * **Parameters:**
-  * **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to mark.
-  * **error** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Error message describing the failure.
+  * **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to mark.
+  * **error** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Error message describing the failure.
 
 <a id="meandra.monitoring.state_tracker.FileStateTracker.mark_skipped"></a>
 
@@ -794,7 +790,7 @@ Mark a node as failed with error message.
 Mark a node as skipped.
 
 * **Parameters:**
-  **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to mark.
+  **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to mark.
 
 <a id="meandra.monitoring.state_tracker.FileStateTracker.get_state"></a>
 
@@ -803,7 +799,7 @@ Mark a node as skipped.
 Get the current state of a node.
 
 * **Parameters:**
-  **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to query.
+  **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to query.
 * **Returns:**
   Current state of the node.
 * **Return type:**
@@ -816,11 +812,11 @@ Get the current state of a node.
 Check if a node has completed successfully.
 
 * **Parameters:**
-  **node_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the node to check.
+  **node_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the node to check.
 * **Returns:**
   True if the node completed successfully.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 <a id="meandra.monitoring.state_tracker.FileStateTracker.get_completed_nodes"></a>
 
@@ -831,7 +827,7 @@ Get list of completed node names.
 * **Returns:**
   Names of all completed nodes.
 * **Return type:**
-  List[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  List[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 <a id="meandra.monitoring.state_tracker.FileStateTracker.get_failed_nodes"></a>
 
@@ -842,4 +838,4 @@ Get list of failed node names.
 * **Returns:**
   Names of all failed nodes.
 * **Return type:**
-  List[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  List[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]

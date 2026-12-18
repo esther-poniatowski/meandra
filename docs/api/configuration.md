@@ -33,7 +33,7 @@ Implementations should adapt Hydra, Tessara, or custom config systems.
 Retrieve a value by dotted path.
 
 * **Parameters:**
-  **path** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Dotted configuration path (e.g. `"training.lr"`).
+  **path** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Dotted configuration path (e.g. `"training.lr"`).
 
 <a id="meandra.configuration.mod.ConfigProvider.to_dict"></a>
 
@@ -54,4 +54,4 @@ Resolve interpolations or dynamic values.
 Persist a configuration snapshot.
 
 * **Parameters:**
-  **path** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Filesystem path where the snapshot is written.
+  **path** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Filesystem path where the snapshot is written.
