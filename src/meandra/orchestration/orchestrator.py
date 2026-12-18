@@ -286,10 +286,25 @@ class LifecycleEvents:
         for callback in self._hooks[event]:
             try:
                 callback(*args)
-            except Exception as exc:
+            # A hook runs code of the user, whose failure must not stop the workflow.
+            except Exception as exc:  # pylint: disable=broad-exception-caught
                 logger.warning("Hook callback failed for %s: %s", event.value, exc)
 
     def _validate_hook_signature(self, event: HookEvent, callback: Callable[..., Any]) -> None:
+        """Check that a callback accepts the positional arguments that its event emits.
+
+        Parameters
+        ----------
+        event : HookEvent
+            Event to listen for.
+        callback : Callable[..., Any]
+            Function to register.
+
+        Raises
+        ------
+        ValueError
+            If the callback does not accept the number of arguments of the event.
+        """
         expected_args = {
             HookEvent.BEFORE_WORKFLOW: 2,
             HookEvent.AFTER_WORKFLOW: 3,
@@ -459,6 +474,34 @@ class ExecutionEngine:
         run_id: str,
         start_node_index: int,
     ) -> None:
+        """Execute the nodes of one layer, in parallel when several threads are allowed.
+
+        A node that is already completed, or that depends on a failed node, is marked as skipped.
+
+        Parameters
+        ----------
+        layer : List[Node]
+            Nodes without dependencies among them.
+        workflow : Workflow
+            The workflow being executed.
+        state : WorkflowState
+            Runtime state, which receives the outputs of each node.
+        state_tracker : StateTracker
+            Tracker for per-node execution state.
+        failed_nodes : set[str]
+            Names of the failed nodes, completed in place.
+        completed_nodes : set[str]
+            Names of the completed nodes, completed in place.
+        run_id : str
+            Unique identifier for this execution run.
+        start_node_index : int
+            Index of the first node of the layer in the execution order.
+
+        Raises
+        ------
+        WorkflowExecutionError
+            If a node fails and the engine stops at the first failure.
+        """
         if self._max_workers is not None and len(layer) > 1:
             self._execute_layer_parallel(
                 layer,
@@ -520,6 +563,17 @@ class ExecutionEngine:
         run_id: str,
         start_node_index: int,
     ) -> None:
+        """Execute the nodes of one layer in a pool of threads.
+
+        The outputs are recorded in the order of the layer, whatever the order of completion. The
+        parameters are those of `_execute_layer`.
+
+        Raises
+        ------
+        WorkflowExecutionError
+            If a node fails and the engine stops at the first failure, after cancelling the nodes
+            that have not started.
+        """
         nodes_to_execute = [
             (index, node)
             for index, node in enumerate(layer)
@@ -580,6 +634,31 @@ class ExecutionEngine:
         state_tracker: StateTracker,
         run_id: str,
     ) -> Dict[str, Any]:
+        """Resolve the inputs of a node, execute it, and report its progress and its hooks.
+
+        Parameters
+        ----------
+        node : Node
+            The node to execute.
+        workflow : Workflow
+            The workflow that contains the node.
+        state : WorkflowState
+            Runtime state from which the inputs are resolved.
+        state_tracker : StateTracker
+            Tracker for per-node execution state.
+        run_id : str
+            Unique identifier for this execution run.
+
+        Returns
+        -------
+        Dict[str, Any]
+            Outputs of the node.
+
+        Raises
+        ------
+        WorkflowExecutionError
+            If the execution of the node raises an exception, given as the cause.
+        """
         logger.debug("Executing node %s", node.name)
         node_inputs = self._input_resolver.resolve(node, workflow, state)
         self._lifecycle.emit(HookEvent.BEFORE_NODE, node, node_inputs)
@@ -614,6 +693,22 @@ class ExecutionEngine:
         state_tracker: StateTracker,
         node_inputs: Dict[str, Any],
     ) -> Dict[str, Any]:
+        """Call the function of a node, under the retry policy if any, and track its state.
+
+        Parameters
+        ----------
+        node : Node
+            The node to execute.
+        state_tracker : StateTracker
+            Tracker for per-node execution state.
+        node_inputs : Dict[str, Any]
+            Resolved inputs of the node.
+
+        Returns
+        -------
+        Dict[str, Any]
+            Outputs of the node.
+        """
         state_tracker.mark_running(node.name)
         if self._retry_config is not None:
             outputs = execute_with_retry(node.execute, self._retry_config, None, node_inputs)
@@ -633,6 +728,27 @@ class ExecutionEngine:
         state: WorkflowState,
         completed_nodes: set[str],
     ) -> None:
+        """Save the outputs of a node and the state of the run, if the node is checkpointable.
+
+        Nothing is saved without a checkpoint manager.
+
+        Parameters
+        ----------
+        workflow : Workflow
+            The workflow being executed.
+        node : Node
+            The node that has just been executed.
+        node_index : int
+            Index of the node in the execution order.
+        outputs : Dict[str, Any]
+            Outputs of the node.
+        run_id : str
+            Unique identifier for this execution run.
+        state : WorkflowState
+            Runtime state after the node.
+        completed_nodes : set[str]
+            Names of the nodes completed so far.
+        """
         if self._checkpoint_manager is None or not node.is_checkpointable:
             return
         self._checkpoint_manager.save(
@@ -649,6 +765,20 @@ class ExecutionEngine:
 
     @staticmethod
     def _has_failed_dependency(node: Node, failed_nodes: set[str]) -> bool:
+        """Tell whether a node depends directly on one of the failed nodes.
+
+        Parameters
+        ----------
+        node : Node
+            The node to check.
+        failed_nodes : set[str]
+            Names of the failed nodes.
+
+        Returns
+        -------
+        bool
+            True if one dependency of the node has failed.
+        """
         return bool(set(node.dependencies) & failed_nodes)
 
 

@@ -82,11 +82,12 @@ class StructuredFormatter(logging.Formatter):
 
         if record.exc_info:
             exc = record.exc_info[1]
-            if isinstance(exc, MeandraError) or hasattr(exc, "to_dict"):
+            if exc is not None and (isinstance(exc, MeandraError) or hasattr(exc, "to_dict")):
                 try:
-                    error_dict = exc.to_dict()  # type: ignore[call-arg]
+                    error_dict = exc.to_dict()
                     record.msg = f"{record.msg} | error={error_dict}"
-                except Exception:
+                # The details are an addition: without them, the message must still be written.
+                except Exception:  # pylint: disable=broad-exception-caught
                     pass
 
         return super().format(record)

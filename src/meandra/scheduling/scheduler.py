@@ -39,7 +39,6 @@ class Scheduler(ABC):
             Nodes grouped by execution layer. Nodes within the same layer
             can execute in parallel.
         """
-        pass
 
 
 class DAGScheduler(Scheduler):

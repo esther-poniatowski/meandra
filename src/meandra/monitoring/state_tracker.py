@@ -62,7 +62,6 @@ class StateTracker(ABC):
         node_name : str
             Name of the node to mark.
         """
-        pass
 
     @abstractmethod
     def mark_completed(self, node_name: str, outputs: Dict[str, Any]) -> None:
@@ -75,7 +74,6 @@ class StateTracker(ABC):
         outputs : Dict[str, Any]
             Output data produced by the node.
         """
-        pass
 
     @abstractmethod
     def mark_failed(self, node_name: str, error: str) -> None:
@@ -88,7 +86,6 @@ class StateTracker(ABC):
         error : str
             Error message describing the failure.
         """
-        pass
 
     @abstractmethod
     def mark_skipped(self, node_name: str) -> None:
@@ -99,7 +96,6 @@ class StateTracker(ABC):
         node_name : str
             Name of the node to mark.
         """
-        pass
 
     @abstractmethod
     def get_state(self, node_name: str) -> NodeState:
@@ -115,7 +111,6 @@ class StateTracker(ABC):
         NodeState
             Current state of the node.
         """
-        pass
 
     @abstractmethod
     def is_completed(self, node_name: str) -> bool:
@@ -131,7 +126,6 @@ class StateTracker(ABC):
         bool
             True if the node completed successfully.
         """
-        pass
 
     @abstractmethod
     def get_completed_nodes(self) -> List[str]:
@@ -142,7 +136,6 @@ class StateTracker(ABC):
         List[str]
             Names of all completed nodes.
         """
-        pass
 
 
 class InMemoryStateTracker(StateTracker):

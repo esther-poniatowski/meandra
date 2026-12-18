@@ -9,11 +9,12 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Optional, List
+from typing import Any, Dict, Optional, List
 import gzip
 import json
 import pickle
 import logging
+import shutil
 
 logger = logging.getLogger(__name__)
 
@@ -38,15 +39,15 @@ class CheckpointMetadata:
     """Path to the serialized data file."""
     workflow_hash: Optional[str] = None
     """Hash of the workflow definition, or None."""
-    completed_nodes: List[str] = None
-    """Names of nodes completed at checkpoint time."""
+    completed_nodes: Optional[List[str]] = None
+    """Names of nodes completed at checkpoint time, or None."""
 
-    def to_dict(self) -> dict:
+    def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary.
 
         Returns
         -------
-        dict
+        Dict[str, Any]
             Dictionary representation of the metadata.
         """
         return {
@@ -62,12 +63,12 @@ class CheckpointMetadata:
         }
 
     @classmethod
-    def from_dict(cls, data: dict) -> "CheckpointMetadata":
+    def from_dict(cls, data: Dict[str, Any]) -> "CheckpointMetadata":
         """Create from dictionary.
 
         Parameters
         ----------
-        data : dict
+        data : Dict[str, Any]
             Dictionary containing checkpoint metadata fields.
 
         Returns
@@ -131,7 +132,6 @@ class CheckpointStorage(ABC):
         str
             Checkpoint identifier.
         """
-        pass
 
     @abstractmethod
     def load(self, checkpoint_id: str) -> Any:
@@ -148,7 +148,6 @@ class CheckpointStorage(ABC):
         Any
             Loaded data.
         """
-        pass
 
     @abstractmethod
     def list_checkpoints(self, workflow_name: str) -> List[CheckpointMetadata]:
@@ -165,7 +164,6 @@ class CheckpointStorage(ABC):
         List[CheckpointMetadata]
             List of checkpoint metadata, sorted by timestamp (newest first).
         """
-        pass
 
     @abstractmethod
     def delete(self, checkpoint_id: str) -> None:
@@ -177,7 +175,6 @@ class CheckpointStorage(ABC):
         checkpoint_id : str
             Checkpoint identifier.
         """
-        pass
 
     @abstractmethod
     def get_metadata(self, checkpoint_id: str) -> Optional[CheckpointMetadata]:
@@ -194,7 +191,6 @@ class CheckpointStorage(ABC):
         Optional[CheckpointMetadata]
             Checkpoint metadata, or None if not found.
         """
-        pass
 
 
 class FileSystemStorage(CheckpointStorage):
@@ -244,13 +240,11 @@ class FileSystemStorage(CheckpointStorage):
         """
         return self.base_dir / workflow_name
 
-    def _generate_checkpoint_id(self, workflow_name: str, run_id: str) -> str:
+    def _generate_checkpoint_id(self, run_id: str) -> str:
         """Generate a unique checkpoint ID.
 
         Parameters
         ----------
-        workflow_name : str
-            Name of the workflow.
         run_id : str
             Unique run identifier.
 
@@ -296,7 +290,7 @@ class FileSystemStorage(CheckpointStorage):
         str
             Checkpoint identifier.
         """
-        checkpoint_id = self._generate_checkpoint_id(workflow_name, run_id)
+        checkpoint_id = self._generate_checkpoint_id(run_id)
         workflow_dir = self._get_workflow_dir(workflow_name)
         checkpoint_dir = workflow_dir / checkpoint_id
 
@@ -320,8 +314,8 @@ class FileSystemStorage(CheckpointStorage):
             completed_nodes=sorted(completed_nodes or [node_name]),
         )
         metadata_path = checkpoint_dir / "metadata.json"
-        with open(metadata_path, "w") as f:
-            json.dump(metadata.to_dict(), f, indent=2)
+        with open(metadata_path, "w", encoding="utf-8") as file:
+            json.dump(metadata.to_dict(), file, indent=2)
 
         logger.info(f"Saved checkpoint: {checkpoint_id} for node '{node_name}'")
 
@@ -377,7 +371,7 @@ class FileSystemStorage(CheckpointStorage):
             if checkpoint_dir.is_dir():
                 metadata_path = checkpoint_dir / "metadata.json"
                 if metadata_path.exists():
-                    with open(metadata_path) as f:
+                    with open(metadata_path, encoding="utf-8") as f:
                         metadata = CheckpointMetadata.from_dict(json.load(f))
                         checkpoints.append(metadata)
 
@@ -398,8 +392,6 @@ class FileSystemStorage(CheckpointStorage):
             if workflow_dir.is_dir():
                 checkpoint_dir = workflow_dir / checkpoint_id
                 if checkpoint_dir.exists():
-                    import shutil
-
                     shutil.rmtree(checkpoint_dir)
                     logger.info(f"Deleted checkpoint: {checkpoint_id}")
                     return
@@ -424,7 +416,7 @@ class FileSystemStorage(CheckpointStorage):
                 checkpoint_dir = workflow_dir / checkpoint_id
                 metadata_path = checkpoint_dir / "metadata.json"
                 if metadata_path.exists():
-                    with open(metadata_path) as f:
+                    with open(metadata_path, encoding="utf-8") as f:
                         return CheckpointMetadata.from_dict(json.load(f))
         return None
 

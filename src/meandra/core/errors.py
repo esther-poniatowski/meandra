@@ -261,7 +261,8 @@ class CheckpointError(MeandraError):
         self.checkpoint_id = checkpoint_id
 
 
-class TimeoutError(builtins.TimeoutError, MeandraError):
+# The public name is that of the built-in error, which the class extends.
+class TimeoutError(builtins.TimeoutError, MeandraError):  # pylint: disable=redefined-builtin
     """
     Raised when an operation exceeds its time limit.
 

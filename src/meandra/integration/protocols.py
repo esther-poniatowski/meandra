@@ -13,8 +13,12 @@ from typing import Any, Optional, Protocol, Type, TYPE_CHECKING
 if TYPE_CHECKING:
     from meandra.core.node import Node
     from meandra.core.workflow import Workflow
-    from morpha.io.savers import Saver
-    from morpha.io.loaders import Loader
+
+    # Morpha is an optional dependency, absent from the environment of the type checker.
+    # fmt: off
+    from morpha.io.savers import Saver  # type: ignore[import-not-found, import-untyped, unused-ignore]
+    from morpha.io.loaders import Loader  # type: ignore[import-not-found, import-untyped, unused-ignore]
+    # fmt: on
 
 
 class NodeTransformer(Protocol):

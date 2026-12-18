@@ -51,6 +51,8 @@ class StepBuilder:
 
     func: Callable[[Dict[str, Any]], Any]
     """The function to execute for this node."""
+    # The builder of a node holds the settings of `NodeSpec`, the specification of the decorator.
+    # pylint: disable=duplicate-code
     name: Optional[str] = None
     """Node name. If None, uses function name."""
     inputs: List[str] = field(default_factory=list)
@@ -65,6 +67,7 @@ class StepBuilder:
     """Whether the node receives full context."""
     input_contract: Optional[Callable[[Dict[str, Any]], None]] = None
     output_contract: Optional[Callable[[Dict[str, Any]], None]] = None
+    # pylint: enable=duplicate-code
 
     def named(self, name: str) -> "StepBuilder":
         """Set the node name.
@@ -247,6 +250,8 @@ class PipelineBuilder:
     steps: List[StepBuilder] = field(default_factory=list)
     """Steps to include in the workflow."""
 
+    # Public parameter, which bears the name of the function that creates its value.
+    # pylint: disable-next=redefined-outer-name
     def add(self, step: StepBuilder) -> "PipelineBuilder":
         """
         Add a step to the pipeline.

@@ -59,7 +59,11 @@ class Workflow:
     ...     return {"result": sum(inputs["data"])}
     >>> wf = Workflow("example")
     >>> wf.add_node(Node("loader", load_data, outputs=["data"]))
-    >>> wf.add_node(Node("processor", process, dependencies=["loader"], inputs=["data"], outputs=["result"]))
+    >>> wf.add_node(
+    ...     Node(
+    ...         "processor", process, dependencies=["loader"], inputs=["data"], outputs=["result"]
+    ...     )
+    ... )
     """
 
     name: str

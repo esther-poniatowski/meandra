@@ -9,7 +9,7 @@ from typing import Any, Dict, List, Type, Union, get_origin, get_args, Annotated
 import typing
 
 
-def check_type(value: Any, expected: Type) -> bool:
+def check_type(value: Any, expected: Type[Any]) -> bool:
     """
     Check if a value matches an expected type, including generic types.
 
@@ -20,7 +20,7 @@ def check_type(value: Any, expected: Type) -> bool:
     ----------
     value : Any
         The value to check.
-    expected : Type
+    expected : Type[Any]
         The expected type, which may be a generic type.
 
     Returns

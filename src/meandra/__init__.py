@@ -22,7 +22,9 @@ Example
 >>>
 >>> wf = Workflow("example")
 >>> wf.add_node(Node("loader", load_data, outputs=["data"]))
->>> wf.add_node(Node("processor", process, dependencies=["loader"], inputs=["data"], outputs=["result"]))
+>>> wf.add_node(
+...     Node("processor", process, dependencies=["loader"], inputs=["data"], outputs=["result"])
+... )
 >>>
 >>> orchestrator = SchedulingOrchestrator()
 >>> results = orchestrator.run(wf, {})
@@ -147,6 +149,8 @@ __all__ = [
     "SchedulingOrchestrator",
     "WorkflowExecutionError",
     "HookEvent",
+    # The package republishes names of its subpackages, whose `__all__` lists them too.
+    # pylint: disable=duplicate-code
     # Monitoring
     "StateTracker",
     "InMemoryStateTracker",
@@ -172,6 +176,7 @@ __all__ = [
     "CheckpointInfo",
     "CheckpointStorage",
     "FileSystemStorage",
+    # pylint: enable=duplicate-code
     # API
     "pipe",
     "step",
@@ -196,4 +201,7 @@ def info() -> str:
     str
         A string with the package name, version, OS, and Python version.
     """
-    return f"{__package__} {__version__} | Platform: {platform.system()} Python {platform.python_version()}"
+    return (
+        f"{__package__} {__version__} | "
+        f"Platform: {platform.system()} Python {platform.python_version()}"
+    )

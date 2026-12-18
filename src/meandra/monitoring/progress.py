@@ -178,7 +178,8 @@ class ProgressTracker:
         for callback in self.callbacks:
             try:
                 callback(self)
-            except Exception as e:
+            # A callback runs code of the user, whose failure must not stop the workflow.
+            except Exception as e:  # pylint: disable=broad-exception-caught
                 logger.warning(f"Progress callback failed: {e}")
 
     def start_node(self, node_name: str) -> None:
@@ -197,6 +198,8 @@ class ProgressTracker:
         logger.debug(f"Node '{node_name}' started")
         self._notify()
 
+    # The public signature is that of `StateTracker.mark_completed`, which records the outputs.
+    # pylint: disable-next=unused-argument
     def complete_node(self, node_name: str, outputs: Optional[Dict[str, Any]] = None) -> None:
         """Mark a node as completed.
 

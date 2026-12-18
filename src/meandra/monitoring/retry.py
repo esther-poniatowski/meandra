@@ -10,7 +10,7 @@ import random
 import time
 from dataclasses import dataclass
 from functools import wraps
-from typing import Any, Callable, Optional, Tuple, Type, TypeVar, Union
+from typing import Any, Callable, Optional, Tuple, Type, TypeVar
 
 from meandra.core.errors import RetryExhaustedError
 
@@ -132,7 +132,8 @@ def retry(
     return decorator
 
 
-def execute_with_retry(
+# Public signature: the arguments after `on_retry` are those of the function to execute.
+def execute_with_retry(  # pylint: disable=keyword-arg-before-vararg
     func: Callable[..., T],
     config: RetryConfig,
     on_retry: Optional[Callable[[int, Exception, float], None]] = None,
@@ -170,6 +171,7 @@ def execute_with_retry(
     last_error: Optional[Exception] = None
 
     for attempt in range(1, config.max_attempts + 1):
+        # An exception of any other type leaves the loop immediately
         try:
             return func(*args, **kwargs)
         except config.retryable_exceptions as e:
@@ -195,9 +197,6 @@ def execute_with_retry(
                 on_retry(attempt, e, delay)
 
             time.sleep(delay)
-        except Exception:
-            # Non-retryable exception, re-raise immediately
-            raise
 
     # Should not reach here, but satisfy type checker
     assert last_error is not None
@@ -238,7 +237,7 @@ class RetryContext:
     def __enter__(self) -> "RetryContext":
         return self
 
-    def __exit__(self, *args) -> None:
+    def __exit__(self, *args: object) -> None:
         pass
 
     def __iter__(self) -> "RetryContext":

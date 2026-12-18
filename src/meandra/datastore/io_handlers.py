@@ -60,7 +60,6 @@ class IOHandler(ABC):
         Any
             Loaded data.
         """
-        pass
 
     @abstractmethod
     def write(self, path: Union[str, Path], data: Any) -> None:
@@ -74,7 +73,6 @@ class IOHandler(ABC):
         data : Any
             Data to write.
         """
-        pass
 
 
 class PickleHandler(IOHandler):
@@ -158,7 +156,8 @@ class NumpyHandler(IOHandler):
         Any
             Loaded array or dict of arrays.
         """
-        import numpy as np
+        # Loaded only when an array is read or written.
+        import numpy as np  # pylint: disable=import-outside-toplevel
 
         path = Path(path)
         logger.debug(f"Reading numpy from {path}")
@@ -177,14 +176,15 @@ class NumpyHandler(IOHandler):
         data : Any
             Data to write.
         """
-        import numpy as np
+        # Loaded only when an array is read or written.
+        import numpy as np  # pylint: disable=import-outside-toplevel
 
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         logger.debug(f"Writing numpy to {path}")
         if path.suffix == ".npz":
             if isinstance(data, dict):
-                np.savez_compressed(path, **data)  # type: ignore[arg-type]
+                np.savez_compressed(path, **data)
             else:
                 np.savez_compressed(path, data=data)
         else:
@@ -232,7 +232,7 @@ class JSONHandler(IOHandler):
         """
         path = Path(path)
         logger.debug(f"Reading JSON from {path}")
-        with open(path, "r") as f:
+        with open(path, "r", encoding="utf-8") as f:
             return json.load(f)
 
     def write(self, path: Union[str, Path], data: Any) -> None:
@@ -249,7 +249,7 @@ class JSONHandler(IOHandler):
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         logger.debug(f"Writing JSON to {path}")
-        with open(path, "w") as f:
+        with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=self.indent, default=str)
 
 
@@ -283,12 +283,13 @@ class YAMLHandler(IOHandler):
             Deserialized YAML data.
         """
         try:
-            import yaml
+            # Loaded only when a YAML file is read or written.
+            import yaml  # pylint: disable=import-outside-toplevel
         except ImportError as exc:
             raise RuntimeError("pyyaml is required for YAML support") from exc
         path = Path(path)
         logger.debug(f"Reading YAML from {path}")
-        with open(path, "r") as f:
+        with open(path, "r", encoding="utf-8") as f:
             return yaml.safe_load(f)
 
     def write(self, path: Union[str, Path], data: Any) -> None:
@@ -303,13 +304,14 @@ class YAMLHandler(IOHandler):
             Data to write.
         """
         try:
-            import yaml
+            # Loaded only when a YAML file is read or written.
+            import yaml  # pylint: disable=import-outside-toplevel
         except ImportError as exc:
             raise RuntimeError("pyyaml is required for YAML support") from exc
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         logger.debug(f"Writing YAML to {path}")
-        with open(path, "w") as f:
+        with open(path, "w", encoding="utf-8") as f:
             yaml.dump(data, f, default_flow_style=False)
 
 
@@ -443,7 +445,7 @@ class HandlerRegistry:
 
 
 # Lazily-initialised default registry (no mutable module-level dict).
-_default_registry: HandlerRegistry | None = None
+_DEFAULT_REGISTRY: HandlerRegistry | None = None
 
 
 def _get_default_registry() -> HandlerRegistry:
@@ -455,10 +457,10 @@ def _get_default_registry() -> HandlerRegistry:
     HandlerRegistry
         The default handler registry.
     """
-    global _default_registry
-    if _default_registry is None:
-        _default_registry = HandlerRegistry(register_defaults=True)
-    return _default_registry
+    global _DEFAULT_REGISTRY  # pylint: disable=global-statement  # One registry for the process.
+    if _DEFAULT_REGISTRY is None:
+        _DEFAULT_REGISTRY = HandlerRegistry(register_defaults=True)
+    return _DEFAULT_REGISTRY
 
 
 def register_handler(handler: IOHandler) -> None:
@@ -484,8 +486,8 @@ def reset_default_registry() -> None:
 
     Useful for test isolation -- ensures no cross-test handler leakage.
     """
-    global _default_registry
-    _default_registry = HandlerRegistry(register_defaults=True)
+    global _DEFAULT_REGISTRY  # pylint: disable=global-statement  # One registry for the process.
+    _DEFAULT_REGISTRY = HandlerRegistry(register_defaults=True)
 
 
 def get_handler(path: Union[str, Path]) -> IOHandler:

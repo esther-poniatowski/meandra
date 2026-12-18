@@ -34,7 +34,7 @@ Decorating a class to create a pipeline:
 """
 
 from dataclasses import dataclass, field
-from functools import wraps
+from functools import partial, wraps
 from typing import (
     Any,
     Callable,
@@ -99,15 +99,10 @@ class NodeSpec:
         """
         node_name = self.name or self.func.__name__
 
-        if instance is not None:
-            # Bind method to instance
-            func = lambda inputs, inst=instance, fn=self.func: fn(inst, inputs)
-        else:
-            func = self.func
-
         return Node(
             name=node_name,
-            func=func,
+            # A method of a pipeline class receives its instance first
+            func=self.func if instance is None else partial(self.func, instance),
             dependencies=list(self.dependencies),
             inputs=list(self.inputs),
             outputs=list(self.outputs),
@@ -323,11 +318,11 @@ class PipelineSpec:
 
         for spec in self.node_specs:
             spec.validate_signature()
-            node = spec.to_node(instance)
-            if node.name in seen_names:
-                raise ValueError(f"Duplicate node name '{node.name}' in pipeline '{self.name}'")
-            seen_names.add(node.name)
-            workflow.add_node(node)
+            built = spec.to_node(instance)
+            if built.name in seen_names:
+                raise ValueError(f"Duplicate node name '{built.name}' in pipeline '{self.name}'")
+            seen_names.add(built.name)
+            workflow.add_node(built)
 
         if validate:
             result = workflow.validate(available_inputs=available_inputs)
@@ -421,13 +416,13 @@ def pipeline(
             raise ValueError(f"Duplicate node names in pipeline '{pipeline_name}': {dup_list}")
 
         # Stable ordering by definition order in class __dict__
-        spec = PipelineSpec(
+        pipeline_spec = PipelineSpec(
             name=pipeline_name,
             cls=klass,
             node_specs=node_specs,
         )
 
-        setattr(klass, _PIPELINE_SPEC_ATTR, spec)
+        setattr(klass, _PIPELINE_SPEC_ATTR, pipeline_spec)
         return klass
 
     if cls is not None:

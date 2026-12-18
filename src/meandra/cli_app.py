@@ -37,13 +37,18 @@ Show workflow info:
 
 import importlib
 import json
-import sys
+import subprocess
+import traceback
 from pathlib import Path
 from typing import Any, Dict, Optional, Type
 
 import typer
 
 from meandra import __version__, info
+from meandra.api.decorators import build_workflow, get_pipeline_spec
+from meandra.core.errors import DependencyResolutionError
+from meandra.core.errors import ValidationError as WorkflowValidationError
+from meandra.orchestration.orchestrator import SchedulingOrchestrator
 
 EXIT_PROBLEM = 1
 """Exit status of a validation or a run that finds a problem."""
@@ -89,8 +94,6 @@ def _require_pipeline_spec(pipeline_cls: Type[Any]) -> Any:
     typer.Exit
         With status `EXIT_USAGE` when the class is not decorated.
     """
-    from meandra.api.decorators import get_pipeline_spec
-
     spec = get_pipeline_spec(pipeline_cls)
     if spec is None:
         raise _usage_error(f"{pipeline_cls.__name__} is not decorated with @pipeline")
@@ -140,7 +143,8 @@ def _import_pipeline(module_path: str) -> Type[Any]:
     if not hasattr(module, class_name):
         raise typer.BadParameter(f"Module '{module_name}' has no attribute '{class_name}'")
 
-    return getattr(module, class_name)
+    pipeline_cls: Type[Any] = getattr(module, class_name)
+    return pipeline_cls
 
 
 def _load_inputs(config_path: Path) -> Dict[str, Any]:
@@ -169,33 +173,37 @@ def _load_inputs(config_path: Path) -> Dict[str, Any]:
 
     suffix = config_path.suffix.lower()
 
+    inputs: Dict[str, Any]
     try:
-        content = config_path.read_text()
+        content = config_path.read_text(encoding="utf-8")
 
         if suffix == ".json":
-            return json.loads(content)
+            inputs = json.loads(content)
         elif suffix in (".yaml", ".yml"):
             try:
-                import yaml
+                # Loaded only for an inputs file in YAML.
+                import yaml  # pylint: disable=import-outside-toplevel
 
-                return yaml.safe_load(content) or {}
-            except ImportError:
+                inputs = yaml.safe_load(content) or {}
+            except ImportError as exc:
                 raise typer.BadParameter(
                     "YAML support requires PyYAML. Install with: pip install pyyaml"
-                )
+                ) from exc
         else:
             # Try JSON first, then YAML
             try:
-                return json.loads(content)
+                inputs = json.loads(content)
             except json.JSONDecodeError:
                 try:
-                    import yaml
+                    # Loaded only for an inputs file in YAML.
+                    import yaml  # pylint: disable=import-outside-toplevel
 
-                    return yaml.safe_load(content) or {}
-                except ImportError:
+                    inputs = yaml.safe_load(content) or {}
+                except ImportError as exc:
                     raise typer.BadParameter(
                         f"Unknown inputs format '{suffix}' and YAML not available"
-                    )
+                    ) from exc
+        return inputs
     except Exception as e:
         raise typer.BadParameter(f"Failed to load inputs: {e}")
 
@@ -263,13 +271,6 @@ def cli_run(
 
         meandra run mymodule:MyPipeline -p data_path=/path/to/data
     """
-    from meandra.api.decorators import build_workflow
-    from meandra.core.errors import (
-        ValidationError as WorkflowValidationError,
-        DependencyResolutionError,
-    )
-    from meandra.orchestration.orchestrator import SchedulingOrchestrator
-
     # Import the pipeline class
     pipeline_cls = _import_pipeline(pipeline)
     spec = _require_pipeline_spec(pipeline_cls)
@@ -314,11 +315,11 @@ def cli_run(
         result = orchestrator.run(workflow, inputs)
 
         if verbose:
-            typer.echo(f"Workflow completed successfully")
+            typer.echo("Workflow completed successfully")
 
         # Save or display output
         if output:
-            output.write_text(json.dumps(result, indent=2, default=str))
+            output.write_text(json.dumps(result, indent=2, default=str), encoding="utf-8")
             typer.echo(f"Output saved to: {output}")
         else:
             typer.echo(json.dumps(result, indent=2, default=str))
@@ -326,8 +327,6 @@ def cli_run(
     except Exception as e:
         typer.echo(f"Error: Workflow execution failed: {e}", err=True)
         if verbose:
-            import traceback
-
             typer.echo(traceback.format_exc(), err=True)
         raise typer.Exit(code=EXIT_PROBLEM)
 
@@ -375,12 +374,6 @@ def cli_validate(
 
         meandra validate inputs.yaml --pipeline mymodule:MyPipeline
     """
-    from meandra.api.decorators import build_workflow
-    from meandra.core.errors import (
-        ValidationError as WorkflowValidationError,
-        DependencyResolutionError,
-    )
-
     # Load the inputs file
     config_data = _load_inputs(inputs_file)
 
@@ -393,9 +386,9 @@ def cli_validate(
         pipeline_cls = _import_pipeline(pipeline)
         spec = _require_pipeline_spec(pipeline_cls)
 
-        # Build workflow to get input requirements
+        # Build the workflow only to validate its structure with the given inputs
         try:
-            workflow = build_workflow(
+            build_workflow(
                 pipeline_cls,
                 validate=True,
                 available_inputs=set(config_data.keys()),
@@ -458,12 +451,6 @@ def cli_graph(
 
         meandra graph mymodule:MyPipeline --output workflow.dot
     """
-    from meandra.api.decorators import build_workflow
-    from meandra.core.errors import (
-        ValidationError as WorkflowValidationError,
-        DependencyResolutionError,
-    )
-
     pipeline_cls = _import_pipeline(pipeline)
     spec = _require_pipeline_spec(pipeline_cls)
 
@@ -498,28 +485,27 @@ def cli_graph(
     if output:
         suffix = output.suffix.lower()
         if suffix == ".dot":
-            output.write_text(dot_content)
+            output.write_text(dot_content, encoding="utf-8")
             typer.echo(f"DOT graph saved to: {output}")
         elif suffix in (".png", ".svg", ".pdf"):
             try:
-                import subprocess
-
                 proc = subprocess.run(
                     ["dot", f"-T{suffix[1:]}", "-o", str(output)],
                     input=dot_content,
                     text=True,
                     capture_output=True,
+                    check=False,
                 )
                 if proc.returncode != 0:
                     typer.echo(f"Error: graphviz failed: {proc.stderr}", err=True)
                     raise typer.Exit(code=EXIT_PROBLEM)
                 typer.echo(f"Graph saved to: {output}")
-            except FileNotFoundError:
+            except FileNotFoundError as exc:
                 typer.echo(
                     "Error: graphviz not found. Install it or use .dot output format",
                     err=True,
                 )
-                raise typer.Exit(code=EXIT_PROBLEM)
+                raise typer.Exit(code=EXIT_PROBLEM) from exc
         else:
             raise _usage_error(f"Unknown output format '{suffix}'. Use .dot, .png, .svg, or .pdf")
     else:
@@ -547,7 +533,8 @@ def _print_version(value: bool) -> None:
 
 @app.callback()
 def main_callback(
-    version: bool = typer.Option(
+    # Typer reads the option from the signature, and `_print_version` handles it.
+    version: bool = typer.Option(  # pylint: disable=unused-argument
         False,
         "--version",
         "-v",

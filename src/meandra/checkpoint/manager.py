@@ -26,6 +26,8 @@ class CheckpointInfo:
 
     """
 
+    # The public summary repeats fields of the stored `CheckpointMetadata`, without its data path.
+    # pylint: disable=duplicate-code
     checkpoint_id: str
     """Unique checkpoint identifier."""
     workflow_name: str
@@ -38,6 +40,7 @@ class CheckpointInfo:
     """Unique run identifier."""
     timestamp: str
     """Timestamp of the checkpoint."""
+    # pylint: enable=duplicate-code
     workflow_hash: Optional[str] = None
     """Hash of the workflow structure at checkpoint time."""
     completed_nodes: tuple[str, ...] = ()
@@ -243,7 +246,8 @@ class CheckpointManager:
                     "artifacts": dict(state.get("artifacts", {})),
                 },
             )
-        except Exception as e:
+        # A checkpoint that cannot be read, whatever the reason, counts as absent.
+        except Exception as e:  # pylint: disable=broad-exception-caught
             logger.error(f"Failed to load checkpoint {checkpoint_id}: {e}")
             return None
 

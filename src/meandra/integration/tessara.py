@@ -9,11 +9,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Dict, Generator, List, Optional, Callable, Iterable, Tuple
 from functools import wraps
+import inspect
 import logging
 import copy
 
 if TYPE_CHECKING:
-    from tessara import ParameterSet, ParamSweeper
+    # Tessara is an optional dependency, absent from the environment of the type checker.
+    from tessara import (  # type: ignore[import-not-found, import-untyped, unused-ignore]
+        ParameterSet,
+        ParamSweeper,
+    )
     from meandra.core.node import Node
     from meandra.core.workflow import Workflow
     from meandra.orchestration.orchestrator import Orchestrator
@@ -74,6 +79,15 @@ class TessaraNodeAdapter:
         param_set: "ParameterSet",
         prefix: Tuple[str, ...] = (),
     ) -> Generator[Tuple[str, Any], None, None]:
+        """Yield the dotted path and the object of each parameter, nested sets included.
+
+        Parameters
+        ----------
+        param_set : ParameterSet
+            Set to traverse.
+        prefix : Tuple[str, ...]
+            Names of the sets that contain `param_set`, outermost first.
+        """
         for key, value in param_set.data.items():
             if hasattr(value, "data"):
                 yield from self._iter_params(value, prefix + (key,))
@@ -96,7 +110,8 @@ class TessaraNodeAdapter:
             Dictionary mapping parameter names to their current values.
         """
         if names is None:
-            return self.params.to_dict(values_only=True)
+            values: Dict[str, Any] = self.params.to_dict(values_only=True)
+            return values
 
         # Build lookup map once for all nested and top-level params
         param_map = dict(self.iter_params())
@@ -117,6 +132,15 @@ class TessaraNodeAdapter:
         return result
 
     def _validate_param_values(self, names: List[str]) -> None:
+        """Validate the current value of each named parameter when the adapter validates.
+
+        A name that the set does not hold, or a parameter without validation, is left aside.
+
+        Parameters
+        ----------
+        names : List[str]
+            Dotted paths of the parameters.
+        """
         if not self.validate:
             return
         param_map = dict(self.iter_params())
@@ -166,8 +190,6 @@ class TessaraNodeAdapter:
         >>> wrapped({"data": [0.3, 0.8, 0.6]})
         {'filtered': [0.8]}
         """
-        import inspect
-
         sig = inspect.signature(func)
         func_params = set(sig.parameters.keys()) - {"inputs"}
         has_var_kwargs = any(
@@ -404,7 +426,8 @@ class SweepOrchestrator:
                     "outputs": outputs,
                     "success": True,
                 }
-            except Exception as e:
+            # The failure of one combination is part of the results, and the others still run.
+            except Exception as e:  # pylint: disable=broad-exception-caught
                 logger.error(f"Sweep run {idx + 1} failed: {e}")
                 run_result = {
                     "params": param_dict,
