@@ -28,6 +28,7 @@ class TestNodeDecorator:
 
     def test_node_without_arguments(self):
         """Test @node used without arguments."""
+
         @node
         def my_node(inputs):
             return {"out": 1}
@@ -39,6 +40,7 @@ class TestNodeDecorator:
 
     def test_node_with_arguments(self):
         """Test @node used with arguments."""
+
         @node(inputs=["a", "b"], outputs=["result"])
         def add(inputs):
             return {"result": inputs["a"] + inputs["b"]}
@@ -51,6 +53,7 @@ class TestNodeDecorator:
 
     def test_node_with_all_options(self):
         """Test @node with all options specified."""
+
         def input_check(inputs):
             assert "x" in inputs
 
@@ -83,6 +86,7 @@ class TestNodeDecorator:
 
     def test_node_preserves_function_behavior(self):
         """Test that decorated function still works normally."""
+
         @node(outputs=["result"])
         def compute(inputs):
             return {"result": inputs.get("value", 0) * 2}
@@ -93,6 +97,7 @@ class TestNodeDecorator:
 
     def test_node_spec_to_node(self):
         """Test converting NodeSpec to Node."""
+
         @node(inputs=["data"], outputs=["processed"], depends_on=["loader"])
         def process(inputs):
             return {"processed": inputs["data"]}
@@ -108,6 +113,7 @@ class TestNodeDecorator:
 
     def test_node_with_explicit_name(self):
         """Test @node with explicit name."""
+
         @node(name="renamed_node")
         def original_name(inputs):
             return {}
@@ -120,6 +126,7 @@ class TestNodeDecorator:
 
     def test_is_node_false_for_undecorated(self):
         """Test is_node returns False for undecorated functions."""
+
         def plain_function(inputs):
             return {}
 
@@ -132,6 +139,7 @@ class TestPipelineDecorator:
 
     def test_pipeline_without_arguments(self):
         """Test @pipeline used without arguments."""
+
         @pipeline
         class MyPipeline:
             @node(outputs=["data"])
@@ -146,6 +154,7 @@ class TestPipelineDecorator:
 
     def test_pipeline_with_name(self):
         """Test @pipeline with explicit name."""
+
         @pipeline(name="custom_pipeline")
         class SomePipeline:
             @node(outputs=["out"])
@@ -157,6 +166,7 @@ class TestPipelineDecorator:
 
     def test_pipeline_discovers_nodes(self):
         """Test that @pipeline discovers @node decorated methods."""
+
         @pipeline(name="multi_step")
         class MultiStepPipeline:
             @node(outputs=["a"])
@@ -183,6 +193,7 @@ class TestPipelineDecorator:
 
     def test_pipeline_preserves_definition_order(self):
         """Test that node specs preserve definition order."""
+
         @pipeline(name="ordered")
         class OrderedPipeline:
             @node(outputs=["a"])
@@ -199,6 +210,7 @@ class TestPipelineDecorator:
     def test_pipeline_duplicate_names_raise(self):
         """Test duplicate node names raise an error."""
         with pytest.raises(ValueError, match="Duplicate node names"):
+
             @pipeline(name="dup")
             class DupPipeline:
                 @node(name="dup")
@@ -208,10 +220,12 @@ class TestPipelineDecorator:
                 @node(name="dup")
                 def step_b(self, inputs):
                     return {"b": 2}
+
             _ = DupPipeline
 
     def test_pipeline_ignores_private_methods(self):
         """Test that private methods are ignored."""
+
         @pipeline
         class PipelineWithPrivate:
             @node(outputs=["out"])
@@ -230,6 +244,7 @@ class TestPipelineDecorator:
 
     def test_is_pipeline_false_for_undecorated(self):
         """Test is_pipeline returns False for undecorated classes."""
+
         class PlainClass:
             pass
 
@@ -242,6 +257,7 @@ class TestBuildWorkflow:
 
     def test_build_workflow_basic(self):
         """Test building a workflow from a pipeline class."""
+
         @pipeline(name="test_workflow")
         class TestPipeline:
             @node(outputs=["data"])
@@ -262,6 +278,7 @@ class TestBuildWorkflow:
 
     def test_build_workflow_with_instance(self):
         """Test building workflow with provided instance."""
+
         @pipeline(name="stateful")
         class StatefulPipeline:
             def __init__(self):
@@ -283,6 +300,7 @@ class TestBuildWorkflow:
 
     def test_build_workflow_with_init_args(self):
         """Test building workflow with init args."""
+
         @pipeline(name="init_args")
         class InitPipeline:
             def __init__(self, factor: int):
@@ -298,6 +316,7 @@ class TestBuildWorkflow:
 
     def test_build_workflow_validate(self):
         """Test build_workflow validate option."""
+
         @pipeline(name="invalid_deps")
         class InvalidPipeline:
             @node(outputs=["a"], depends_on=["missing"])
@@ -309,6 +328,7 @@ class TestBuildWorkflow:
 
     def test_build_workflow_error_for_non_pipeline(self):
         """Test that build_workflow raises error for non-pipeline class."""
+
         class NotAPipeline:
             pass
 
@@ -317,6 +337,7 @@ class TestBuildWorkflow:
 
     def test_build_workflow_preserves_dependencies(self):
         """Test that dependencies are preserved in built workflow."""
+
         @pipeline(name="deps_test")
         class DependencyPipeline:
             @node(outputs=["a"])
@@ -389,6 +410,7 @@ class TestNodeSpecToNode:
 
     def test_to_node_without_instance(self):
         """Test to_node without instance for standalone functions."""
+
         @node(inputs=["x"], outputs=["y"], checkpointable=True)
         def standalone(inputs):
             return {"y": inputs["x"] + 1}
@@ -407,6 +429,7 @@ class TestNodeSpecToNode:
 
     def test_to_node_with_instance(self):
         """Test to_node with instance for bound methods."""
+
         class Container:
             def __init__(self, factor):
                 self.factor = factor
@@ -424,6 +447,7 @@ class TestNodeSpecToNode:
 
     def test_to_node_name_fallback(self):
         """Test that node name falls back to function name."""
+
         @node
         def unnamed_node(inputs):
             return {}

@@ -23,6 +23,7 @@ class TestStepBuilder:
 
     def test_step_creates_builder(self):
         """Test step() creates a StepBuilder."""
+
         def my_func(inputs):
             return {"out": 1}
 
@@ -32,6 +33,7 @@ class TestStepBuilder:
 
     def test_builder_fluent_chain(self):
         """Test fluent method chaining."""
+
         def my_func(inputs):
             return {"result": inputs["a"] + inputs["b"]}
 
@@ -52,6 +54,7 @@ class TestStepBuilder:
 
     def test_builder_named(self):
         """Test setting explicit name."""
+
         def my_func(inputs):
             return {}
 
@@ -63,16 +66,11 @@ class TestStepBuilder:
 
     def test_builder_build_creates_node(self):
         """Test build() creates a Node."""
+
         def process(inputs):
             return {"out": inputs["x"] * 2}
 
-        node = (
-            step(process)
-            .in_("x")
-            .out("out")
-            .depends_on("source")
-            .build()
-        )
+        node = step(process).in_("x").out("out").depends_on("source").build()
 
         assert isinstance(node, Node)
         assert node.name == "process"
@@ -82,6 +80,7 @@ class TestStepBuilder:
 
     def test_builder_uses_function_name_if_not_set(self):
         """Test builder uses function name by default."""
+
         def my_function(inputs):
             return {}
 
@@ -90,6 +89,7 @@ class TestStepBuilder:
 
     def test_builder_checkpointable_toggle(self):
         """Test checkpointable with explicit True/False."""
+
         def my_func(inputs):
             return {}
 
@@ -101,6 +101,7 @@ class TestStepBuilder:
 
     def test_builder_context_toggle(self):
         """Test context with explicit True/False."""
+
         def my_func(inputs):
             return {}
 
@@ -112,6 +113,7 @@ class TestStepBuilder:
 
     def test_builder_with_input_contract(self):
         """Test setting input contract."""
+
         def my_func(inputs):
             return {}
 
@@ -126,6 +128,7 @@ class TestStepBuilder:
 
     def test_builder_with_output_contract(self):
         """Test setting output contract."""
+
         def my_func(inputs):
             return {}
 
@@ -150,6 +153,7 @@ class TestPipelineBuilder:
 
     def test_pipeline_add_steps(self):
         """Test adding steps to pipeline."""
+
         def load(inputs):
             return {"data": [1, 2, 3]}
 
@@ -166,6 +170,7 @@ class TestPipelineBuilder:
 
     def test_pipeline_build_creates_workflow(self):
         """Test build() creates a Workflow."""
+
         def load(inputs):
             return {"data": [1, 2, 3]}
 
@@ -187,6 +192,7 @@ class TestPipelineBuilder:
 
     def test_pipeline_duplicate_names_raise(self):
         """Test duplicate node names raise error."""
+
         def load(inputs):
             return {"data": [1, 2, 3]}
 
@@ -205,6 +211,7 @@ class TestPipelineBuilder:
 
     def test_pipeline_method_chaining(self):
         """Test that add() returns self for chaining."""
+
         def f1(inputs):
             return {}
 
@@ -258,9 +265,7 @@ class TestFluentAPIIntegration:
             return {"scaled": inputs["factor"] * inputs["value"]}
 
         workflow = (
-            pipe("scale_pipeline")
-            .add(step(scale).in_("factor", "value").out("scaled"))
-            .build()
+            pipe("scale_pipeline").add(step(scale).in_("factor", "value").out("scaled")).build()
         )
 
         orchestrator = SchedulingOrchestrator()
@@ -270,13 +275,12 @@ class TestFluentAPIIntegration:
 
     def test_checkpointable_node_in_workflow(self):
         """Test checkpointable node flags are preserved."""
+
         def checkpoint_me(inputs):
             return {"out": 1}
 
         workflow = (
-            pipe("checkpoint_test")
-            .add(step(checkpoint_me).out("out").checkpointable(True))
-            .build()
+            pipe("checkpoint_test").add(step(checkpoint_me).out("out").checkpointable(True)).build()
         )
 
         node = workflow.nodes["checkpoint_me"]

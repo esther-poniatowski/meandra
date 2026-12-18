@@ -132,9 +132,7 @@ class Node:
             if len(self.contract.output_names) == 1:
                 result = {self.contract.output_names[0]: result}
             else:
-                raise ValueError(
-                    f"Node '{self.name}' must return a dict, got {type(result)}"
-                )
+                raise ValueError(f"Node '{self.name}' must return a dict, got {type(result)}")
         if self.output_contract is not None:
             self.output_contract(result)
         return result

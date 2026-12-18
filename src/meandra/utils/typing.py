@@ -65,10 +65,7 @@ def check_type(value: Any, expected: Type) -> bool:
         if not isinstance(value, dict):
             return False
         if len(args) == 2:
-            return all(
-                check_type(k, args[0]) and check_type(v, args[1])
-                for k, v in value.items()
-            )
+            return all(check_type(k, args[0]) and check_type(v, args[1]) for k, v in value.items())
         return True
 
     if origin in (tuple,):

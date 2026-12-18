@@ -116,6 +116,7 @@ class TestCreateTypedNode:
 
     def test_creates_node_with_name(self):
         """Test that created node has correct name."""
+
         def dummy(inputs):
             return {}
 
@@ -125,6 +126,7 @@ class TestCreateTypedNode:
 
     def test_input_contract_validates_types(self):
         """Test that input contract validates types correctly."""
+
         def process(inputs):
             return {"result": inputs["data"].sum()}
 
@@ -143,6 +145,7 @@ class TestCreateTypedNode:
 
     def test_output_contract_validates_types(self):
         """Test that output contract validates types correctly."""
+
         def process(inputs):
             return {"result": inputs["data"] * 2}
 
@@ -161,6 +164,7 @@ class TestCreateTypedNode:
 
     def test_contracts_require_keys(self):
         """Test that contracts raise on missing keys."""
+
         def dummy(inputs):
             return {}
 
@@ -178,6 +182,7 @@ class TestCreateTypedNode:
 
     def test_contracts_allow_missing_keys_when_configured(self):
         """Test that contracts allow missing keys when configured."""
+
         def dummy(inputs):
             return {}
 
@@ -212,6 +217,7 @@ class TestCreateTypedNode:
 
     def test_no_contracts_when_types_not_specified(self):
         """Test that no contracts are created when types not specified."""
+
         def dummy(inputs):
             return {}
 
@@ -222,6 +228,7 @@ class TestCreateTypedNode:
 
     def test_passes_additional_kwargs_to_node(self):
         """Test that additional kwargs are passed to Node constructor."""
+
         def dummy(inputs):
             return {"out": 1}
 
@@ -241,6 +248,7 @@ class TestCreateTypedNode:
 
     def test_contract_error_message_includes_details(self):
         """Test that contract errors include helpful details."""
+
         def dummy(inputs):
             return {}
 

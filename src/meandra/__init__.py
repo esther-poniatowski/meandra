@@ -116,6 +116,7 @@ from meandra.configuration.mod import ConfigProvider
 try:
     from meandra.integration.tessara import TessaraNodeAdapter, SweepOrchestrator
     from meandra.integration.data import DataStructureIOHandler, create_typed_node
+
     _INTEGRATION_AVAILABLE = True
 except ImportError:
     _INTEGRATION_AVAILABLE = False

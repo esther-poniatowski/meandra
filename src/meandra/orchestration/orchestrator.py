@@ -27,7 +27,6 @@ from meandra.monitoring.retry import RetryConfig, execute_with_retry
 from meandra.monitoring.state_tracker import InMemoryStateTracker, StateTracker
 from meandra.scheduling.scheduler import DAGScheduler, Scheduler
 
-
 logger = logging.getLogger(__name__)
 
 
@@ -243,9 +242,7 @@ class LifecycleEvents:
     """Manage lifecycle hooks separately from execution policy."""
 
     def __init__(self) -> None:
-        self._hooks: Dict[HookEvent, List[Callable[..., Any]]] = {
-            event: [] for event in HookEvent
-        }
+        self._hooks: Dict[HookEvent, List[Callable[..., Any]]] = {event: [] for event in HookEvent}
 
     def add_hook(self, event: HookEvent, callback: Callable[..., Any]) -> None:
         """
@@ -526,7 +523,8 @@ class ExecutionEngine:
         nodes_to_execute = [
             (index, node)
             for index, node in enumerate(layer)
-            if node.name not in completed_nodes and not self._has_failed_dependency(node, failed_nodes)
+            if node.name not in completed_nodes
+            and not self._has_failed_dependency(node, failed_nodes)
         ]
         for node in layer:
             if node.name in completed_nodes or self._has_failed_dependency(node, failed_nodes):

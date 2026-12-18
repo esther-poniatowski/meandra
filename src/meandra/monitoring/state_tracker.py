@@ -14,7 +14,6 @@ import logging
 import json
 from pathlib import Path
 
-
 logger = logging.getLogger(__name__)
 
 
@@ -30,9 +29,7 @@ class NodeState(str, Enum):
 
 @dataclass
 class NodeExecution:
-    """Record of a node execution.
-
-    """
+    """Record of a node execution."""
 
     node_name: str
     """Name of the executed node."""
@@ -294,11 +291,7 @@ class InMemoryStateTracker(StateTracker):
         List[str]
             Names of all completed nodes.
         """
-        return [
-            name
-            for name, ex in self.executions.items()
-            if ex.state == NodeState.COMPLETED
-        ]
+        return [name for name, ex in self.executions.items() if ex.state == NodeState.COMPLETED]
 
     def get_failed_nodes(self) -> List[str]:
         """Get list of failed node names.
@@ -308,9 +301,7 @@ class InMemoryStateTracker(StateTracker):
         List[str]
             Names of all failed nodes.
         """
-        return [
-            name for name, ex in self.executions.items() if ex.state == NodeState.FAILED
-        ]
+        return [name for name, ex in self.executions.items() if ex.state == NodeState.FAILED]
 
     def get_outputs(self, node_name: str) -> Optional[Dict[str, Any]]:
         """Get outputs from a completed node.

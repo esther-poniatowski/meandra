@@ -47,7 +47,17 @@ class DataStructureIOHandler(IOHandler):
     >>> data = handler.read("output.pkl")
     """
 
-    EXTENSIONS: List[str] = [".pkl", ".pickle", ".npy", ".npz", ".yaml", ".yml", ".json", ".h5", ".hdf5"]
+    EXTENSIONS: List[str] = [
+        ".pkl",
+        ".pickle",
+        ".npy",
+        ".npz",
+        ".yaml",
+        ".yml",
+        ".json",
+        ".h5",
+        ".hdf5",
+    ]
 
     _EXTENSION_MAP: Dict[str, IOBackendDescriptor] = {
         ".pkl": IOBackendDescriptor(".pkl", "SaverPKL", "LoaderPKL"),
@@ -140,6 +150,7 @@ class DataStructureIOHandler(IOHandler):
         """
         try:
             from morpha.io import loaders as morpha_loaders
+
             ext = path.suffix.lower()
             if ext not in self._EXTENSION_MAP:
                 return None
@@ -168,6 +179,7 @@ class DataStructureIOHandler(IOHandler):
         """
         try:
             from morpha.io import savers as morpha_savers
+
             ext = path.suffix.lower()
             if ext not in self._EXTENSION_MAP:
                 return None
@@ -284,9 +296,7 @@ def create_typed_node(
                 raise KeyError(f"Missing required input '{key}'")
             value = inputs[key]
             if not check_type(value, expected_type):
-                raise TypeError(
-                    f"Input '{key}' expected {expected_type}, got {type(value)}"
-                )
+                raise TypeError(f"Input '{key}' expected {expected_type}, got {type(value)}")
 
     def output_contract(outputs: Dict[str, Any]) -> None:
         if output_types is None:
@@ -298,9 +308,7 @@ def create_typed_node(
                 raise KeyError(f"Missing required output '{key}'")
             value = outputs[key]
             if not check_type(value, expected_type):
-                raise TypeError(
-                    f"Output '{key}' expected {expected_type}, got {type(value)}"
-                )
+                raise TypeError(f"Output '{key}' expected {expected_type}, got {type(value)}")
 
     return NodeSpec(
         name=name,

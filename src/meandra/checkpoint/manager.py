@@ -111,9 +111,7 @@ class CheckpointManager:
         self.storage = storage
 
     @classmethod
-    def with_filesystem(
-        cls, base_dir: str, retention: int = 5
-    ) -> "CheckpointManager":
+    def with_filesystem(cls, base_dir: str, retention: int = 5) -> "CheckpointManager":
         """
         Create a checkpoint manager with filesystem storage.
 
@@ -177,7 +175,8 @@ class CheckpointManager:
         checkpoint_data = {
             "node_output": data,
             "context": context or {},
-            "workflow_state": workflow_state or {
+            "workflow_state": workflow_state
+            or {
                 "inputs": {},
                 "artifacts": dict(context or {}),
             },

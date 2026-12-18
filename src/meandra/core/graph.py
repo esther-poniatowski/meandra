@@ -55,16 +55,12 @@ def topological_layers(
     for name in nodes:
         for dep_name in dependencies.get(name, []):
             if dep_name not in nodes:
-                raise KeyError(
-                    f"Node '{name}' depends on '{dep_name}' which does not exist"
-                )
+                raise KeyError(f"Node '{name}' depends on '{dep_name}' which does not exist")
             adjacency[dep_name].append(name)
             in_degree[name] += 1
 
     # Seed the queue with zero-degree nodes
-    queue: deque[str] = deque(
-        name for name, degree in in_degree.items() if degree == 0
-    )
+    queue: deque[str] = deque(name for name, degree in in_degree.items() if degree == 0)
 
     layers: List[List[T]] = []
 

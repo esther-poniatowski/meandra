@@ -53,7 +53,6 @@ from meandra.core.node import Node
 from meandra.core.workflow import Workflow
 from meandra.core.errors import ValidationError as WorkflowValidationError
 
-
 # Type variable for decorated functions
 F = TypeVar("F", bound=Callable[..., Any])
 

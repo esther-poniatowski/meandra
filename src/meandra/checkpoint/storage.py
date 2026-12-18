@@ -15,15 +15,12 @@ import json
 import pickle
 import logging
 
-
 logger = logging.getLogger(__name__)
 
 
 @dataclass
 class CheckpointMetadata:
-    """Metadata for a checkpoint.
-
-    """
+    """Metadata for a checkpoint."""
 
     checkpoint_id: str
     """Unique identifier for the checkpoint."""

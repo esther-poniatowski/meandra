@@ -171,8 +171,7 @@ class TessaraNodeAdapter:
         sig = inspect.signature(func)
         func_params = set(sig.parameters.keys()) - {"inputs"}
         has_var_kwargs = any(
-            param.kind == inspect.Parameter.VAR_KEYWORD
-            for param in sig.parameters.values()
+            param.kind == inspect.Parameter.VAR_KEYWORD for param in sig.parameters.values()
         )
         param_aliases = param_aliases or {}
 
@@ -206,8 +205,7 @@ class TessaraNodeAdapter:
             param_values = self.get_param_values(inject_names)
             if param_aliases:
                 param_values = {
-                    param_aliases.get(name, name): value
-                    for name, value in param_values.items()
+                    param_aliases.get(name, name): value for name, value in param_values.items()
                 }
             return func(inputs, **param_values)
 
@@ -270,6 +268,7 @@ class TessaraNodeAdapter:
         Workflow
             New workflow with parameter-adapted nodes.
         """
+
         def transform(node: "Node") -> "Node":
             if node_params is None or node.name in node_params:
                 params_for_node = node_params.get(node.name) if node_params else None

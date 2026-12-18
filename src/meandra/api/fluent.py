@@ -162,9 +162,7 @@ class StepBuilder:
         self.accepts_context = flag
         return self
 
-    def with_input_contract(
-        self, contract: Callable[[Dict[str, Any]], None]
-    ) -> "StepBuilder":
+    def with_input_contract(self, contract: Callable[[Dict[str, Any]], None]) -> "StepBuilder":
         """Set input validation contract.
 
         Parameters
@@ -180,9 +178,7 @@ class StepBuilder:
         self.input_contract = contract
         return self
 
-    def with_output_contract(
-        self, contract: Callable[[Dict[str, Any]], None]
-    ) -> "StepBuilder":
+    def with_output_contract(self, contract: Callable[[Dict[str, Any]], None]) -> "StepBuilder":
         """Set output validation contract.
 
         Parameters

@@ -30,7 +30,9 @@ def test_fluent_pipeline_compiles_to_canonical_pipeline_spec() -> None:
 
 def test_tessara_adapter_transforms_nodes_without_rebuilding_field_by_field() -> None:
     workflow = Workflow("adapter")
-    workflow.add_node(Node("node1", lambda inputs: {"out": inputs["x"]}, inputs=["x"], outputs=["out"]))
+    workflow.add_node(
+        Node("node1", lambda inputs: {"out": inputs["x"]}, inputs=["x"], outputs=["out"])
+    )
 
     adapter = TessaraNodeAdapter(params=type("Params", (), {"to_dict": lambda self, values_only=True: {}, "data": {}})())  # type: ignore[arg-type]
     adapted = adapter.adapt_workflow(workflow, node_params={})

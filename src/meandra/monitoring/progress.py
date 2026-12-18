@@ -12,7 +12,6 @@ from typing import Any, Callable, Dict, List, Optional
 
 from meandra.monitoring.state_tracker import NodeState
 
-
 logger = logging.getLogger(__name__)
 
 
@@ -22,9 +21,7 @@ NodeStatus = NodeState
 
 @dataclass
 class NodeProgress:
-    """Progress information for a single node.
-
-    """
+    """Progress information for a single node."""
 
     name: str
     """Name of the node."""
@@ -92,8 +89,7 @@ class ProgressTracker:
             Count of nodes with completed or skipped status.
         """
         return sum(
-            1 for n in self.nodes.values()
-            if n.status in (NodeStatus.COMPLETED, NodeStatus.SKIPPED)
+            1 for n in self.nodes.values() if n.status in (NodeStatus.COMPLETED, NodeStatus.SKIPPED)
         )
 
     @property
@@ -201,9 +197,7 @@ class ProgressTracker:
         logger.debug(f"Node '{node_name}' started")
         self._notify()
 
-    def complete_node(
-        self, node_name: str, outputs: Optional[Dict[str, Any]] = None
-    ) -> None:
+    def complete_node(self, node_name: str, outputs: Optional[Dict[str, Any]] = None) -> None:
         """Mark a node as completed.
 
         Parameters
@@ -231,8 +225,7 @@ class ProgressTracker:
             )
         else:
             logger.info(
-                f"Node '{node_name}' completed "
-                f"({self.completed_count}/{self.total_nodes})"
+                f"Node '{node_name}' completed " f"({self.completed_count}/{self.total_nodes})"
             )
         self._notify()
 

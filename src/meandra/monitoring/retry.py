@@ -14,7 +14,6 @@ from typing import Any, Callable, Optional, Tuple, Type, TypeVar, Union
 
 from meandra.core.errors import RetryExhaustedError
 
-
 logger = logging.getLogger(__name__)
 
 T = TypeVar("T")

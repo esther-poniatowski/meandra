@@ -6,7 +6,18 @@ Tests for meandra.utils.typing module.
 """
 
 import pytest
-from typing import Any, Dict, List, Optional, Tuple, Union, Annotated, Literal, Protocol, runtime_checkable
+from typing import (
+    Any,
+    Dict,
+    List,
+    Optional,
+    Tuple,
+    Union,
+    Annotated,
+    Literal,
+    Protocol,
+    runtime_checkable,
+)
 
 from meandra.utils.typing import check_type
 
@@ -112,6 +123,7 @@ class TestCheckType:
 
     def test_runtime_protocol(self):
         """Test runtime-checkable Protocol handling."""
+
         @runtime_checkable
         class HasName(Protocol):
             name: str

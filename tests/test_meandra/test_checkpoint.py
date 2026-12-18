@@ -85,9 +85,7 @@ class TestCheckpointManager:
         data = {"output": [1, 2, 3]}
         context = {"prev_output": "value"}
 
-        checkpoint_id = manager.save(
-            "my_workflow", "node1", 0, data, "run_001", context=context
-        )
+        checkpoint_id = manager.save("my_workflow", "node1", 0, data, "run_001", context=context)
 
         checkpoint = manager.load(checkpoint_id)
         assert checkpoint is not None

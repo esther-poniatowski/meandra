@@ -17,9 +17,7 @@ from meandra.core.graph import topological_layers
 
 @dataclass
 class ValidationResult:
-    """Result of workflow validation.
-
-    """
+    """Result of workflow validation."""
 
     valid: bool
     """Whether the workflow passed validation."""
@@ -151,9 +149,7 @@ class Workflow:
         """
         return name in self.nodes
 
-    def validate(
-        self, available_inputs: Optional[Set[str]] = None
-    ) -> ValidationResult:
+    def validate(self, available_inputs: Optional[Set[str]] = None) -> ValidationResult:
         """
         Validate the workflow structure.
 
@@ -196,9 +192,7 @@ class Workflow:
         for node in self.nodes.values():
             for dep in node.dependencies:
                 if dep not in self.nodes:
-                    errors.append(
-                        f"Node '{node.name}' depends on '{dep}' which does not exist"
-                    )
+                    errors.append(f"Node '{node.name}' depends on '{dep}' which does not exist")
 
         # Check 2: Cyclic dependencies (shared topological sort)
         topological_order: List[Node] = []
@@ -210,9 +204,7 @@ class Workflow:
                 cycle_nodes = [
                     name for name in self.nodes if name not in {n.name for n in topological_order}
                 ]
-                errors.append(
-                    f"Cyclic dependency detected involving nodes: {cycle_nodes}"
-                )
+                errors.append(f"Cyclic dependency detected involving nodes: {cycle_nodes}")
 
         # Check 3: Input satisfiability
         if available_inputs_set is not None and not errors:
@@ -343,7 +335,9 @@ class Workflow:
         """
         required: Set[str] = set()
         produced: Set[str] = set()
-        for layer in topological_layers(self.nodes, {name: node.dependencies for name, node in self.nodes.items()}):
+        for layer in topological_layers(
+            self.nodes, {name: node.dependencies for name, node in self.nodes.items()}
+        ):
             for node in layer:
                 for input_name in node.contract.input_names:
                     if input_name not in produced:

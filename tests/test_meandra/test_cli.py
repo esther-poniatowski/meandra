@@ -16,8 +16,7 @@ from typer.testing import CliRunner
 from meandra import __version__
 from meandra.cli_app import app
 
-PIPELINE_SOURCE = textwrap.dedent(
-    '''
+PIPELINE_SOURCE = textwrap.dedent("""
     from meandra.api import node, pipeline
 
 
@@ -30,8 +29,7 @@ PIPELINE_SOURCE = textwrap.dedent(
 
     class Plain:
         pass
-    '''
-)
+    """)
 
 
 @pytest.fixture
@@ -76,7 +74,16 @@ def test_run_reads_the_inputs_file(runner: CliRunner, pipeline_module: str) -> N
     Path("inputs.json").write_text(json.dumps({"value": 3}))
     result = runner.invoke(
         app,
-        ["run", f"{pipeline_module}:Scale", "-i", "inputs.json", "-p", "factor=2", "-o", "out.json"],
+        [
+            "run",
+            f"{pipeline_module}:Scale",
+            "-i",
+            "inputs.json",
+            "-p",
+            "factor=2",
+            "-o",
+            "out.json",
+        ],
     )
     assert result.exit_code == 0, result.output
     assert json.loads(Path("out.json").read_text())["scaled"] == 6
@@ -96,9 +103,13 @@ def test_run_exit_statuses(runner: CliRunner, pipeline_module: str) -> None:
 def test_validate_exit_statuses(runner: CliRunner, pipeline_module: str) -> None:
     Path("complete.json").write_text(json.dumps({"value": 1, "factor": 2}))
     Path("partial.json").write_text(json.dumps({"value": 1}))
-    complete = runner.invoke(app, ["validate", "complete.json", "--pipeline", f"{pipeline_module}:Scale"])
+    complete = runner.invoke(
+        app, ["validate", "complete.json", "--pipeline", f"{pipeline_module}:Scale"]
+    )
     assert complete.exit_code == 0, complete.output
-    partial = runner.invoke(app, ["validate", "partial.json", "--pipeline", f"{pipeline_module}:Scale"])
+    partial = runner.invoke(
+        app, ["validate", "partial.json", "--pipeline", f"{pipeline_module}:Scale"]
+    )
     assert partial.exit_code == 1
 
 

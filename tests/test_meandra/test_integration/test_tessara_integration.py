@@ -12,8 +12,8 @@ from meandra.core.node import Node
 from meandra.core.workflow import Workflow
 from meandra.integration.tessara import TessaraNodeAdapter, SweepOrchestrator
 
-
 # --- Mock Tessara classes for testing without dependency ---
+
 
 class MockParam:
     """Mock Tessara Param for testing."""
@@ -68,7 +68,10 @@ class MockParameterSet:
                 else:
                     result[name] = param.get()
             return result
-        return {name: {"value": param._value, "default": param._default} for name, param in self.data.items()}
+        return {
+            name: {"value": param._value, "default": param._default}
+            for name, param in self.data.items()
+        }
 
     def keys(self):
         return self.data.keys()
@@ -218,7 +221,9 @@ class TestTessaraNodeAdapter:
 
         workflow = Workflow("test")
         workflow.add_node(Node("node1", node1_func, outputs=["a"]))
-        workflow.add_node(Node("node2", node2_func, dependencies=["node1"], inputs=["a"], outputs=["b"]))
+        workflow.add_node(
+            Node("node2", node2_func, dependencies=["node1"], inputs=["a"], outputs=["b"])
+        )
 
         adapted = adapter.adapt_workflow(workflow)
 

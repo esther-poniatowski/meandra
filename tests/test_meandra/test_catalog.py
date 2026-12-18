@@ -145,9 +145,7 @@ class TestDataCatalog:
 
     def test_metadata_stored(self, catalog):
         """Test that custom metadata is stored."""
-        catalog.register(
-            "data", "data.pkl", description="Test", format="pickle", version=1
-        )
+        catalog.register("data", "data.pkl", description="Test", format="pickle", version=1)
 
         entry = catalog.get_entry("data")
         assert entry.description == "Test"

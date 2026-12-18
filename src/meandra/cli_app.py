@@ -45,7 +45,6 @@ import typer
 
 from meandra import __version__, info
 
-
 EXIT_PROBLEM = 1
 """Exit status of a validation or a run that finds a problem."""
 
@@ -139,9 +138,7 @@ def _import_pipeline(module_path: str) -> Type[Any]:
         raise typer.BadParameter(f"Cannot import module '{module_name}': {e}")
 
     if not hasattr(module, class_name):
-        raise typer.BadParameter(
-            f"Module '{module_name}' has no attribute '{class_name}'"
-        )
+        raise typer.BadParameter(f"Module '{module_name}' has no attribute '{class_name}'")
 
     return getattr(module, class_name)
 
@@ -267,7 +264,10 @@ def cli_run(
         meandra run mymodule:MyPipeline -p data_path=/path/to/data
     """
     from meandra.api.decorators import build_workflow
-    from meandra.core.errors import ValidationError as WorkflowValidationError, DependencyResolutionError
+    from meandra.core.errors import (
+        ValidationError as WorkflowValidationError,
+        DependencyResolutionError,
+    )
     from meandra.orchestration.orchestrator import SchedulingOrchestrator
 
     # Import the pipeline class
@@ -376,7 +376,10 @@ def cli_validate(
         meandra validate inputs.yaml --pipeline mymodule:MyPipeline
     """
     from meandra.api.decorators import build_workflow
-    from meandra.core.errors import ValidationError as WorkflowValidationError, DependencyResolutionError
+    from meandra.core.errors import (
+        ValidationError as WorkflowValidationError,
+        DependencyResolutionError,
+    )
 
     # Load the inputs file
     config_data = _load_inputs(inputs_file)
@@ -456,7 +459,10 @@ def cli_graph(
         meandra graph mymodule:MyPipeline --output workflow.dot
     """
     from meandra.api.decorators import build_workflow
-    from meandra.core.errors import ValidationError as WorkflowValidationError, DependencyResolutionError
+    from meandra.core.errors import (
+        ValidationError as WorkflowValidationError,
+        DependencyResolutionError,
+    )
 
     pipeline_cls = _import_pipeline(pipeline)
     spec = _require_pipeline_spec(pipeline_cls)
@@ -515,9 +521,7 @@ def cli_graph(
                 )
                 raise typer.Exit(code=EXIT_PROBLEM)
         else:
-            raise _usage_error(
-                f"Unknown output format '{suffix}'. Use .dot, .png, .svg, or .pdf"
-            )
+            raise _usage_error(f"Unknown output format '{suffix}'. Use .dot, .png, .svg, or .pdf")
     else:
         typer.echo(dot_content)
 

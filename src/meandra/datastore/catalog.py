@@ -15,7 +15,6 @@ import string
 
 from meandra.datastore.io_handlers import IOHandler, HandlerRegistry
 
-
 logger = logging.getLogger(__name__)
 
 

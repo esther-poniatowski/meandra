@@ -68,7 +68,9 @@ class TestSchedulingOrchestrator:
         wf = Workflow("pipeline")
         wf.add_node(Node("generate", generate, inputs=["n"], outputs=["values"]))
         wf.add_node(
-            Node("square", square, dependencies=["generate"], inputs=["values"], outputs=["squared"])
+            Node(
+                "square", square, dependencies=["generate"], inputs=["values"], outputs=["squared"]
+            )
         )
         wf.add_node(
             Node("total", total, dependencies=["square"], inputs=["squared"], outputs=["sum"])
@@ -149,6 +151,7 @@ class TestSchedulingOrchestrator:
             def collector(inputs):
                 results_collector.append(name)
                 return {f"{name}_output": name}
+
             return collector
 
         wf = Workflow("parallel")
@@ -216,6 +219,7 @@ class TestSchedulingOrchestrator:
 
     def test_parallel_fail_fast_raises(self):
         """Test fail_fast in parallel execution."""
+
         def ok(inputs):
             return {"ok_a": True}
 
@@ -233,6 +237,7 @@ class TestSchedulingOrchestrator:
 
     def test_parallel_continue_collects_success(self):
         """Test parallel execution continues when fail_fast is False."""
+
         def ok(inputs):
             return {"ok_a": True}
 
@@ -265,10 +270,20 @@ class TestSchedulingOrchestrator:
 
         wf = Workflow("diamond")
         wf.add_node(Node("start", start, outputs=["value"]))
-        wf.add_node(Node("double", double, dependencies=["start"], inputs=["value"], outputs=["doubled"]))
-        wf.add_node(Node("triple", triple, dependencies=["start"], inputs=["value"], outputs=["tripled"]))
         wf.add_node(
-            Node("combine", combine, dependencies=["double", "triple"], inputs=["doubled", "tripled"], outputs=["result"])
+            Node("double", double, dependencies=["start"], inputs=["value"], outputs=["doubled"])
+        )
+        wf.add_node(
+            Node("triple", triple, dependencies=["start"], inputs=["value"], outputs=["tripled"])
+        )
+        wf.add_node(
+            Node(
+                "combine",
+                combine,
+                dependencies=["double", "triple"],
+                inputs=["doubled", "tripled"],
+                outputs=["result"],
+            )
         )
 
         orchestrator = SchedulingOrchestrator()

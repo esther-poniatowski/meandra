@@ -19,6 +19,7 @@ class TestNode:
 
     def test_node_creation(self):
         """Test basic node creation."""
+
         def my_func(inputs):
             return {"output": inputs["input"] * 2}
 
@@ -31,6 +32,7 @@ class TestNode:
 
     def test_node_execution(self):
         """Test node execution returns dict."""
+
         def add(inputs):
             return {"sum": inputs["a"] + inputs["b"]}
 
@@ -41,6 +43,7 @@ class TestNode:
 
     def test_node_execution_wraps_single_output(self):
         """Test that single value outputs are wrapped in dict."""
+
         def double(inputs):
             return inputs["x"] * 2
 
@@ -246,7 +249,15 @@ class TestWorkflowModel:
         """Test building model captures dependency edges."""
         wf = Workflow("pipeline")
         wf.add_node(Node("load", lambda x: x, outputs=["raw"]))
-        wf.add_node(Node("transform", lambda x: x, dependencies=["load"], inputs=["raw"], outputs=["processed"]))
+        wf.add_node(
+            Node(
+                "transform",
+                lambda x: x,
+                dependencies=["load"],
+                inputs=["raw"],
+                outputs=["processed"],
+            )
+        )
         wf.add_node(Node("save", lambda x: x, dependencies=["transform"], inputs=["processed"]))
 
         model = wf.build_model()
@@ -276,7 +287,15 @@ class TestWorkflowModel:
         wf.add_node(Node("A", lambda x: x, outputs=["out_a"]))
         wf.add_node(Node("B", lambda x: x, dependencies=["A"], inputs=["out_a"], outputs=["out_b"]))
         wf.add_node(Node("C", lambda x: x, dependencies=["A"], inputs=["out_a"], outputs=["out_c"]))
-        wf.add_node(Node("D", lambda x: x, dependencies=["B", "C"], inputs=["out_b", "out_c"], outputs=["final"]))
+        wf.add_node(
+            Node(
+                "D",
+                lambda x: x,
+                dependencies=["B", "C"],
+                inputs=["out_b", "out_c"],
+                outputs=["final"],
+            )
+        )
 
         model = wf.build_model()
 
@@ -306,7 +325,9 @@ class TestWorkflowValidation:
         """Test validation of a valid workflow."""
         wf = Workflow("test")
         wf.add_node(Node("load", lambda x: x, outputs=["data"]))
-        wf.add_node(Node("process", lambda x: x, dependencies=["load"], inputs=["data"], outputs=["result"]))
+        wf.add_node(
+            Node("process", lambda x: x, dependencies=["load"], inputs=["data"], outputs=["result"])
+        )
 
         result = wf.validate()
 
@@ -388,8 +409,12 @@ class TestWorkflowValidation:
         """Test warning for nodes with no outputs and dependents."""
         wf = Workflow("test")
         wf.add_node(Node("load", lambda x: x, outputs=["data"]))
-        wf.add_node(Node("middle", lambda x: x, dependencies=["load"], inputs=["data"]))  # No outputs
-        wf.add_node(Node("final", lambda x: x, dependencies=["middle"], inputs=["data"], outputs=["result"]))
+        wf.add_node(
+            Node("middle", lambda x: x, dependencies=["load"], inputs=["data"])
+        )  # No outputs
+        wf.add_node(
+            Node("final", lambda x: x, dependencies=["middle"], inputs=["data"], outputs=["result"])
+        )
 
         result = wf.validate()
 
@@ -402,9 +427,7 @@ class TestWorkflowValidation:
         wf = Workflow("test")
         wf.add_node(Node("a", lambda x: x, outputs=["from_a"]))
         wf.add_node(Node("c", lambda x: x, outputs=["from_c"]))
-        wf.add_node(
-            Node("b", lambda x: x, dependencies=["a"], inputs=["from_c"], outputs=["out"])
-        )
+        wf.add_node(Node("b", lambda x: x, dependencies=["a"], inputs=["from_c"], outputs=["out"]))
 
         result = wf.validate(available_inputs=set())
 
