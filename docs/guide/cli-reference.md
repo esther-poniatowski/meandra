@@ -16,7 +16,7 @@ is relative to the current folder. A command overwrites the file named by
 |---|---|
 | 0 | Success. |
 | 1 | A validation or a run finds a problem: an invalid workflow graph, missing inputs, a failed execution, or a failed Graphviz export. |
-| 2 | A usage error: an unknown option, a malformed `--param`, an invalid pipeline path, a class without `@pipeline`, a missing or unreadable inputs file, or an unknown graph format. |
+| 2 | A usage error: an unknown option, a malformed `--param`, an invalid pipeline path, a class without `@pipeline`, an inputs file that is missing, unreadable or without a mapping, or an unknown graph format. |
 
 ## Global Options
 

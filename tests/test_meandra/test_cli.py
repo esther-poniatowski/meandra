@@ -117,3 +117,32 @@ def test_graph_rejects_an_unknown_output_format(runner: CliRunner, pipeline_modu
     result = runner.invoke(app, ["graph", f"{pipeline_module}:Scale", "-o", "graph.txt"])
     assert result.exit_code == 2
     assert not Path("graph.txt").exists()
+
+
+@pytest.mark.parametrize(
+    "name, content",
+    [
+        ("inputs.json", '["value", "factor"]'),
+        ("inputs.json", "[]"),
+        ("inputs.yaml", "- value\n- factor\n"),
+        ("inputs.yaml", "[]\n"),
+        ("inputs.txt", "- value\n- factor\n"),
+    ],
+)
+@pytest.mark.parametrize("command", ["run", "validate"])
+def test_inputs_file_without_a_mapping_is_a_usage_error(
+    runner: CliRunner, pipeline_module: str, command: str, name: str, content: str
+) -> None:
+    Path(name).write_text(content)
+    args = {
+        "run": ["run", f"{pipeline_module}:Scale", "-i", name],
+        "validate": ["validate", name],
+    }
+    result = runner.invoke(app, args[command])
+    assert result.exit_code == 2, result.output
+    assert "mapping" in result.output
+
+
+def test_validate_accepts_an_empty_yaml_file(runner: CliRunner, pipeline_module: str) -> None:
+    Path("inputs.yaml").write_text("")
+    assert runner.invoke(app, ["validate", "inputs.yaml"]).exit_code == 0

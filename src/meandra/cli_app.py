@@ -166,14 +166,15 @@ def _load_inputs(config_path: Path) -> Dict[str, Any]:
     Raises
     ------
     typer.BadParameter
-        If file cannot be read or parsed.
+        If the file cannot be read or parsed, or if it does not hold a mapping. An empty YAML file
+        sets no input.
     """
     if not config_path.exists():
         raise typer.BadParameter(f"Inputs file not found: {config_path}")
 
     suffix = config_path.suffix.lower()
 
-    inputs: Dict[str, Any]
+    inputs: Any
     try:
         content = config_path.read_text(encoding="utf-8")
 
@@ -184,7 +185,7 @@ def _load_inputs(config_path: Path) -> Dict[str, Any]:
                 # Loaded only for an inputs file in YAML.
                 import yaml  # pylint: disable=import-outside-toplevel
 
-                inputs = yaml.safe_load(content) or {}
+                inputs = yaml.safe_load(content)
             except ImportError as exc:
                 raise typer.BadParameter(
                     "YAML support requires PyYAML. Install with: pip install pyyaml"
@@ -198,14 +199,21 @@ def _load_inputs(config_path: Path) -> Dict[str, Any]:
                     # Loaded only for an inputs file in YAML.
                     import yaml  # pylint: disable=import-outside-toplevel
 
-                    inputs = yaml.safe_load(content) or {}
+                    inputs = yaml.safe_load(content)
                 except ImportError as exc:
                     raise typer.BadParameter(
                         f"Unknown inputs format '{suffix}' and YAML not available"
                     ) from exc
-        return inputs
     except Exception as e:
         raise typer.BadParameter(f"Failed to load inputs: {e}")
+    if inputs is None and suffix != ".json":  # empty YAML file
+        return {}
+    if not isinstance(inputs, dict):
+        raise typer.BadParameter(
+            f"Inputs file must hold a mapping of names to values, "
+            f"got {type(inputs).__name__}: {config_path}"
+        )
+    return inputs
 
 
 @app.command("info")
