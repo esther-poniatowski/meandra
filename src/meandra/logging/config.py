@@ -5,6 +5,7 @@ meandra.logging.config
 Logging configuration and utilities.
 """
 
+import copy
 import logging
 import sys
 from enum import Enum
@@ -70,6 +71,12 @@ class StructuredFormatter(logging.Formatter):
         str
             Formatted log message.
         """
+        # The additions are plain text, so the message is interpolated before they join it. The
+        # handlers of a logger share the record, so the additions go to a copy.
+        record = copy.copy(record)
+        record.msg = record.getMessage()
+        record.args = None
+
         # Inject context if available
         if self.include_context:
             ctx = LogContext.current()

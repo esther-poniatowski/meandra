@@ -26,6 +26,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   failing with "Missing command".
 - Accept `inputs` and `outputs` in `create_typed_node`, instead of raising a
   `TypeError`; they default to the names of the typed inputs and outputs.
+- **Breaking:** Refuse an inputs file that holds a list or a single value
+  instead of a mapping, with status 2. `validate` declared it valid, and `run`
+  failed on it with an `AttributeError`.
+- Keep the message of a log record whose workflow, run, node or error details
+  contain a percent sign. `StructuredFormatter` read it as a conversion
+  specifier, so the message was lost.
+- Write the context once in the console and in the log file. The first handler
+  changed the record that the second one received.
 
 ### Added
 
