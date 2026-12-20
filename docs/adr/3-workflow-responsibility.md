@@ -6,23 +6,18 @@ Accepted
 
 ## Context and Problem Statement
 
-A **workflow** within the library needs a clear definition, distinct from other components like
-nodes, orchestrator, scheduler.
+A **workflow** within the library needs a clear definition, distinct from other components like nodes, orchestrator, scheduler.
 
 - What should be the specific responsibilities of a workflow ?
-- Which component should resolve dependencies? Is it necessary to introduce schedulers, or can
-  workflows themselves handle this functionality?
-- If a scheduler is introduced, should it be general across all the workflows or specific for
-  different resolution approaches (and thus chosen by each workflow) ?
-- Should workflows execute their own nodes, or should they delegate execution to the
-  orchestrator?
+- Which component should resolve dependencies? Is it necessary to introduce schedulers, or can workflows themselves handle this functionality?
+- If a scheduler is introduced, should it be general across all the workflows or specific for different resolution approaches (and thus chosen by each workflow) ?
+- Should workflows execute their own nodes, or should they delegate execution to the orchestrator?
 
 
 ## Decision Drivers
 
 - **Separation of Concerns**: Ensure workflows are not overloaded with too many responsibilities.
-- **Modularity and Reusability**: Workflows should be composable, supporting nested sub-workflows.
-  Maximize the reusability of components across different scenarios.
+- **Modularity and Reusability**: Workflows should be composable, supporting nested sub-workflows. Maximize the reusability of components across different scenarios.
 - **Scalability**: Support complex workflows with nested sub-workflows.
 - **Flexibility**: Allow for different types of workflows and execution strategies.
 - **Ease of Debugging and Monitoring**: Execution and dependency management should be trackable.
@@ -31,12 +26,9 @@ nodes, orchestrator, scheduler.
 ## Considered Options
 
 1. **Workflows as Specifications**
-- Workflows serve as central specifications of nodes, dependencies, inputs and outputs, checkpoints
-  that define a specific processing run.
-- These specifications do not execute themselves (no `execute` method). Instead, the orchestrator
-  reads the workflow and executes nodes accordingly.
-- If a workflow contains sub-workflows, the scheduler recursively unpacks the nodes to determine a
-  global execution order for the entire workflow.
+- Workflows serve as central specifications of nodes, dependencies, inputs and outputs, checkpoints that define a specific processing run.
+- These specifications do not execute themselves (no `execute` method). Instead, the orchestrator reads the workflow and executes nodes accordingly.
+- If a workflow contains sub-workflows, the scheduler recursively unpacks the nodes to determine a global execution order for the entire workflow.
 
 2. **Workflows as Actors**
 - Workflows resolve the dependencies between their nodes to determine their execution order.
@@ -52,42 +44,32 @@ nodes, orchestrator, scheduler.
 
 1. **Workflows as Specifications**
 * Pros:
-  - Separation of Concerns between workflow definition and execution: Workflows remain purely
-    declarative, they specify structure but do not manage execution.
-  - Modularity: Since execution is centralized in the orchestrator, workflows remain lightweight and
-    reusable.
+  - Separation of Concerns between workflow definition and execution: Workflows remain purely declarative, they specify structure but do not manage execution.
+  - Modularity: Since execution is centralized in the orchestrator, workflows remain lightweight and reusable.
   - Debugging: The orchestrator can provide centralized logging and monitoring.
-  - Scalability: The orchestrator can handle parallelization, checkpointing, and failure recovery in
-    a centralized manner.
-  - Flexibility: Workflows do not impose a *fixed* dependency resolution strategy, allowing multiple
-    schedulers to be introduced.
+  - Scalability: The orchestrator can handle parallelization, checkpointing, and failure recovery in a centralized manner.
+  - Flexibility: Workflows do not impose a *fixed* dependency resolution strategy, allowing multiple schedulers to be introduced.
 * Cons:
   - Extra Layer of Indirection: Requires the orchestrator to manage workflow execution.
   - Dependency on the Orchestrator: Workflows cannot function without the orchestrator component.
-  - Extra Component: Introduces an orchestrator and a scheduler, which may add complexity to the
-    system.
+  - Extra Component: Introduces an orchestrator and a scheduler, which may add complexity to the system.
 
 2. **Workflows as Actors**
 * Pros:
   - Encapsulation: Each workflow controls its own execution, making it self-contained.
   - Autonomy: Workflows can execute independently.
 * Cons:
-  - Less Reusability: Workflows tightly couple dependency resolution and execution, making them
-    harder to reuse.
+  - Less Reusability: Workflows tightly couple dependency resolution and execution, making them harder to reuse.
   - Potential Code Duplication: Workflows may duplicate execution logic.
-  - Complexity: Each workflow has to handle execution logic, making the design less scalable.
-    Tracking execution is harder, as workflows operate independently.
+  - Complexity: Each workflow has to handle execution logic, making the design less scalable. Tracking execution is harder, as workflows operate independently.
 
 3. **Hybrid Workflows**
 * Pros:
-  - Balance between control and responsibility: Allows workflows to define their structure while
-    delegating execution.
+  - Balance between control and responsibility: Allows workflows to define their structure while delegating execution.
   - Flexibility: Allows workflows to choose their own schedulers.
 * Cons:
-  - Blurs Separation of Concerns: Mixing dependency resolution with workflow logic can create tight
-    coupling.
-  - Complexity: Workflows now manage both execution planning *and* interaction with the
-    orchestrator.
+  - Blurs Separation of Concerns: Mixing dependency resolution with workflow logic can create tight coupling.
+  - Complexity: Workflows now manage both execution planning *and* interaction with the orchestrator.
 
 
 ## Decision
@@ -96,10 +78,8 @@ nodes, orchestrator, scheduler.
 
 **Justification**:
 - Clearest separation of concerns, making the system more modular and maintainable.
-- Centralized execution logic: Improves scalability, debugging, and tracking, optimization and
-  parallelization.
-- Reusability: Workflow only *define data flow* without enforcing execution strategy, making them
-  adaptable.
+- Centralized execution logic: Improves scalability, debugging, and tracking, optimization and parallelization.
+- Reusability: Workflow only *define data flow* without enforcing execution strategy, making them adaptable.
 - Scalability: Easily handle nested workflows by recursively unpacking them.
 - The use of a general scheduler across all workflows ensures consistency and reusability.
 
@@ -108,8 +88,7 @@ nodes, orchestrator, scheduler.
 
 - Implement communication between components.
 - Create clear interfaces for workflows to define their structure and dependencies.
-- Use a *general* scheduling mechanism within the orchestrator, allowing different resolution
-  strategies.
+- Use a *general* scheduling mechanism within the orchestrator, allowing different resolution strategies.
 
 
 ## Links

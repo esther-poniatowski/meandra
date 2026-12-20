@@ -1,11 +1,6 @@
 # Configuration
 
-Meandra accepts pipeline inputs as JSON or YAML files, passed via `--inputs`
-on the CLI or loaded directly in Python. An inputs file is a run input of one
-pipeline, not a configuration file of Meandra: the command-line conventions of the
-workspace reserve `--config` for the configuration file of a tool, and Meandra has
-none. Parameter overrides merge on top of
-file-based configuration.
+Meandra accepts pipeline inputs as JSON or YAML files, passed via `--inputs` on the CLI or loaded directly in Python. An inputs file is a run input of one pipeline, not a configuration file of Meandra: the command-line conventions of the workspace reserve `--config` for the configuration file of a tool, and Meandra has none. Parameter overrides merge on top of file-based configuration.
 
 ## File Formats
 
@@ -31,15 +26,13 @@ output_dir: /results/run_01
 }
 ```
 
-Both formats produce a flat dictionary of key-value pairs. Nested structures
-are supported and passed through as-is.
+Both formats produce a flat dictionary of key-value pairs. Nested structures are supported and passed through as-is.
 
 YAML requires `pyyaml` (`pip install pyyaml`). JSON has no extra dependencies.
 
 ## Loading on the CLI
 
-Pass an inputs file with `--inputs` / `-i`. Its path is relative to the
-current folder:
+Pass an inputs file with `--inputs` / `-i`. Its path is relative to the current folder:
 
 ```sh
 meandra run mymodule:MyPipeline --inputs inputs.yaml
@@ -51,9 +44,7 @@ Override or add individual parameters with `--param` / `-p`:
 meandra run mymodule:MyPipeline -i inputs.yaml -p learning_rate=0.0001 -p epochs=200
 ```
 
-Parameter overrides take precedence over file values. The CLI parses override
-values as JSON when possible (numbers, booleans, arrays, objects). Unparseable
-values are treated as strings.
+Parameter overrides take precedence over file values. The CLI parses override values as JSON when possible (numbers, booleans, arrays, objects). Unparseable values are treated as strings.
 
 ## Loading in Python
 
@@ -73,8 +64,7 @@ result = orchestrator.run(workflow, config)
 
 ## ConfigProvider Protocol
 
-For richer configuration systems (Hydra, OmegaConf, Tessara), implement the
-`ConfigProvider` protocol:
+For richer configuration systems (Hydra, OmegaConf, Tessara), implement the `ConfigProvider` protocol:
 
 ```python
 from meandra.configuration import ConfigProvider
@@ -105,8 +95,7 @@ class MyConfigProvider:
         Path(path).write_text(json.dumps(self._data, indent=2))
 ```
 
-`SchedulingOrchestrator.run()` accepts a `ConfigProvider` directly in place of
-a dict. The orchestrator calls `resolve()` then `to_dict()` before execution.
+`SchedulingOrchestrator.run()` accepts a `ConfigProvider` directly in place of a dict. The orchestrator calls `resolve()` then `to_dict()` before execution.
 
 ```python
 provider = MyConfigProvider({"data_path": "/data", "lr": 0.01})
@@ -154,6 +143,4 @@ The CLI attempts `json.loads()` first. On failure, the raw string is used.
 
 ## Configuration Snapshots
 
-`ConfigProvider.snapshot(path)` persists the resolved configuration for
-reproducibility. Call `snapshot()` before or after execution to capture the
-exact parameters used in a run.
+`ConfigProvider.snapshot(path)` persists the resolved configuration for reproducibility. Call `snapshot()` before or after execution to capture the exact parameters used in a run.

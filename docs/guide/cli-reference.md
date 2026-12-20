@@ -1,14 +1,8 @@
 # CLI Reference
 
-Meandra exposes four commands through the `meandra` CLI: `run`, `validate`,
-`graph`, and `info`. All commands accept `--help` for inline documentation.
+Meandra exposes four commands through the `meandra` CLI: `run`, `validate`, `graph`, and `info`. All commands accept `--help` for inline documentation.
 
-The options follow the
-[command-line conventions](https://github.com/esther-poniatowski/keystone/blob/main/docs/internals/cli-conventions.md)
-of the workspace. Meandra has no configuration file and works on no project root,
-so it offers neither `--config` nor `--root`. A path given on the command line
-is relative to the current folder. A command overwrites the file named by
-`--output`, since it derives that file and can regenerate it.
+The options follow the [command-line conventions](https://github.com/esther-poniatowski/keystone/blob/main/docs/internals/cli-conventions.md) of the workspace. Meandra has no configuration file and works on no project root, so it offers neither `--config` nor `--root`. A path given on the command line is relative to the current folder. A command overwrites the file named by `--output`, since it derives that file and can regenerate it.
 
 ## Exit Codes
 
@@ -78,12 +72,10 @@ meandra run analysis.pipeline:Main --verbose --inputs params.yaml
 1. The CLI imports the pipeline class from the given module path.
 2. `@pipeline`-decorated methods are assembled into a `Workflow`.
 3. The inputs file (if provided) loads from JSON or YAML.
-4. Parameter overrides (`--param`) merge into the inputs dict. JSON-
-   parseable values are converted automatically (numbers, booleans, arrays).
+4. Parameter overrides (`--param`) merge into the inputs dict. JSON- parseable values are converted automatically (numbers, booleans, arrays).
 5. The workflow graph validates before execution.
 6. `SchedulingOrchestrator` runs the workflow.
-7. Outputs print as JSON to stdout, or write to the file specified by
-   `--output`.
+7. Outputs print as JSON to stdout, or write to the file specified by `--output`.
 
 ---
 
@@ -126,9 +118,7 @@ meandra validate inputs.yaml --pipeline mymodule:MyPipeline
 
 1. The inputs file loads as JSON or YAML.
 2. Without `--pipeline`, the command confirms the file parses without error.
-3. With `--pipeline`, the command also builds the workflow graph and compares
-   required inputs against the keys of the file. Missing inputs produce an
-   error on stderr and the exit status 1.
+3. With `--pipeline`, the command also builds the workflow graph and compares required inputs against the keys of the file. Missing inputs produce an error on stderr and the exit status 1.
 
 ---
 
@@ -185,8 +175,7 @@ meandra graph mymodule:MyPipeline -o workflow.dot
 
 ### DOT Output Structure
 
-The generated graph uses `rankdir=LR` (left-to-right). Each node box displays
-the node name, input keys, and output keys. Edges follow declared dependencies.
+The generated graph uses `rankdir=LR` (left-to-right). Each node box displays the node name, input keys, and output keys. Edges follow declared dependencies.
 
 ---
 

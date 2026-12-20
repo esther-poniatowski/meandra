@@ -7,11 +7,8 @@
 ## Problem Statement
 
 The workflow involves multiple components requiring inputs:
-- Some components need structured input (e.g., `Node` expects a dictionary), while others might work
-  best with raw arguments.
-- The system uses a hierarchical configuration management system. Some components (e.g., Nodes)
-  require very specific parameters, while others (e.g., Orchestrator) may work with entire
-  configuration sections.
+- Some components need structured input (e.g., `Node` expects a dictionary), while others might work best with raw arguments.
+- The system uses a hierarchical configuration management system. Some components (e.g., Nodes) require very specific parameters, while others (e.g., Orchestrator) may work with entire configuration sections.
 
 **Questions to be addressed**:
 1. Standardization: At which level should input arguments no longer be standardized?
@@ -22,9 +19,7 @@ The workflow involves multiple components requiring inputs:
 ## Decision Drivers
 
 - **Clarity**: Ensure that each component has a well-defined role in managing parameters.
-- **Modularity**: Minimize coupling between components by keeping parameter management within
-  logical boundaries. Components should be reusable in different workflows without depending too
-  much on the components which manage configuration.
+- **Modularity**: Minimize coupling between components by keeping parameter management within logical boundaries. Components should be reusable in different workflows without depending too much on the components which manage configuration.
 - **Flexibility**: Allow different workflow designs without enforcing a rigid structure.
 - **Testing and Debugging**: Reduce the need to create additional mock objects.
 
@@ -48,8 +43,7 @@ def execute(self, standardized_input):
 2. **Standardization Until Nodes**
    - Orchestrator, Scheduler, Workflow, and Nodes receive standardized dictionaries.
    - Nodes receive the full standardized dictionaries.
-   - Each node extracts and processes the necessary configuration parameters internally (within
-     their own `execute` method).
+   - Each node extracts and processes the necessary configuration parameters internally (within their own `execute` method).
 
 ```python
 # Node implementation
@@ -69,10 +63,8 @@ def execute(self, standardized_input):
   - Clarity: Each node specifies the parameters it needs, according to its specific behavior.
   - Structure and Automation: The workflow maintains control over parameter unpacking.
 * Cons:
-  - Consistency: Prevents a uniform interface across nodes, potentially coupling workflows to
-    node-specific configurations.
-  - Decoupling: Workflows must be aware of node-specific configurations, limiting their
-    adaptability.
+  - Consistency: Prevents a uniform interface across nodes, potentially coupling workflows to node-specific configurations.
+  - Decoupling: Workflows must be aware of node-specific configurations, limiting their adaptability.
 
 2. **Standardization Until Nodes**
 * Pros:
@@ -80,8 +72,7 @@ def execute(self, standardized_input):
   - Clarity: Nodes manage their own inputs, providing a clear separation of concerns.
 * Cons:
   - Efficiency: Extra internal unpacking in each node may introduce some overhead.
-  - Clarity: Access to parameters within the `execute` method requires additional code, potentially
-    reducing readability.
+  - Clarity: Access to parameters within the `execute` method requires additional code, potentially reducing readability.
   - Decoupling: Nodes should explicitly manipulate the configuration object.
 
 
@@ -92,8 +83,7 @@ def execute(self, standardized_input):
   - **Standardization Until Nodes**: HIGH (independent node configuration)
 
 - **Clarity**
-  - **Standardization Until Workflows**: MEDIUM (clear node requirements, but complex workflow
-    logic)
+  - **Standardization Until Workflows**: MEDIUM (clear node requirements, but complex workflow logic)
   - **Standardization Until Nodes**: HIGH (clear separation of concerns)
 
 - **Flexibility**
@@ -112,13 +102,10 @@ def execute(self, standardized_input):
 
 **Chosen option**: 2. Standardization Until Nodes
 
-**Justification**: This approach provides superior modularity and flexibility, allowing nodes to be
-processed uniformly by workflows while maintaining their ability to handle specific operations
-internally.
+**Justification**: This approach provides superior modularity and flexibility, allowing nodes to be processed uniformly by workflows while maintaining their ability to handle specific operations internally.
 
 **Discarded options**:
-- **Standardization Until Workflows**: Rejected due to reduced modularity and flexibility, which
-  could lead to tighter coupling between workflows and nodes.
+- **Standardization Until Workflows**: Rejected due to reduced modularity and flexibility, which could lead to tighter coupling between workflows and nodes.
 
 
 ### Final Answers
@@ -131,7 +118,5 @@ internally.
 ## Implications
 
 - Nodes must implement parameter extraction logic in their `execute` method.
-- Nodes will act as lower-level interfaces, orchestrating more specific operations with raw
-  parameters.
-- Processing functions within nodes can manipulate raw values instead of accessing them through the
-  configuration object, allowing for more specific function signatures.
+- Nodes will act as lower-level interfaces, orchestrating more specific operations with raw parameters.
+- Processing functions within nodes can manipulate raw values instead of accessing them through the configuration object, allowing for more specific function signatures.

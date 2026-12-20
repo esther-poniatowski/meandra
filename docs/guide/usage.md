@@ -1,11 +1,8 @@
 # Usage
 
-Meandra defines and executes modular data processing pipelines. Pipelines are
-built from decorated node functions, assembled into workflow classes, and run
-through the CLI or the Python API.
+Meandra defines and executes modular data processing pipelines. Pipelines are built from decorated node functions, assembled into workflow classes, and run through the CLI or the Python API.
 
-For full command details, see the [CLI Reference](cli-reference.md).
-For configuration file format, see [Configuration](configuration.md).
+For full command details, see the [CLI Reference](cli-reference.md). For configuration file format, see [Configuration](configuration.md).
 
 ## Defining Computation Nodes
 
@@ -39,8 +36,7 @@ node = create_typed_node(
 )
 ```
 
-Contract validation runs before and after node execution, raising `TypeError`
-on mismatches.
+Contract validation runs before and after node execution, raising `TypeError` on mismatches.
 
 ### Checkpointable Nodes
 
@@ -82,8 +78,7 @@ result = orchestrator.run(workflow, {})
 print(result["total"])  # 15
 ```
 
-`build_workflow` validates the pipeline graph before execution, catching
-missing dependencies and type mismatches early.
+`build_workflow` validates the pipeline graph before execution, catching missing dependencies and type mismatches early.
 
 ## Running a Pipeline from the CLI
 
@@ -121,8 +116,7 @@ meandra validate inputs.yaml --pipeline mymodule:MyPipeline
 
 ## Visualizing the Workflow Graph
 
-Export the dependency graph for inspection. Supported output formats: DOT, PNG,
-SVG, PDF.
+Export the dependency graph for inspection. Supported output formats: DOT, PNG, SVG, PDF.
 
 ```sh
 meandra graph mymodule:MyPipeline --output workflow.png
@@ -148,8 +142,7 @@ workflow = (
 
 ## Checkpoint and Resumption
 
-`CheckpointManager` saves node outputs to disk after each checkpointable node.
-On failure, the next run resumes from the latest checkpoint:
+`CheckpointManager` saves node outputs to disk after each checkpointable node. On failure, the next run resumes from the latest checkpoint:
 
 ```python
 from meandra import CheckpointManager, SchedulingOrchestrator
@@ -159,13 +152,11 @@ orchestrator = SchedulingOrchestrator(checkpoint_manager=manager)
 result = orchestrator.run(workflow, inputs)
 ```
 
-`FileSystemStorage` compresses checkpoint data with gzip. The `retention`
-parameter limits the number of checkpoints kept per workflow.
+`FileSystemStorage` compresses checkpoint data with gzip. The `retention` parameter limits the number of checkpoints kept per workflow.
 
 ## Data Catalog
 
-`DataCatalog` maps logical dataset names to file paths with templated
-placeholders:
+`DataCatalog` maps logical dataset names to file paths with templated placeholders:
 
 ```python
 from meandra import DataCatalog
@@ -178,9 +169,7 @@ catalog.save("raw", data, run_id="run_001")
 loaded = catalog.load("raw", run_id="run_001")
 ```
 
-Built-in IO handlers cover Pickle (`.pkl`), NumPy (`.npy`, `.npz`), JSON
-(`.json`), and YAML (`.yaml`). Custom handlers can be registered through
-`HandlerRegistry`.
+Built-in IO handlers cover Pickle (`.pkl`), NumPy (`.npy`, `.npz`), JSON (`.json`), and YAML (`.yaml`). Custom handlers can be registered through `HandlerRegistry`.
 
 ## Retry
 
@@ -194,8 +183,7 @@ def flaky_load(inputs):
     return {"data": fetch_remote(inputs["url"])}
 ```
 
-`RetryConfig` can also be passed to `SchedulingOrchestrator` to apply retries
-across all nodes:
+`RetryConfig` can also be passed to `SchedulingOrchestrator` to apply retries across all nodes:
 
 ```python
 config = RetryConfig(max_attempts=3, base_delay=0.5, jitter=True)
@@ -216,9 +204,7 @@ orchestrator = SchedulingOrchestrator(progress_tracker=tracker)
 
 ## State Tracking
 
-`InMemoryStateTracker` records node states (pending, running, completed,
-failed, skipped) during execution. `FileStateTracker` persists state changes as
-JSON lines for post-mortem analysis:
+`InMemoryStateTracker` records node states (pending, running, completed, failed, skipped) during execution. `FileStateTracker` persists state changes as JSON lines for post-mortem analysis:
 
 ```python
 from meandra import FileStateTracker
@@ -240,13 +226,11 @@ orchestrator.add_hook(HookEvent.AFTER_NODE, lambda node, inputs, outputs: print(
 orchestrator.add_hook(HookEvent.ON_ERROR, lambda node, exc, ctx: print(f"Failed {node.name}: {exc}"))
 ```
 
-Available events: `BEFORE_WORKFLOW`, `AFTER_WORKFLOW`, `BEFORE_NODE`,
-`AFTER_NODE`, `ON_ERROR`.
+Available events: `BEFORE_WORKFLOW`, `AFTER_WORKFLOW`, `BEFORE_NODE`, `AFTER_NODE`, `ON_ERROR`.
 
 ## Parallel Execution
 
-Independent nodes within the same DAG layer run concurrently when
-`max_workers` is set:
+Independent nodes within the same DAG layer run concurrently when `max_workers` is set:
 
 ```python
 orchestrator = SchedulingOrchestrator(max_workers=4)
@@ -262,14 +246,11 @@ from meandra.logging.config import configure_logging, LogLevel
 configure_logging(level=LogLevel.DEBUG, log_file="workflow.log")
 ```
 
-Log messages automatically include `run_id`, `workflow_name`, and `node_name`
-when execution context is active.
+Log messages automatically include `run_id`, `workflow_name`, and `node_name` when execution context is active.
 
 ## Tessara Integration
 
-`TessaraNodeAdapter` injects Tessara parameters into node functions.
-`SweepOrchestrator` runs a workflow across all parameter combinations from a
-`ParamSweeper`:
+`TessaraNodeAdapter` injects Tessara parameters into node functions. `SweepOrchestrator` runs a workflow across all parameter combinations from a `ParamSweeper`:
 
 ```python
 from tessara import ParameterSet, Param, ParamSweeper
@@ -286,8 +267,7 @@ results = sweep.run_sweep(workflow, inputs)
 
 ## Morpha Integration
 
-`DataStructureIOHandler` bridges Meandra's IO system with Morpha's
-`Saver`/`Loader` classes, supporting auto-detection by file extension:
+`DataStructureIOHandler` bridges Meandra's IO system with Morpha's `Saver`/`Loader` classes, supporting auto-detection by file extension:
 
 ```python
 from meandra.integration.data import DataStructureIOHandler
@@ -299,8 +279,7 @@ loaded = handler.read("output.h5")
 
 ## WorkflowModel
 
-`Workflow.build_model()` returns a canonical `WorkflowModel` summarizing nodes,
-edges, inputs, and outputs for inspection or serialization:
+`Workflow.build_model()` returns a canonical `WorkflowModel` summarizing nodes, edges, inputs, and outputs for inspection or serialization:
 
 ```python
 model = workflow.build_model()

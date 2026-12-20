@@ -9,48 +9,34 @@ Proposed
 The structure and behavior of **workflows** need to be determined.
 
 1. **What defines a workflow class vs. a workflow instance?**
-  - What differentiates multiple workflow **classes** from each other? Is it even necessary to
-    define multiple workflow classes?
+  - What differentiates multiple workflow **classes** from each other? Is it even necessary to define multiple workflow classes?
   - What differentiates multiple **instances** of the same workflow class?
 
-Workflows are primarily characterized by the types of nodes they include and the parameters of those
-nodes (e.g. input-output data). However, distinct workflow types usually have predictable node type
-sequences. Within a given workflow, variations between instances are rather related to the number of
-nodes and the parameters of those nodes.
+Workflows are primarily characterized by the types of nodes they include and the parameters of those nodes (e.g. input-output data). However, distinct workflow types usually have predictable node type sequences. Within a given workflow, variations between instances are rather related to the number of nodes and the parameters of those nodes.
 
 Thus, two levels of structure and configuration can be identified:
 - The general structure of a workflow type, which determines the types of nodes to be included.
-- The specific configuration of each workflow instance, which determines the number of nodes and
-  their parameters.
+- The specific configuration of each workflow instance, which determines the number of nodes and their parameters.
 
 2. **Which component should create workflows?**
-  - Should workflows **instantiate themselves**, or should a **dedicated creator** class be
-    responsible for creation?
-  - Specifically, the identity of the nodes in a workflow is determined at runtime based on
-    configuration. This process involves generating nodes with many parameters and adding them to
-    the workflow. What is the best approach to handle this complex creation process?
+  - Should workflows **instantiate themselves**, or should a **dedicated creator** class be responsible for creation?
+  - Specifically, the identity of the nodes in a workflow is determined at runtime based on configuration. This process involves generating nodes with many parameters and adding them to the workflow. What is the best approach to handle this complex creation process?
 
 
 ## Decision Drivers
 
-- **Configurability**: Support defining multiple workflow types while allowing dynamic
-  instance-specific configuration, especially for the nodes it contains.
-- **Reusability**: Uniformize how workflows are created, without tight coupling to specific
-  instantiation logic.
-- **Extensibility**: If necessary in the future, support different workflow creation strategies
-  without introducing rigid constraints.
-- **Clarity**: Clear process to define workflows without too much complexity or indirection, and
-  boilerplate code.
+- **Configurability**: Support defining multiple workflow types while allowing dynamic instance-specific configuration, especially for the nodes it contains.
+- **Reusability**: Uniformize how workflows are created, without tight coupling to specific instantiation logic.
+- **Extensibility**: If necessary in the future, support different workflow creation strategies without introducing rigid constraints.
+- **Clarity**: Clear process to define workflows without too much complexity or indirection, and boilerplate code.
 
 
 ## Considered Options
 
 1. **Workflow Self-Creation with a Static Factory Method**
   - A workflow class offers a factory method to create instances (`create()` or `from_config()`).
-  - At runtime, the workflow class generates the attributes based on a configuration to create an
-    instance.
-  - If different workflow creation approaches are required, multiple factory methods can be
-    implemented.
+  - At runtime, the workflow class generates the attributes based on a configuration to create an instance.
+  - If different workflow creation approaches are required, multiple factory methods can be implemented.
 
 Implementation 1: Static factory method with multiple factory methods.
 ```python
@@ -76,8 +62,7 @@ config_B = {"nodes3": [{"arg": 20}]}
 workflow_B = WorkflowB.from_config(config_B)
 ```
 
-Implementation 2: Static factory method with a single factory method and workflow types predefined
-in the configuration.
+Implementation 2: Static factory method with a single factory method and workflow types predefined in the configuration.
 ```python
 class Workflow:
     def __init__(self, nodes):
@@ -112,8 +97,7 @@ workflow_A = Workflow.from_config(config_A)
 workflow_B = Workflow.from_config(config_B)
 ```
 
-Implementation 3: Static factory method with a single factory method and number od nodes predefined
-in the configuration.
+Implementation 3: Static factory method with a single factory method and number od nodes predefined in the configuration.
 ```python
 class Workflow:
     def __init__(self, nodes):
@@ -149,11 +133,9 @@ workflow_A = Workflow.from_config(config_A)
 ```
 
 2. **Workflow Self-Configuration with Setter Methods**
-  - A workflow class offers setter methods to update its attributes (`add_node` , `set_attr`) and a
-    central method to configure itself from a configuration object (`configure()`).
+  - A workflow class offers setter methods to update its attributes (`add_node` , `set_attr`) and a central method to configure itself from a configuration object (`configure()`).
   - At runtime, the workflow class reads the configuration and sets its attributes accordingly.
-  - If different workflow creation approaches are required, multiple configuration methods can be
-    implemented.
+  - If different workflow creation approaches are required, multiple configuration methods can be implemented.
 
 Implementation 1: Setter methods with multiple configuration methods.
 ```python
@@ -393,10 +375,8 @@ workflow_B = director.construct_workflow(config_B)
   - Separation of Concerns: Keeps workflow instances clean by delegating instantiation.
   - Flexibility: The factory can instantiate workflows from different sources.
 * Cons:
-  - Complexity: Requires an extra step to instantiate workflows. Factories are only justified if
-    workflows are complex.
-  - Coupling: If not designed properly, the factory might be tightly coupled to specific workflow
-    types.
+  - Complexity: Requires an extra step to instantiate workflows. Factories are only justified if workflows are complex.
+  - Coupling: If not designed properly, the factory might be tightly coupled to specific workflow types.
 
 4. **Workflow Builders with Director**
 * Pros:
@@ -443,14 +423,10 @@ workflow_B = director.construct_workflow(config_B)
 
 ### Best Use Cases
 
-- **Static Factory Method**: Simple, configuration-driven workflows that do not require much
-  customization.
-- **Setter-Based Configuration**: Dynamically evolving workflows that need incremental
-  configuration.
-- **Workflow Factory**: Complex workflows with centralized creation logic that require different
-  workflow types.
-- **Builder + Director**: Highly complex workflows with multiple configuration stages that need
-  step-by-step construction.
+- **Static Factory Method**: Simple, configuration-driven workflows that do not require much customization.
+- **Setter-Based Configuration**: Dynamically evolving workflows that need incremental configuration.
+- **Workflow Factory**: Complex workflows with centralized creation logic that require different workflow types.
+- **Builder + Director**: Highly complex workflows with multiple configuration stages that need step-by-step construction.
 
 
 ## Decision
@@ -458,29 +434,19 @@ workflow_B = director.construct_workflow(config_B)
 **Chosen option**: Workflow Factory
 
 **Justification**:
-  - **Balances flexibility and structure**: Allows dynamic workflow instantiation while keeping
-    workflow classes lightweight.
-  - **Extensibility**: Additional workflow types or node variations can be added without
-    modifying existing workflow logic.
-  - **Maintainability**: **Centralized** instantiation logic allows for consistent instantiation and
-    reduces redundant code across workflow definitions.
-  - **Separation of concerns**: Creation logic is handled outside the workflow class, maintaining
-    modularity.
-  - **Testing**: Factories enable **mocking and dependency injection**, simplifying **unit
-    testing**.
+  - **Balances flexibility and structure**: Allows dynamic workflow instantiation while keeping workflow classes lightweight.
+  - **Extensibility**: Additional workflow types or node variations can be added without modifying existing workflow logic.
+  - **Maintainability**: **Centralized** instantiation logic allows for consistent instantiation and reduces redundant code across workflow definitions.
+  - **Separation of concerns**: Creation logic is handled outside the workflow class, maintaining modularity.
+  - **Testing**: Factories enable **mocking and dependency injection**, simplifying **unit testing**.
 
-While the Builder with Director pattern offers the highest flexibility and extensibility, it may
-introduce unnecessary complexity for most scenarios.
+While the Builder with Director pattern offers the highest flexibility and extensibility, it may introduce unnecessary complexity for most scenarios.
 
-The Static Factory Method and Setter Methods approaches may not provide enough flexibility for
-managing complex workflow configurations.
+The Static Factory Method and Setter Methods approaches may not provide enough flexibility for managing complex workflow configurations.
 
 
 ## Future Implications
 
-- Implement a robust and flexible factory class capable of creating various workflow types. Define
-  clear interfaces for adding new workflow types without modifying existing factory code.
+- Implement a robust and flexible factory class capable of creating various workflow types. Define clear interfaces for adding new workflow types without modifying existing factory code.
 - Develop a **standardized configuration format** for different workflows.
-- Potential need for a registry or plugin system: If workflows expand significantly, a **registry**
-  (mapping workflow names to classes) might be needed. Such a registry would allow dynamic discovery
-  and loading of **new workflow types** at runtime.
+- Potential need for a registry or plugin system: If workflows expand significantly, a **registry** (mapping workflow names to classes) might be needed. Such a registry would allow dynamic discovery and loading of **new workflow types** at runtime.

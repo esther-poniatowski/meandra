@@ -24,22 +24,15 @@ Runs modular data processing pipelines with reproducible configurations.
 
 ### Motivation
 
-Complex data processing pipelines coordinate heterogeneous tasks across multi-stage
-computations, often involving conditional branches, parameter sweeps, and intermediate
-checkpoints. Existing workflow tools either impose rigid structures or lack flexibility
-for non-linear, hierarchical workflows with precise parameter control.
+Complex data processing pipelines coordinate heterogeneous tasks across multi-stage computations, often involving conditional branches, parameter sweeps, and intermediate checkpoints. Existing workflow tools either impose rigid structures or lack flexibility for non-linear, hierarchical workflows with precise parameter control.
 
 ### Advantages
 
 - **Composable pipelines** — build reusable, hierarchical pipelines from atomic tasks.
-- **Declarative configuration** — control parameters through structured files, runtime
-  overrides, and hierarchical merging.
-- **Dynamic I/O resolution** — automate file handling and path generation with dynamic
-  rules and metadata tracking.
-- **Execution orchestration** — resolve task dependencies, track progress, and manage
-  failures and recovery.
-- **Reproducible experiments** — rerun experiments with identical configurations and
-  parameter sets.
+- **Declarative configuration** — control parameters through structured files, runtime overrides, and hierarchical merging.
+- **Dynamic I/O resolution** — automate file handling and path generation with dynamic rules and metadata tracking.
+- **Execution orchestration** — resolve task dependencies, track progress, and manage failures and recovery.
+- **Reproducible experiments** — rerun experiments with identical configurations and parameter sets.
 
 ---
 
@@ -47,35 +40,24 @@ for non-linear, hierarchical workflows with precise parameter control.
 
 ### Configuration Management
 
-- [ ] **Modular configuration**: Define structured, composable YAML configurations
-  with optional JSON conversion.
-- [ ] **Hierarchical merging**: Combine multiple configuration sources with
-  customizable precedence.
-- [ ] **Runtime overrides**: Modify parameters via command-line dot notation or
-  alternate configuration files.
-- [ ] **Variable interpolation**: Reference variables within configuration files to
-  resolve parameters dynamically.
+- [ ] **Modular configuration**: Define structured, composable YAML configurations with optional JSON conversion.
+- [ ] **Hierarchical merging**: Combine multiple configuration sources with customizable precedence.
+- [ ] **Runtime overrides**: Modify parameters via command-line dot notation or alternate configuration files.
+- [ ] **Variable interpolation**: Reference variables within configuration files to resolve parameters dynamically.
 - [ ] **Dynamic path rules**: Specify input/output paths with runtime placeholders.
 
 ### Workflow Definition and Execution
 
-- [ ] **Modular composition**: Define atomic computation nodes, reusable across
-  workflows with nested loops and hierarchical pipelines.
-- [ ] **Parameter sweeping**: Run multi-run experiments with complex parameter
-  combinations.
-- [ ] **Data catalog**: Automate data loading and saving with customizable path rules
-  and format conversion.
-- [ ] **Execution through aliases**: Launch workflows via aliases with custom parameter
-  sets.
-- [ ] **Execution tracking**: Display real-time task progress and status in the
-  terminal.
-- [ ] **Dependency resolution**: Schedule tasks automatically based on inter-step
-  dependencies.
+- [ ] **Modular composition**: Define atomic computation nodes, reusable across workflows with nested loops and hierarchical pipelines.
+- [ ] **Parameter sweeping**: Run multi-run experiments with complex parameter combinations.
+- [ ] **Data catalog**: Automate data loading and saving with customizable path rules and format conversion.
+- [ ] **Execution through aliases**: Launch workflows via aliases with custom parameter sets.
+- [ ] **Execution tracking**: Display real-time task progress and status in the terminal.
+- [ ] **Dependency resolution**: Schedule tasks automatically based on inter-step dependencies.
 - [ ] **Parallel execution**: Run independent tasks concurrently.
 - [ ] **Automated logging**: Configure logging for monitoring and debugging.
 - [ ] **Outputs by run**: Generate output directories for distinct runs automatically.
-- [ ] **Failure recovery**: Resume execution from the last successful step or
-  checkpoint.
+- [ ] **Failure recovery**: Resume execution from the last successful step or checkpoint.
 - [ ] **Reproducibility**: Rerun previous experiments with consistent configurations.
 
 ---
@@ -106,8 +88,7 @@ meandra run my_module:MyPipeline -p learning_rate=0.01 -p epochs=50
 | [Tutorials](docs/guide/tutorials.md) | Step-by-step walkthroughs |
 | [Architecture](docs/architecture/) | Design overview and patterns |
 
-Full API documentation and rendered guides are also available at
-[esther-poniatowski.github.io/meandra](https://esther-poniatowski.github.io/meandra/).
+Full API documentation and rendered guides are also available at [esther-poniatowski.github.io/meandra](https://esther-poniatowski.github.io/meandra/).
 
 ---
 
@@ -123,12 +104,10 @@ Contribution guidelines are described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Author**: @esther-poniatowski
 
-For academic use, the GitHub "Cite this repository" feature generates citations in
-various formats. The [citation metadata](CITATION.cff) file is also available.
+For academic use, the GitHub "Cite this repository" feature generates citations in various formats. The [citation metadata](CITATION.cff) file is also available.
 
 ---
 
 ## License
 
-This project is licensed under the terms of the
-[GNU General Public License v3.0](LICENSE).
+This project is licensed under the terms of the [GNU General Public License v3.0](LICENSE).
