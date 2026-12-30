@@ -18,7 +18,7 @@ Workflow execution orchestration.
 
 <a id="meandra.orchestration.orchestrator.HookEvent"></a>
 
-### *class* meandra.orchestration.orchestrator.HookEvent(\*values)
+### *class* meandra.orchestration.orchestrator.HookEvent
 
 Bases: [`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
 

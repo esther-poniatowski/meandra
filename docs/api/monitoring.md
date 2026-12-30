@@ -439,7 +439,7 @@ Track workflow and node execution state.
 
 <a id="meandra.monitoring.state_tracker.NodeState"></a>
 
-### *class* meandra.monitoring.state_tracker.NodeState(\*values)
+### *class* meandra.monitoring.state_tracker.NodeState
 
 Bases: [`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
 

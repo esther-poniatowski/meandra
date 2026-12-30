@@ -18,7 +18,7 @@ Logging configuration and utilities.
 
 <a id="meandra.logging.config.LogLevel"></a>
 
-### *class* meandra.logging.config.LogLevel(\*values)
+### *class* meandra.logging.config.LogLevel
 
 Bases: [`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
 
