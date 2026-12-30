@@ -618,6 +618,10 @@ Suitable for single-run workflows where persistence is not needed.
 <NodeState.RUNNING: 'running'>
 ```
 
+<a id="meandra.monitoring.state_tracker.InMemoryStateTracker.executions"></a>
+
+#### executions *: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [NodeExecution](#meandra.monitoring.state_tracker.NodeExecution)]*
+
 <a id="meandra.monitoring.state_tracker.InMemoryStateTracker.mark_running"></a>
 
 #### mark_running(node_name)
